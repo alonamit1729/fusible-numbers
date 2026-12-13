@@ -11,7 +11,7 @@ sh verify.sh
 sh replay.sh
 ```
 
-[`verify.sh`](verify.sh) runs the Lake build, rational arithmetic checks and scanner examples. It inspects definitions and signatures in [`Audit.lean`](Audit.lean) and checks the transitive axiom dependencies of 722 declarations. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. Inspect the statement of each theorem for its explicit hypotheses.
+[`verify.sh`](verify.sh) runs the Lake build, rational arithmetic checks and scanner examples. It inspects definitions and signatures in [`Audit.lean`](Audit.lean) and checks the transitive axiom dependencies of 762 declarations. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. Inspect the statement of each theorem for its explicit hypotheses.
 
 [`replay.sh`](replay.sh) uses `leanexport` to export the audited declarations and their dependencies to a temporary file. It checks that file with `leanchecker` and `con-ron --verified`, then checks individual exports of selected theorems. To inspect just one theorem and its dependencies, run, for example,
 
@@ -207,6 +207,14 @@ For r = p/2^k with natural p and k, [`Results/Weak.lean`](Results/Weak.lean) pro
 [`Results/Clock.lean`](Results/Clock.lean) bounds the returned precision by the number of calls. [`Results/Frames.lean`](Results/Frames.lean) assigns a primary exponent to a call and a smaller secondary exponent at a restart. [`Results/Payment.lean`](Results/Payment.lean) combines the bounds for a child and its continuation by visiting a two-term Cantor normal form. This proof uses no global stack construction. Run `sh inspect-searches.sh` to inspect the exported dependency sets of the integer scanner core, the operational rules and the call bound.
 
 ## The reciprocal of the largest gap
+
+**A single successor step.** For $n\ge4$, put $A=\tau_{n-2}$ and $k=h(n-1)$. The [latest note](../papers/supplements/ENX-single-successor.pdf) and [`ENX.narrow_band`](Results/IndexCut.lean) give
+
+$$ F_A(k-1) < h(n) < 1/g(n) < F_{A+1}(2). $$
+
+Here $A+1$ is the ordinal successor. [`ENX.index_cut`](Results/IndexCut.lean) compares all normal indices of hereditary coefficient norm below $k-1$ at inputs from $2$ through $k-1$. The upper comparison `ENX.index_above` requires only an index greater than $A$ and input at least two. `ENX.finite_counter` explains the need for a norm restriction on the other side. [`ENX.Ord.H_strict`](Results/LocalVisit.lean) proves strict monotonicity of the Hardy functions in positive inputs.
+
+[`ENX.gap_input_cut`](Results/SharpInput.lean) proves that the smallest positive input at the upper tower $\tau_{n-1}$ is two for $n\ge3$. The same file extends the diagonal cut to $n=3$. See [SmallWalls.lean](Results/SmallWalls.lean) for the two small cases. Run `sh inspect-index.sh` to inspect the dependencies.
 
 **Exact diagonal cut.** For n ≥ 4 the least positive j for which F_{ε₀}(j) exceeds the reciprocal of the largest gap on the tail starting at n is n−1. The diagonal at n−2 lies strictly below even the maximum tree height h(n). The reciprocal is strictly below F_{τ(n−1)}(3). See `ENX.diagonal_cut`, `ENX.one_shift_bounds` and `ENX.strict_reciprocal`. The conventions and proof are in [*The diagonal cut for the inverse gap*](../papers/supplements/ENX-diagonal-cut.pdf) ([source](../papers/supplements/ENX-diagonal-cut.tex)). This locates the reciprocal between successive diagonal values.
 

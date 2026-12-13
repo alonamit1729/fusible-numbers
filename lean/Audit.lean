@@ -1398,3 +1398,83 @@ import Results
 #print axioms ENX.Stretch.additive
 #check ENX.grid_additive
 #print axioms ENX.grid_additive
+#check ENX.Ord.fast_one_arg
+#print axioms ENX.Ord.fast_one_arg
+#check ENX.Ord.tower_arg
+#print axioms ENX.Ord.tower_arg
+#check ENX.Ord.twice
+#print axioms ENX.Ord.twice
+#check ENX.Ord.double_input
+#print axioms ENX.Ord.double_input
+#check ENX.Ord.tower_double
+#print axioms ENX.Ord.tower_double
+#check ENX.Ord.tower_floor
+#print axioms ENX.Ord.tower_floor
+#check ENX.grid_reserve
+#print axioms ENX.grid_reserve
+#check ENX.grid_pair
+#print axioms ENX.grid_pair
+#check ENX.Ord.tower_nonzero
+#print axioms ENX.Ord.tower_nonzero
+#check ENX.Ord.two_steps
+#print axioms ENX.Ord.two_steps
+#check ENX.Ord.iter_two_le
+#print axioms ENX.Ord.iter_two_le
+#check ENX.Ord.tower_jump
+#print axioms ENX.Ord.tower_jump
+#check ENX.height_margin
+#print axioms ENX.height_margin
+#check ENX.carry_gap
+#print axioms ENX.carry_gap
+#check ENX.input_two
+#print axioms ENX.input_two
+#check ENX.successor_two
+#print axioms ENX.successor_two
+#check ENX.gap_input_cut
+#print axioms ENX.gap_input_cut
+#check ENX.diagonal_from_three
+#print axioms ENX.diagonal_from_three
+#check ENX.Ord.Near.lt
+#print axioms ENX.Ord.Near.lt
+#check ENX.Ord.near_small
+#print axioms ENX.Ord.near_small
+#check ENX.Ord.near_step
+#print axioms ENX.Ord.near_step
+#check ENX.Ord.near_visit
+#print axioms ENX.Ord.near_visit
+#check ENX.Ord.near_down
+#print axioms ENX.Ord.near_down
+#check ENX.Ord.H_strict
+#print axioms ENX.Ord.H_strict
+#check ENX.Ord.fast_mono
+#print axioms ENX.Ord.fast_mono
+#check ENX.Ord.compare_fast
+#print axioms ENX.Ord.compare_fast
+#check ENX.Ord.finite_large
+#print axioms ENX.Ord.finite_large
+#check ENX.Ord.succ_tower_norm
+#print axioms ENX.Ord.succ_tower_norm
+#check ENX.lower_wall
+#print axioms ENX.lower_wall
+#check ENX.narrow_band
+#print axioms ENX.narrow_band
+#check ENX.index_above
+#print axioms ENX.index_above
+#check ENX.index_below
+#print axioms ENX.index_below
+#check ENX.index_cut
+#print axioms ENX.index_cut
+#check ENX.finite_counter
+#print axioms ENX.finite_counter
+#check ENX.tip_test_one
+#print axioms ENX.tip_test_one
+#check ENX.tip_height_one
+#print axioms ENX.tip_height_one
+#check ENX.height_two
+#print axioms ENX.height_two
+#check ENX.omega_two
+#print axioms ENX.omega_two
+#check ENX.third_wall
+#print axioms ENX.third_wall
+#check ENX.second_wall
+#print axioms ENX.second_wall

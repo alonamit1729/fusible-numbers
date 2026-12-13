@@ -9,7 +9,7 @@ A fusible number is the value of a finite tree whose leaves are zero. Each fork 
 | *On several questions of Erickson, Nivasch and Xu concerning fusible numbers* · Heights, order types, gaps and algorithms | [PDF](papers/On-several-questions-concerning-fusible-numbers.pdf) · [LaTeX](papers/On-several-questions-concerning-fusible-numbers.tex) |
 | *Every fusible number is meek* · Self-contained proof of Conjecture 7.1 | [PDF](papers/Every-fusible-number-is-meek.pdf) · [LaTeX](papers/Every-fusible-number-is-meek.tex) |
 
-These are working manuscripts. The [supplements](papers/README.md) and [Lean results](docs/theorems.md) extend the combined paper. In particular, the [diagonal cut](papers/supplements/ENX-diagonal-cut.pdf) answers the integer-shift question in Section 17.
+These are working manuscripts. The [supplements](papers/README.md) and [Lean results](docs/theorems.md) extend the combined paper. In particular, the [diagonal cut](papers/supplements/ENX-diagonal-cut.pdf) answers the integer-shift question in Section 17. The [single-successor bound](papers/supplements/ENX-single-successor.pdf) narrows the interval further.
 
 ## Reproduce the proofs
 

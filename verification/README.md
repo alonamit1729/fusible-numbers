@@ -7,21 +7,23 @@ Start in the repository root with the full Lean 4.36.0 release available through
 | `sh verification/check.sh` | Standard check. Build, axiom audit, combined replay, then a structural inspection and separate replay of the main theorem |
 | `sh lean/verify.sh` | Build and axiom audit only |
 | `sh lean/replay-one.sh ENX.diagonal_cut` | Both checkers on one named theorem and its dependencies |
+| `sh lean/inspect-index.sh` | Check proof dependencies for the single-successor bounds |
 | `sh lean/inspect-diagonal.sh` | Additional dependency checks on the gap estimates |
 | `sh lean/replay.sh` | Longer run with the combined export and many separate single-theorem exports |
 | `sh verification/examples.sh` | Optional numerical comparisons, including the Python programs and Lean drivers. Use Python 3.10 or later with assertions enabled |
 
 ## Reference run
 
-On a clean build with Lean 4.36.0, the audit covered **722 named declarations**. Eight used no axioms. The remaining declarations depended only on subsets of `propext`, `Classical.choice` and `Quot.sound`. The script checks each name against the list in [Audit.lean](../lean/Audit.lean).
+With Lean 4.36.0, the audit covered **762 named declarations**. Nine used no axioms. The remaining declarations depended only on subsets of `propext`, `Classical.choice` and `Quot.sound`. The script checks each name against the list in [Audit.lean](../lean/Audit.lean).
 
 | Export | Declarations accepted by con-ron in verified mode | Lean kernel |
 | --- | ---: | --- |
-| All 722 named declarations with dependencies | 9,756 | Accepted |
+| All 762 named declarations with dependencies | 9,929 | Accepted |
 | `Pilot.conjecture71` with dependencies | 4,956 | Accepted |
+| `ENX.index_cut` with dependencies | 6,168 | Accepted |
 | `ENX.diagonal_cut` with dependencies | 6,143 | Accepted |
 
-The totals count declarations in each export, including shared infrastructure. They are not counts of distinct mathematical results. The last row comes from a separate run of `replay-one.sh`. The [replay transcript](replay.txt) records the checks.
+The totals count declarations in each export, including shared infrastructure. They are not counts of distinct mathematical results. The last two rows come from separate runs of `replay-one.sh`. The [replay transcript](replay.txt) records the checks. The diagonal cut was replayed before the addition of the index cut. Its proof sources are unchanged.
 
 A successful proof check applies to the exact statements in this commit. Review [the theorem index](../docs/theorems.md) and definitions to judge the match with the manuscripts. Numerical tests play no part in the proof.
 

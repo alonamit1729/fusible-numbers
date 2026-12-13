@@ -24,8 +24,11 @@ FNR==NR {next}
   if ($0 !~ /depends on axioms: \[propext(, Classical.choice)?(, Quot.sound)?\]$/) exit 1
   total++
 }
-END {if (empty != 8 || total != count || count != 722) exit 1}
+END {if (empty != 9 || total != count || count != 762) exit 1}
 ' Audit.lean "$log"
-test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$log")" -eq 645
+test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$log")" -eq 680
 test "$(grep -Fxc "'ENX.Scan.visits_le' depends on axioms: [propext, Quot.sound]" "$log")" -eq 1
-echo "Audit passed for all 722 named declarations."
+for name in ENX.Pay.normal ENX.Pay.child ENX.Pay.phase ENX.Pay.restart ENX.Stretch.Last.valid ENX.Stretch.Last.lower ENX.Stretch.Context.id ENX.Stretch.put_top ENX.Ord.Near.lt; do
+  test "$(grep -Fxc "'$name' does not depend on any axioms" "$log")" -eq 1
+done
+echo "Audit passed for all 762 named declarations."

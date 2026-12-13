@@ -1,0 +1,303 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{184458}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}FUSIBLE NUMBERS}\rhead{\small A single successor step}
+\cfoot{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\e}{\varepsilon_0}
+\newcommand{\R}{\mathcal R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\fu}{\mathbin{\sim}}
+\newcommand{\bb}[1]{2^{-{#1}}}
+\newcommand{\om}{\omega}
+\newcommand{\eps}{\varepsilon_0}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ink}\small LEAN CAMPAIGN \quad / \quad RESEARCH NOTE \hfill 13 DECEMBER 2026}
+\par\bigskip
+{\LARGE\bfseries A single successor step for the inverse gap\par}
+\medskip
+\noindent Supplement to \emph{On several questions concerning fusible numbers}
+and \emph{The diagonal cut for the inverse gap}
+
+\medskip
+Starting with zero, form fusible numbers by applying
+$a\fu b=(a+b+1)/2$ when $|a-b|<1$. For a fusible $x$ let $h(x)$
+denote the greatest height of a fusion tree for $x$, counting edges.
+Write $g(x)$ for the distance to the next fusible number and
+$Q(x)=1/g(x)$. We use two results of the unified paper. First,
+$Q(x)=2^{h(x)+1}$. Second, $g(n)$ is the unique largest gap whose
+left endpoint is at least the integer $n$.
+
+Set $\tau_0=1$, $\tau_{j+1}=\omega^{\tau_j}$. The previous note
+placed $Q(n)$ between consecutive values of the diagonal
+$F_{\eps}(j)=F_{\tau_j}(j)$. Here we fix the numerical argument at
+two and change the ordinal index by just one.
+
+\begin{theorem}\label{main}
+Let $n\ge4$ be an integer, $A=\tau_{n-2}$ and $k=h(n-1)$. Then
+\[
+\boxed{\displaystyle F_A(k-1)<h(n)<Q(n)<F_{A+1}(2).}
+\]
+In particular $F_A(2)<Q(n)<F_{A+1}(2)$. At $n=3$ we have instead
+\[
+ F_{\omega+1}(2)<h(3)<Q(3)<F_{\omega+2}(2).
+\]
+For every $n\ge3$, the least positive $t$ with
+$F_{\tau_{n-1}}(t)>Q(n)$ is two. At $n=2$ it is three.
+\end{theorem}
+
+The central observation is a comparison between consecutive integers.
+For $n\ge3$ it gives $Q(n)<F_{\tau_{n-2}}(Q(n-1))$. Apply the bound
+at argument two to $n-1$ and the result follows from two iterations
+of the same function. The earlier diagonal inequalities now hold from
+$n=3$ onward, since $n-1\ge2$ and $n-2\le h(n-1)-1$ in this range.
+For the second comparison use $h(m)\ge2m$ by induction for integers
+$m\ge0$.
+
+\head{A qualification.}
+Consecutive indices alone do not imply a cut in the ordinal order.
+Even finite indices can give arbitrarily large values at two.
+Section~5 gives the precise comparison for indices with bounded
+coefficients, and explains which direction needs that restriction.
+
+\newpage
+\section{Growth under a change of input}
+We use the conventions of Erickson, Nivasch and Xu~\cite{ENX}.
+Below $\eps$ write ordinals in Cantor normal form. Let $\norm{\alpha}$
+be the maximum coefficient anywhere in this form, including recursively
+in exponents, with $\norm{0}=0$. For $t\ge1$ let $[\alpha]_t$ denote
+the predecessor at a successor. At a nonzero limit remove one last copy
+of $\omega^\beta$. Replace it by $\omega^\gamma t$ if $\beta=\gamma+1$
+and by $\omega^{[\beta]_t}$ otherwise. Put
+\[
+ F_0(t)=t+1,\qquad F_{\beta+1}(t)=F_\beta^{\,t}(t),\qquad
+ F_\lambda(t)=F_{[\lambda]_t}(t)
+\]
+at nonzero limits $\lambda$, where the superscript indicates iteration.
+
+Hardy descent from $(\alpha,t)$ replaces $\alpha$ by $[\alpha]_t$,
+increasing $t$ by one at successors only. At zero the final argument is
+$H_\alpha(t)$. We recall the identities
+\[
+ F_\alpha(t)=H_{\omega^\alpha}(t),\qquad
+ H_{\omega^\beta c}(t)=F_\beta^{\,c}(t).
+\]
+They follow by exhausting the last copy before the earlier ones.
+The visiting lemma of Section~14 of the unified paper says that
+$\rho<\alpha$ with $\norm{\rho}<t$ must be visited. At a limit,
+$[\alpha]_t>\rho$ under these hypotheses. We also use monotonicity
+in the numerical argument, proved in Section~4 below.
+
+\begin{lemma}\label{growth}
+Let $A=\tau_j$ with $j\ge1$ and $G=F_A$. Then
+$G(2)\ge8$, and $G(t+1)\ge2G(t)$ for $t\ge2$.
+\end{lemma}
+\begin{proof}
+We have $F_\omega(2)=F_2(2)=8$, since $F_1(x)=2x$ and $F_2(x)=x2^x$.
+For larger towers visit $\omega^\omega$ of norm one. More generally
+$F_\beta(x)\ge2x$ for nonzero $\beta$ and $x\ge2$, by equality at
+$\beta=1$ and visitation of $\omega$ otherwise.
+
+Put $b=[A]_t$. Then $0<b<A$ and $\norm b\le t$. The descent from
+$(\omega^A,t+1)$ visits $\omega^b\cdot2$ since its norm is at most
+$t$. Thus
+\[
+ G(t+1)\ge F_b(F_b(t))\ge2F_b(t)=2G(t).
+\]
+In fact the same argument works for any nonzero limit $A$ with
+$\norm A\le t$.
+\end{proof}
+
+\newpage
+\section{Passing from one integer to the next}
+Write $N=n-1\ge2$, $A=\tau_{N-1}$, $G=F_A$, $k=h(N)$, and
+$u_i=N+1-2^{-i}$. The exact height identity and the grid lower
+bound of the preceding note are
+\[
+ h(N+1)=1+h(u_{k+1}),\qquad G(t)\le h(u_i)\quad(i\ge t+2,\ t\ge1).
+\]
+The latter follows by applying the two preliminary intervals in that
+note before the iteration argument. The proof works from $N=2$.
+Since $h(x+1)\ge2(h(x)+1)$, we have $k\ge6$ and hence
+\begin{equation}\label{lower}
+                    G(k-1)<h(N+1).
+\end{equation}
+
+\head{A uniform grid upper bound.}
+We need a slightly less precise estimate that includes $N=2$,
+\begin{equation}\label{upper}
+                      2^{h(u_i)+1}\le G(i+5)\qquad(i\ge0).
+\end{equation}
+Here are the changes to the proof in Section~14 of the unified paper.
+The longest accepted run of consecutive positions beginning at $i+1$
+ends at $h(u_i)+1$. Indeed a word of length $d$ represents the point
+$u_i+2^{-i-d}$, and the next word would enter the open gap. The run
+therefore makes $h(u_i)-i$ transitions. The first state after $N$
+has code $r_1<\tau_N$ with $\norm{r_1}\le i+2$. The remaining codes
+strictly decrease, with $\norm{r_j}\le i+j+1$.
+
+Use $D(r)=\omega^2(r+1)$. The first target $D(r_1)$ is at most
+$\omega^2\tau_N=\tau_N$, since $N\ge2$. Its norm is at most $i+4$.
+Indeed left multiplication adds two on the left of each finite exponent
+and fixes each infinite exponent. A finite final coefficient increases
+by at most one. Thus the first target is either the initial ordinal or
+is visited from input $i+5$. This argument also works for finite leading
+exponents, which is why it covers $N=2$.
+
+At target $j$ an argument $v\ge i+j+2$ increases to $v2^v$ on exhausting
+the final $\omega^2$. The next target is at most the remaining ordinal
+and has norm at most $i+j+4<v2^v$. Thus the comparison continues. At
+the last transition it yields at least $2^{h(u_i)+1}$, proving
+\eqref{upper} since $H_{\tau_N}=G$.
+
+\newpage
+\section{Two iterations suffice}
+Applying \eqref{upper} with $i=0$ and $i=k+1$ gives
+\[
+ Q(N)\le G(5),\qquad Q(N+1)\le 2G(k+6).
+\]
+By Lemma~\ref{growth} and $k+8\le2^{k+1}=Q(N)$ we obtain
+\begin{equation}\label{carry}
+          Q(N+1)\le G(k+7)<G(Q(N))\le G(G(8)).
+\end{equation}
+
+\begin{lemma}
+For $A=\tau_{N-1}$ and $N\ge2$,
+\[
+                   G(G(8))\le F_{A+2}(2)\le F_{\tau_N}(2).
+\]
+\end{lemma}
+\begin{proof}
+Put $v=F_{A+1}(2)=G(G(2))\ge8$. Then $F_{A+2}(2)=G^v(v)$,
+which dominates $G(G(8))$ by monotonicity and $G(x)\ge x$.
+
+For $N=2$ the successive limit steps of the fast hierarchy at two are
+\[
+              \omega^\omega,\quad \omega^2,\quad \omega\cdot2,
+              \quad\omega+2 .
+\]
+For $N\ge3$ we have $A>\omega$. The target $\omega^{A+\omega}$
+is strictly below $\omega^{\tau_N}$ and has norm one. Hence
+$F_{\tau_N}(2)\ge F_{A+\omega}(2)=F_{A+2}(2)$ by visitation and one
+limit step. Directly visiting $\omega^{A+2}$ would fail the strict
+norm test.
+\end{proof}
+
+It follows that $Q(n)<F_{\tau_{n-1}}(2)$ for all $n\ge3$. Every
+$F_\beta(1)$ equals two by induction, so this input is optimal. For
+$N\ge3$ we can now apply the same inequality at $N$ to get $Q(N)<G(2)$.
+Substitution into \eqref{carry} gives
+\[
+                  Q(N+1)<G(G(2))=F_{A+1}(2).
+\]
+Together with \eqref{lower} this proves the main estimate.
+
+\head{Small integers.}
+The digit test in the second unit accepts a nonempty deficit precisely
+when the number of set bits after the leading position $d$ is at most
+$d+1$. For $u_i=2-2^{-i}$ a run starting at $i+1$ thus has maximum
+length $i+3$. Hence $h(u_i)=2i+2$, so $h(1)=2$ and $h(2)=1+h(2-2^{-3})=9$.
+Thus $F_\omega(2)=8<Q(2)=1024<F_\omega(3)=F_2^3(3)$. At $N=2$,
+\eqref{lower} gives $F_\omega(8)=F_{\omega+1}(2)<h(3)$, proving
+that the previous upper index really must change at three.
+
+\newpage
+\section{Comparing inputs below the coefficient norm}
+For use with arbitrary indices we give a proof of strict monotonicity
+in the numerical argument. In the earlier visiting argument the entire
+target had to have small coefficients. Here equal initial terms of the
+two normal forms can have arbitrarily large coefficients.
+
+Write $b\prec_s a$ for the following recursive comparison. Zero precedes
+every positive ordinal, and nothing precedes zero. For positive ordinals
+$b=\omega^\beta c+w$ and $a=\omega^\alpha d+v$, with their leading
+terms separated, require one of the following.
+\begin{enumerate}
+\item $\beta\prec_s\alpha$, $c\le s$ and $\norm w\le s$.
+\item $\beta=\alpha$, $c<d$ and $\norm w\le s$.
+\item $\beta=\alpha$, $c=d$ and $w\prec_s v$.
+\end{enumerate}
+This implies $b<a$, and follows from $b<a$ when $\norm b\le s$.
+
+\begin{lemma}
+If $b\prec_s a$ and $s<t$, then $b\prec_s[a]_t$ unless $a$ is a
+successor with $b=[a]_t$.
+\end{lemma}
+\begin{proof}
+Induct on the normal form of $a$. A nonempty tail leaves the leading
+term intact, so only case 3 needs induction, on that tail. Otherwise
+remove a last copy of $\omega^\alpha$. When $\alpha=0$ the step is an
+ordinary predecessor. For $\alpha>0$ the replacement is a single term
+with exponent $[\alpha]_t$. A smaller leading exponent $\beta$
+satisfying case 1 stays smaller in the recursive comparison by induction,
+or equals $[\alpha]_t$ when $\alpha$ is a successor. In that event the
+new coefficient $t$ exceeds $c$. If copies of $\omega^\alpha$ remain,
+the only new comparison needed is when $c=d-1$ and the leading exponents
+agree. Then compare $w$ to the replacement by the same argument, since
+$\norm w\le s$ and $w<\omega^\alpha$.
+\end{proof}
+
+Consequently Hardy descent from $(a,t)$ visits $b$. For a limit $a$
+and $0<t<j$, $[a]_t\prec_t[a]_j$ by induction on the final exponent.
+A successor exponent gives coefficients $t<j$, and a limit exponent
+uses case 1 with coefficient one. Common prefixes use case 3.
+It follows by induction on $a$ that $H_a(t)<H_a(j)$. At a successor
+apply induction to the common predecessor. At a limit descend first
+from $[a]_j$ to $[a]_t$ with argument at least $j$, then apply induction
+at $[a]_t$. The base case is $H_0(t)=t$.
+
+\newpage
+\section{Which indices lie above the gap?}
+For $n\ge4$ keep $A=\tau_{n-2}$ and $k=h(n-1)$.
+Take any $\alpha<\eps$ and integer $t$ satisfying
+\[
+                \norm{\alpha}<k-1,\qquad 2\le t\le k-1.
+\]
+Then the following two equivalences hold.
+\[
+\begin{aligned}
+ F_\alpha(t)<h(n)&\quad\Longleftrightarrow\quad \alpha\le A,\\
+ Q(n)<F_\alpha(t)&\quad\Longleftrightarrow\quad A<\alpha .
+\end{aligned}
+\]
+
+Indeed, for $\alpha<A$, the descent evaluating $F_A(k-1)$ visits
+$\omega^\alpha$ since its norm is less than $k-1$. Monotonicity then
+gives $F_\alpha(t)\le F_A(k-1)$, which also holds for $\alpha=A$.
+For $\alpha>A$, the target $\omega^{A+1}$ has norm one. It is either
+$\omega^\alpha$ itself or is visited from argument $t$. Hence
+$F_\alpha(t)\ge F_{A+1}(2)>Q(n)$. The latter argument needs only
+$t\ge2$, with no upper bound on $t$ or on the coefficients of $\alpha$.
+
+\head{Why restrict coefficients?}
+At input two, $F_m(2)\ge m+3$ for each finite $m$. Indeed
+$F_{m+1}(2)=F_m(F_m(2))>F_m(2)$ by strict monotonicity. Taking
+$m=Q(n)$ therefore gives a finite index below $A$ for which
+$F_m(2)>Q(n)$. The bounded comparison cannot be promoted to an
+unrestricted equivalence.
+
+\head{Formal record.}
+In \texttt{ENX}, see \texttt{narrow\_band},
+\texttt{gap\_input\_cut} and \texttt{diagonal\_from\_three} for the
+successor, input and diagonal comparisons. The small cases are
+\texttt{second\_wall} and \texttt{third\_wall}. The nonuniform
+coefficient comparison is \texttt{Ord.near\_visit}, with strict
+monotonicity in \texttt{Ord.H\_strict}. See \texttt{index\_cut},
+\texttt{index\_above} and \texttt{finite\_counter} for this section.
+The archive also contains the earlier proofs used in Section~2.
+The new arguments extend the earlier note without changing either
+authored manuscript.
+\par\normalsize\begin{thebibliography}{1}
+\bibitem{ENX} J. Erickson, G. Nivasch and J. Xu. Fusible numbers and Peano Arithmetic. \emph{Logical Methods in Computer Science} 18(3), 6:1--6:26, 2022. \href{https://arxiv.org/abs/2003.14342}{arXiv:2003.14342}.
+\end{thebibliography}
+\end{document}

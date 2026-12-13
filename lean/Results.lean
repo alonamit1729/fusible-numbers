@@ -35,3 +35,5 @@ import Results.PeakScan
 import Results.DescentBudget
 import Results.DiagonalCut
 import Results.GridLevel
+import Results.IndexCut
+import Results.SmallWalls

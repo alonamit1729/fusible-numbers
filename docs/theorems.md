@@ -19,6 +19,7 @@ Numbering follows the [combined manuscript](../papers/On-several-questions-conce
 | Topic | Selected declarations |
 | --- | --- |
 | Lower bounds and the sharp diagonal cut | [`ENX.inverse_gap_lower`](../lean/Results/Lower.lean), [`ENX.one_shift_bounds`](../lean/Results/OneShift.lean) and [`ENX.diagonal_cut`](../lean/Results/DiagonalCut.lean) |
+| Adjacent ordinal levels and the small cases | [`ENX.narrow_band`, `ENX.index_cut`](../lean/Results/IndexCut.lean), [`ENX.gap_input_cut`, `ENX.diagonal_from_three`](../lean/Results/SharpInput.lean), [`ENX.second_wall`, `ENX.third_wall`](../lean/Results/SmallWalls.lean) |
 | Gaps on dyadic grids | [`ENX.closed_grid_minimum`](../lean/Results/GridPeak.lean) and [`ENX.grid_additive`](../lean/Results/GridLevel.lean) |
 | Shared fusion programs | [`ENX.Sharing.small_program`](../lean/Results/Circuits.lean) and [`ENX.Sharing.sharp_cap`](../lean/Results/Frontier.lean) |
 | Shortest programs and eventual growth | [`ENX.Sharing.shortest_correct`](../lean/Results/Shortest.lean) and [`ENX.Sharing.Optimal.ray`](../lean/Results/Peel.lean) |

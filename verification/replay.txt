@@ -1,9 +1,9 @@
 Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-Audit passed for all 722 named declarations.
-Replaying all 722 audited declarations and their dependencies
+Audit passed for all 762 named declarations.
+Replaying all 762 audited declarations and their dependencies
 Lean default kernel accepts the solution
 con-ron: 2 inductive blocks modelled in-process: Lean.Syntax, ENX.Scan.R (49 generated records, checked by the fold as declarations and not counted as records of the file)
-con-ron: accepted 9756 declarations (--verified)
+con-ron: accepted 9929 declarations (--verified)
 Direct theorem type in single-root export: Pilot.conjecture71 : Pilot.Conjecture71
 Exported axioms: Classical.choice, Quot.sound, propext
 All 12 expected proof milestones present. Five reverse or failure reductions absent.
@@ -11,6 +11,11 @@ Lean default kernel accepts the solution
 con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
 con-ron: accepted 4956 declarations (--verified)
 Combined replay and separate check of Pilot.conjecture71 passed.
+Separate single-root export of ENX.index_cut
+Lean default kernel accepts the solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 6168 declarations (--verified)
+ENX.index_cut replay passed.
 Separate single-root export of ENX.diagonal_cut
 Lean default kernel accepts the solution
 con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)

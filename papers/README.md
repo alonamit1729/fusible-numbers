@@ -9,8 +9,9 @@ The [combined paper](On-several-questions-concerning-fusible-numbers.pdf) gives 
 | [A stronger lower bound for the inverse gap](supplements/ENX-stronger-gap-bound.pdf) | [TeX](supplements/ENX-stronger-gap-bound.tex) |
 | [Dyadic grids and the inverse gap](supplements/ENX-grid-gaps.pdf) | [TeX](supplements/ENX-grid-gaps.tex) |
 | [The diagonal cut for the inverse gap](supplements/ENX-diagonal-cut.pdf) | [TeX](supplements/ENX-diagonal-cut.tex) |
+| [A single successor step for the inverse gap](supplements/ENX-single-successor.pdf) | [TeX](supplements/ENX-single-successor.tex) |
 
-These notes follow the successive improvements. For the sharp integer shift, start with the last note.
+For the sharp integer shift, start with the diagonal cut. The last note compares the reciprocal gap to two adjacent ordinal indices and treats the small exceptional cases.
 
 ## Shared representations
 
