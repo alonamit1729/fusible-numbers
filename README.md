@@ -1,11 +1,34 @@
 # Fusible numbers
 
-This repository accompanies work on the questions of Erickson, Nivasch and Xu concerning fusible numbers. Starting from zero, one may fuse two previously constructed numbers when their distance is strictly less than one. The result is
+A fusible number is the value of a finite tree whose leaves are zero. Each fork takes two values $a,b$ with $|a-b|<1$ and returns $(a+b+1)/2$. The papers below prove that every fusible number is meek, resolving Conjecture 7.1 of Erickson, Nivasch and Xu in [*Fusible numbers and Peano Arithmetic*](https://arxiv.org/abs/2003.14342).
 
-$$
-a \mathbin{\sim} b = \frac{a+b+1}{2}.
-$$
+## Papers
 
-The main formalization concerns Conjecture 7.1 of [*Fusible numbers and Peano Arithmetic*](https://arxiv.org/abs/2003.14342). It proves that every fusible number is meek.
+| Manuscript by Alon Amit and ChatGPT | Files |
+| --- | --- |
+| *On several questions of Erickson, Nivasch and Xu concerning fusible numbers* · Heights, order types, gaps and algorithms | [PDF](papers/On-several-questions-concerning-fusible-numbers.pdf) · [LaTeX](papers/On-several-questions-concerning-fusible-numbers.tex) |
+| *Every fusible number is meek* · Self-contained proof of Conjecture 7.1 | [PDF](papers/Every-fusible-number-is-meek.pdf) · [LaTeX](papers/Every-fusible-number-is-meek.tex) |
 
-The repository is being prepared for reproducible verification. The manuscripts and Lean development are works in progress.
+These are working manuscripts. The [supplements](papers/README.md) and [Lean results](docs/theorems.md) extend the combined paper. In particular, the [diagonal cut](papers/supplements/ENX-diagonal-cut.pdf) answers the integer-shift question in Section 17.
+
+## Reproduce the proofs
+
+Use a POSIX shell with Git, Python 3 and [Elan](https://github.com/leanprover/elan). Elan selects **Lean 4.36.0** from the [toolchain file](lean/lean-toolchain). Allow the initial toolchain download or install it first with `elan toolchain install leanprover/lean4:v4.36.0`. The proof uses Lean's standard distribution, with no Mathlib dependency.
+
+```sh
+git clone https://github.com/alonamit1729/fusible-numbers.git
+cd fusible-numbers
+sh verification/check.sh
+```
+
+This builds the proofs, audits the axiom dependencies of the declarations in [Audit.lean](lean/Audit.lean), then replays one combined export with `leanchecker` and `con-ron --verified`. It also checks the type and dependencies of `Pilot.conjecture71` in a separate export and runs both checkers on that export. A successful run ends with `Combined replay and separate check of Pilot.conjecture71 passed.`
+
+See [verification details](verification/README.md) for the audit counts, targeted checks and optional numerical tests. For repeatable comparisons, record the commit with `git rev-parse HEAD`.
+
+## Reading the formalization
+
+Start with the [finite-tree statement](lean/Pilot/TreeSpec.lean). Its [equivalence proof](lean/Pilot/TreeBridge.lean) connects it to the [successor formulation](lean/Pilot/Target.lean). The [main proof](lean/Pilot.lean) proves the conjecture and identifies the ordinary, meek, and binary-digit sets.
+
+- [Theorem index](docs/theorems.md) maps claims in the papers to Lean declarations.
+- [Technical guide](lean/README.md) explains the proof and the cost models.
+- [Python examples](python/) implement the digit test, successors, and shared representations. They are tested separately from the formal proofs.

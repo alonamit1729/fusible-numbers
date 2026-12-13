@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{184458}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}FUSIBLE NUMBERS}\rhead{\small Optimal shared representations}\cfoot{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\fu}{\mathbin{\sim}}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\quad}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ink}\small LEAN CAMPAIGN \quad / \quad RESEARCH NOTE \hfill 13 DECEMBER 2026}
+\par\bigskip
+{\LARGE\bfseries How far can a fusion program reach?\par}
+\medskip
+\noindent A sharp bound in terms of the number of gates and the denominator
+\bigskip
+
+Initially we have only $0$. Each gate takes two stored numbers $u,v$, possibly equal, with $|u-v|<1$ and stores $u\fu v=(u+v+1)/2$. Earlier numbers remain available. We may output any stored number. For a fusible $x$, let $s(x)$ be the smallest number of gates in such a program. Write $\nu(x)$ for the exponent of its reduced denominator $2^{\nu(x)}$.
+
+Every gate increases the maximum by at most $1/2$. Achieving this increase requires fusing the current maximum with itself. But self-fusion merely adds $1/2$ and cannot increase the denominator beyond $2$ if we start at zero. How much distance must we sacrifice to attain a prescribed precision?
+
+\begin{theorem}\label{extreme}
+Let $2\le k\le m$. Define $z_0=0$, $z_1=1/2$ and $z_{j+2}=z_{j+1}\fu z_j$. Then
+\[
+\boxed{\displaystyle \max_{s(x)\le m,\ \nu(x)\ge k} x
+ = z_k+\frac{m-k}{2},\qquad
+ z_k=\frac{k}{3}+\frac{1-(-1/2)^k}{9}.}
+\]
+The maximizing value has precision exactly $k$ and costs exactly $m$ gates.
+\end{theorem}
+
+Thus the optimal construction for this extremum is particularly simple. Always fuse the two latest values until reaching $z_k$, then self-fuse $m-k$ times. For instance, at $m=5$ and $k=4$ the construction gives
+\[
+0,\quad \tfrac12,\quad \tfrac34,\quad \tfrac98,\quad
+\tfrac{23}{16},\quad \tfrac{31}{16}.
+\]
+The answer for $k=0$ is $m/2$. For $k=1$ the same upper bound holds but may fail to be attained when $m$ is even.
+
+\head{Consequences.}
+Every program producing $x$ requires at least $2x+(\nu(x)-2)/3$ gates. In particular, minimum gate count can exceed the minimum height of a representation tree by an unbounded amount. We give exact examples on page~3. These results complement the earlier upper bound $2\lfloor x\rfloor+2k(k+1)^2+2$ for \emph{every} fusible $x$ of precision $k$. They do not determine the maximum cost over all such $x$ in a bounded interval.
+
+\newpage
+\section{Two bounds on the stored values}
+Put $C(m,k)=z_k+(m-k)/2$ for all nonnegative integers $m,k$. The increments $d_j=z_{j+1}-z_j$ satisfy $d_0=1/2$ and $d_{j+1}=(1-d_j)/2$. Induction gives $1/4\le d_j\le1/2$. Thus each fusion is legal and $C(m,k)$ is nonincreasing in $k$. Solving the first-order recurrence gives $d_j=1/3+(-1/2)^j/6$. Summation yields the displayed formula for $z_k$.
+
+\begin{lemma}
+After any $m$ gates, there is an integer $j\ge1$ such that the stored values lie on the grid $2^{-j}\mathbb Z$ and satisfy the following bounds. All are at most $A=C(m,j)$, and at most one \emph{distinct} value exceeds $B=C(m,j-1)-1/2$.
+\end{lemma}
+\begin{proof}
+Initially take $j=1$, so $A=0$ and $B=-1/2$. In general, $A-B=d_{j-1}\in[1/4,1/2]$.
+
+If the two inputs are equal, retain $j$. The grid suffices since $j\ge1$. The new bounds are $A+1/2$ and $B+1/2$. The output is at most the former, and every old value is at most the latter since $A\le B+1/2$.
+
+If the inputs are different, their sum is at most $A+B$. Increase $j$ by one, which suffices for the division by two. The new bounds are
+\[
+ C(m+1,j+1)=\frac{A+B+1}{2},\qquad C(m+1,j)-1/2=A.
+\]
+The first equality follows from the recurrence for $z_{j+1}$. The first bound covers the new output and exceeds $A$. The second covers all old values. The argument allows duplicate registers and gates that never contribute to the output.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{extreme}]
+A stored $x$ of precision at least $k$ forces $j\ge k$, so $x\le C(m,j)\le C(m,k)$. Using fewer gates only decreases this bound.
+
+For the converse, $z_j$ has precision exactly $j$. This holds for $j=0,1$. If $z_{j+2}$ lay on grid $2^{-(j+1)}\mathbb Z$, then $z_{j+1}=2z_{j+2}-z_j-1$ would lie on grid $2^{-j}\mathbb Z$, a contradiction. The recurrence itself gives the required upper bound on precision. Adding $(m-k)/2$ preserves precision $k\ge2$, since the numerator on that grid changes by an even integer. The stated construction therefore attains the bound.
+\end{proof}
+
+\newpage
+\section{Minimum height and minimum size}
+Unfolding a program gives a tree, and any root-to-leaf path uses at most as many gates as the program. Conversely, a short tree may require more gates than its height, even with unrestricted sharing.
+
+The proof on page~2 gives $x\le C(s(x),\nu(x))$ also at precisions zero and one. The closed form implies
+\[
+       6x+\nu(x)\le 3s(x)+2,
+\]
+since $1-(-1/2)^k\le 3/2$. The Lean development also proves this convenient weaker inequality directly.
+
+\begin{theorem}
+For each integer $r\ge0$, put $x=z_{6r+2}+r$. The minimum tree height for $x$ is $6r+2$ and its minimum gate count is $8r+2$.
+\end{theorem}
+\begin{proof}
+Take $k=6r+2$ and $m=8r+2$ in Theorem~\ref{extreme}. This gives the gate count and $\nu(x)=k$. The closed form gives $k-1<2x\le k$. By the height theorem of the unified paper the minimum tree height is $\max\{\nu(x),\lceil 2x\rceil\}=k$. Only its elementary top-strip construction is needed here.
+\end{proof}
+
+\head{An exact algorithm for individual inputs.}
+The extremal formula need not identify the shortest program for a given $x$. Our Lean function \texttt{ENX.Sharing.shortest} first checks membership, then tries successive budgets through the proved cubic-overhead bound. It skips budgets violating the precision, magnitude or linear inequality above. Within a budget it enumerates unordered input pairs with repetition, keeping only strictly increasing outputs at most $x$. With $n$ gates left after producing $y$, the branch must have $2x\le2y+n$.
+
+To see completeness, fix any successful program within the budget. Starting at zero, repeatedly choose its least stored value above the current maximum until reaching $x$. Both inputs producing that value are strictly smaller by legality, so they are already available. Every selection consumes at least one remaining register of the original program. Each increase is at most $1/2$, so the pruning test succeeds along this branch. The first successful budget therefore gives a shortest program. This search may be expensive.
+
+\head{Verification.}
+In \texttt{Results/Frontier.lean}, \texttt{sharp\_cap} proves Theorem~1 in recurrence form. The geometric sum above is an elementary simplification on paper. \texttt{Tradeoff.lean} proves the linear bound and \texttt{separation}. \texttt{Ordered.lean} and \texttt{Shortest.lean} prove the exact algorithm correct, including failure precisely on nonfusible rational inputs. Its running time has no polynomial guarantee. See also the companion note \emph{Small shared representations of fusible numbers} and the unified paper, Sections 11 and 17.
+\end{document}

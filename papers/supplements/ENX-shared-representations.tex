@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{184458}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}FUSIBLE NUMBERS}\rhead{\small Shared representations}\cfoot{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\fu}{\mathbin{\sim}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ink}\small LEAN CAMPAIGN \quad / \quad RESEARCH NOTE \hfill 13 DECEMBER 2026}
+\par\bigskip
+{\LARGE\bfseries Small shared representations of fusible numbers\par}
+\medskip
+\noindent Supplement to \emph{On several questions concerning fusible numbers}
+\bigskip
+
+Start with zero. A fusion gate takes two previously available values $u,v$, possibly the same, and stores
+\[
+                 u\fu v=(u+v+1)/2,\qquad |u-v|<1.
+\]
+All previous values remain available. The output can be any stored value. This is a straight-line program, or equivalently a representation with shared subtrees. Its size is the number of gates. Write $\F$ for the resulting set of values and $s(x)$ for the least size producing $x$.
+
+\begin{theorem}\label{main}
+Let $x\in\F$, let $n=\lfloor x\rfloor$, and write the reduced denominator of $x$ as $2^k$. Then
+\[
+ \boxed{\max\{\lceil 2x\rceil,k\}\ \le\ s(x)\
+ \le\ 2n+2k(k+1)^2+2.}
+\]
+\end{theorem}
+Thus for fixed precision the excess over the elementary lower bound is bounded independently of the integer part. On a bounded interval the number of gates is polynomial in the binary input length. In contrast $s(2^j)=2^{j+1}$, since each gate raises the largest available value by at most $1/2$, and self-fusion attains this rate. No algorithm listing the gates explicitly can have polynomial running time in the binary input length on all inputs.
+
+\head{Example.}
+The number $49/32$ can be made in five gates, the minimum allowed by its denominator. Compute
+\[
+  a=0\fu0,\qquad b=0\fu a,\qquad c=0\fu b,\qquad
+  d=b\fu c,\qquad x=b\fu d .
+\]
+Here $b=3/4$, $c=7/8$ and $d=21/16$. The same gate for $b$ is used three times. No input on the half-unit grid works at the last gate. The inputs $1$ and $3/2$ would require partners $17/16$ and $9/16$ respectively, both nonfusible by the digit test.
+
+\head{Scope.}
+Theorem~\ref{main} gives a size bound for the question in Section~17 of the unified paper. We use its digit characterization, height theorem and scanner correctness. The new step is to reverse the scanner while retaining shared gates. The Lean theorem proves existence. It does not compute a shortest program.
+
+\newpage
+\section{Changing a single leaf}
+
+Write $b_i=2^{-i}$. A value on mesh $i$ is an integral multiple of $b_i$. Unfold a gate into a tree by recursively substituting its inputs, and count height in edges. A tree of height $h$ has value on mesh $h$, by induction. In a program of size $s$ no path traverses more than $s$ gates. This gives the denominator part of the lower bound.
+
+\begin{lemma}\label{raise}
+Let $a$ be available at unfolded height $h$. For every $i\ge h$, at most $i$ additional gates suffice to produce
+\[
+                          a+b_h-b_i .
+\]
+\end{lemma}
+\begin{proof}
+Select a deepest leaf in the unfolding. Replace that one occurrence of zero by $1-b_{i-h}$, constructed in $i-h$ gates by successively fusing with zero. Copy just the $h$ gates on the path back to the root, reusing each unchanged sibling. The increase is halved at every step, giving the required increment $2^{-h}(1-b_{i-h})$.
+
+To check legality, consider a copied gate $u\fu v$ where $u$ is the changed input before replacement and has height $r$. Then $v$ has height at most $r$. Both old inputs are on mesh $r$, so $v+1-u\ge b_r$. The increase in $u$ is $b_r(1-b_{i-h})<b_r$. This preserves the strict inequality even if the old margin was exactly $b_r$. The other inequality is immediate. If $i=h$ we may simply keep $a$.
+\end{proof}
+
+A positive point of $\F$ is \emph{isolated} if it has an immediate predecessor. Otherwise it is a limit. At an isolated point $a$ of reduced denominator $2^h$, the predecessor is $a-b_h$ and the maximum height is $h$ by the structural and height results of the unified paper. Thus \emph{every} representation of $a$ has height $h$.
+
+\begin{lemma}\label{back}
+Suppose $a$ is isolated and available, $L=b_h$ as above, and $d=b_{i+1}$ with $i\ge h$. In at most $i$ gates we can prepare a single value $C$ such that for every $0\le S\le d$,
+\[
+ y=a-L+1-2S\quad\Longrightarrow\quad C\fu y=a+1-d-S.
+\]
+\end{lemma}
+\begin{proof}
+Take $C=a+L-2d$ by Lemma~\ref{raise}. The same $C$ works for all suffixes $S$.
+Now $C\fu y=a+1-d-S$. Indeed
+\[
+             y-C=1-2L+2d-2S\in[1-2L,1-L]\subset(-1,1)
+\]
+since $0<L\le1/2$. This includes both endpoints of the suffix interval.
+\end{proof}
+
+\newpage
+\section{Reversing the digit test}
+
+We recall the facts about the scanner used here. In the unit ending at the integer $N+1$, read the one bits of the deficit from this endpoint in decreasing order of weight. An empty prefix starts at state $a=N$. A stored prefix has value $z$, last position $\ell$ (zero initially), and doubling count $c$ (zero initially). Unless exhausted, it points to a state $a$ on mesh $\ell-c$, where $c\le\ell$. When the next position is $j>\ell$, its weight at the state is $d=b_{j-c}$. We use a fixed maximum position $k$ throughout.
+
+The scanner keeps all earlier records. Each state is itself represented by a record in a lower unit or by zero. At a positive limit the transition appends the scaled bit to the state. At an isolated point it obtains the predecessor by following parent pointers through a carry and possibly appending one replacement bit. In either case there is at most one recursive append, in a lower unit. All requested positions are at most $k$. These are the append and carry properties proved in Section~15.
+
+\head{Invariant.}
+Keep a program producing the values of the stored records. For a live record also keep the following rule, usable after any extension of the program. Given an available $a+1-D$ with $0\le D\le b_{\ell-c}$, we can produce
+\[
+                        z-2^{-c}D
+\]
+in at most $\ell$ further gates. The rule for an empty prefix is the identity since $z=a+1$.
+
+\head{Limit.}
+The new state is $a-d$, the new prefix $z-b_j$, and $c$ stays fixed. Given $(a-d)+1-D$ use the old rule with $d+D$. This fits since $D\le d$ and $2d\le b_{\ell-c}$. The old rule returns $(z-b_j)-2^{-c}D$ as required.
+
+\head{Isolated.}
+The new state is $a-L$ and the shift becomes $c+1$. Given $(a-L)+1-D$, we have $0\le D\le 2d$. Use Lemma~\ref{back} with $S=D/2$ and $i=j-c-1$. Indeed $h\le\ell-c\le i$ by alignment. Feed the result to the old rule with suffix $d+D/2$. It returns
+\[
+                (z-b_j)-2^{-(c+1)}D .
+\]
+Prepare $C$ once when creating the record, using at most $i\le k$ gates. The old state $a$ remains available after the carry. Each use of the new rule costs just $1+\ell\le j$ gates at most, since $C$ is already stored.
+
+\head{Zero.}
+One final bit exhausts the record. Construct $1-d$ in $j-c$ gates by repeatedly fusing with zero. The old rule with suffix $d$ now gives $z-b_j$. No further rule is needed for this exhausted record.
+
+\newpage
+\section{Counting the gates}
+A new live record can be realized immediately. Self-fuse its new state twice and apply its rule with suffix zero. This costs at most $2+j$ gates in addition to the at most $k$ gates for preparing $C$. The zero case above costs at most $k+\ell$. Thus a common bound per new record is
+\[
+                         B=2+2k .
+\]
+The rule and all earlier representations remain valid when gates are appended. This is why following an old parent pointer in a carry does not require rebuilding the corresponding program.
+
+For $x$ strictly between $n$ and $n+1$, initialize the integers through $n+1$ in $2(n+1)$ self-fusions. Run the weak scanner on mesh $k$. It returns $x$ since $x$ is fusible. Each of the $k$ positions creates at most $n+1$ records, by induction on the upper endpoint of the current unit. A rejected append creates no required output. Consequently
+\[
+                     s(x)\le 2(n+1)+k(n+1)B .
+\]
+For integers self-fusion alone suffices.
+
+\head{Removing the factor $n+1$ from the overhead.}
+Put $a=\min(n,k)$ and $r=n-a$. We may build $x-r$ first. If $r>0$, this point lies in $[k,k+1)$ on mesh $k$, so it is fusible by the full-grid lemma of the unified paper. The left endpoint is an integer. This argument does not assume that fusibility is preserved by arbitrary subtraction. Use the preceding bound with $a$ in place of $n$, then append $2r$ self-fusions. This proves
+\[
+     s(x)\le 2n+2+2k(k+1)^2,
+\]
+as claimed.
+
+\small\head{Generating the program.}
+In addition to its value pointer, give each live record a linked list of prepared operands. A limit transition retains the old list. An isolated transition puts $C$ at its head. Applying the rule means fusing successively with this list. Store each gate's height and a pointer to a deepest input so Lemma~\ref{raise} requires only a walk down one path and back. No tree needs to be unfolded.
+
+There are at most $k(k+1)$ noninteger records after the initial translation. Each uses $O(k+1)$ pointer operations, including the carry and its own newly emitted gates. Thus the construction uses $O(n+(k+1)^3)$ such operations, apart from input processing, on indices of $O(\log(n+k+2))$ bits. Even sequential access gives a polynomial in the input and explicit output lengths, since every output has at least $2n$ gates. This running-time argument is informal.
+
+\small\raggedright\head{Formal verification.}
+The four new Lean modules use the namespace \texttt{ENX.Sharing}. The files \texttt{Sharing.lean} and \texttt{Transport.lean} prove the path-copy and continuation lemmas. The file \texttt{SharedScan.lean} proves preservation through the actual recursive append, including both outcomes of carry. The proof in \texttt{Circuits.lean} replaces value references by indices into previously computed registers. It filters out invalid unused instructions and permits repeated inputs. The theorem \texttt{small\_program} assumes just the existence of an ordinary finite legal fusion tree for $x$. The lower bound for arbitrary programs follows from \texttt{Exec.bounds} and the mesh bound on reduced denominators.
+
+\head{What remains.}
+The companion \texttt{SharedProgram.py} produces and checks gate lists. Its code and running time have not been verified in Lean. The optimal dependence on $k$ and the complexity of finding a shortest list remain open here.
+
+\smallskip\noindent\small
+J. Erickson, G. Nivasch and J. Xu, \emph{Fusible numbers and Peano Arithmetic}, LMCS 18(3), 2022, \href{https://arxiv.org/abs/2003.14342}{arXiv:2003.14342}.
+\end{document}

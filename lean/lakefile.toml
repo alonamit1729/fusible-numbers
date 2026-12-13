@@ -1,0 +1,9 @@
+name = "fusiblePilot"
+version = "0.2.0"
+defaultTargets = ["Pilot", "Results"]
+
+[[lean_lib]]
+name = "Pilot"
+
+[[lean_lib]]
+name = "Results"

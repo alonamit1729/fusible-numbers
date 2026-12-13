@@ -1,0 +1,1961 @@
+% Compile twice with pdfLaTeX. No external figures or bibliography files.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.28in,textheight=9.14in,headsep=16pt]{geometry}
+\usepackage{amssymb}
+\usepackage{microtype,needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={On several questions of Erickson, Nivasch and Xu concerning fusible numbers},pdfauthor={Alon Amit and ChatGPT}}
+\newcommand*{\LeanRepository}{https://github.com/alonamit1729/fusible-numbers}
+\newcommand{\hf}{h_{\max}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon_0}
+\newcommand{\ot}{\operatorname{ot}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\fuse}{\mathbin{\sim}}
+\newcommand{\acc}{\operatorname{Acc}}
+\newcommand{\pred}{\operatorname{pred}}
+\newcommand{\bits}{P}
+\newcommand{\domi}{\sqsubseteq}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\parthead}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title[On several questions concerning fusible numbers]{On several questions of Erickson, Nivasch and Xu concerning fusible numbers}
+\author{Alon Amit}
+\author{ChatGPT}
+\date{December 13, 2026}
+\keywords{Fusible numbers, well-orders, dyadic rationals, binary trees, fast-growing hierarchy, polynomial time}
+\begin{document}
+\begin{abstract}
+A fusible number is obtained from zero by repeated applications of
+$(a,b)\mapsto(a+b+1)/2$ with $|a-b|<1$. We prove the conjecture
+of Erickson, Nivasch and Xu that every fusible number is meek.
+The proof gives a description of the fusible numbers in terms of
+binary digits. We use it to decide membership in polynomial time
+and to show that the largest gap beyond any nonnegative integer $n$
+is the first one. With the fast-growing hierarchy of Erickson,
+Nivasch and Xu, the reciprocal of this gap lies between
+$F_{\eps}(n-7)$ and $F_{\eps}(n-1)$ for $n\ge8$. The lower bound
+is theirs. We also determine the order type below every translate
+$x+1$ of a fusible number and all possible heights of a tree
+representing a given number. The proof of meekness has been
+formalized in Lean.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For real numbers $a,b$ with $|a-b|<1$, write
+\[
+                    a\fuse b=\frac{a+b+1}{2}.
+\]
+We call this operation a \emph{legal fusion}. The set $\F$ of
+\emph{fusible numbers} consists of zero and all numbers obtainable from
+zero by finitely many legal fusions. Equivalently, a fusible number is
+the value of a finite binary tree whose leaves have value zero and at
+each of whose internal nodes the values of the two children can be
+legally fused.
+
+The same number can have quite different trees. For instance,
+\begin{equation}\label{eq:example}
+        \frac{65}{32}
+        =\frac32\fuse\frac{25}{16}
+        =\frac98\fuse\frac{31}{16}.
+\end{equation}
+Is there a rule for choosing the two children using only the value
+of the parent? Since either child determines the other, it suffices
+to prescribe one of them.
+
+Erickson, Nivasch and Xu~\cite{ENX} proved that $\F$ is closed and
+well ordered, of order type $\varepsilon_0$. They proposed the
+following rule~\cite[Section 7]{ENX}. Let $s(x)$ denote the successor of
+$x$ in $\F$, and put $m=s(x)-x$. For $n\ge1$, let
+\[
+ w_n=2^{1-n}m,\qquad \ell_n=s(x)+1-w_n,\qquad
+ I_{x,n}=[\ell_n,\ell_{n+1}).
+\]
+The intervals $I_{x,n}$ partition $[x+1,s(x)+1)$, each taking the
+left half of the interval that remains. The prescribed child on
+$I_{x,n}$ is the $n$th successor $s^{(n)}(x)$. We prove that the rule
+always works.
+
+\begin{theorem}[{\cite[Conjecture 7.1]{ENX}}]\label{th:main}
+For every $x\in\F$, every integer $n\ge1$ and every $r\in\F\cap I_{x,n}$,
+there exists $z\in\F\cap[x+1-w_n,x+1)$ such that
+\[
+                         r=s^{(n)}(x)\fuse z.
+\]
+\end{theorem}
+
+
+In particular, on the first interval $[x+1,x+1+m/2)$ the theorem
+asserts that $2r-1-s(x)$ is fusible. On the next interval the same
+assertion holds with $s^{(2)}(x)$ in place of $s(x)$, and so on.
+Figure~\ref{fig:intervals} shows how the prescribed input changes
+as $r$ increases.
+
+\begin{figure}[!t]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(372,49)
+\put(20,18){\line(1,0){332}}
+\put(20,14){\line(0,1){9}}
+\put(186,14){\line(0,1){9}}
+\put(269,14){\line(0,1){9}}
+\put(310.5,14){\line(0,1){9}}
+\put(331.25,14){\line(0,1){9}}
+\put(341.625,14){\line(0,1){9}}
+\put(346.8125,14){\line(0,1){9}}
+\put(352,14){\line(0,1){9}}
+\put(20,3){\makebox(0,0){\small $x+1$}}
+\put(186,3){\makebox(0,0){\small $\ell_2$}}
+\put(269,3){\makebox(0,0){\small $\ell_3$}}
+\put(310.5,3){\makebox(0,0){\small $\ell_4$}}
+\put(352,3){\makebox(0,0){\small $s(x)+1$}}
+\put(103,32){\makebox(0,0){\small $s(x)$}}
+\put(227.5,32){\makebox(0,0){\small $s^{(2)}(x)$}}
+\put(289.75,32){\makebox(0,0){\small $s^{(3)}(x)$}}
+\put(328,32){\makebox(0,0){\small $\cdots$}}
+\end{picture}
+\caption{The prescribed child on each interval. A dividing point belongs to the interval on its right.}
+\label{fig:intervals}
+\end{figure}
+\subsection*{Consequences and related questions}
+Erickson, Nivasch and Xu~\cite[Section 8]{ENX}, henceforth ENX,
+ask for an upper bound on the reciprocal of the largest gap,
+for running-time bounds on their algorithms, and whether
+every height between two attainable heights is also attainable.
+We give our results here. The first two use the binary
+description developed for Theorem~\ref{th:main}.
+
+Write $m(x)=s(x)-x$ and let $g(n)$ be the largest gap between
+consecutive members of $\F\cap[n,\infty)$. Put $\tau_0=1$ and
+$\tau_{n+1}=\omega^{\tau_n}$. Thus $\eps=\sup_n\tau_n$.
+We follow the convention $F_{\eps}(j)=F_{\tau_j}(j)$ of ENX.
+Section~\ref{sec:hardy} recalls the definition of $F_\alpha$.
+
+\begin{theorem}[Largest gap]\label{th:g}
+For each nonnegative integer $n$, $g(n)=m(n)$, and this maximum
+is attained only at $n$. For $n\ge8$,
+\[
+ F_{\eps}(n-7)\ \le\ \frac1{g(n)}
+ \ \le\ F_{\tau_{n-1}}(3)\ \le\ F_{\eps}(n-1).
+\]
+\end{theorem}
+The first inequality is Theorem~1.2 of ENX. Our upper bound comes
+from following a single computation on consecutive binary ones.
+The states decrease in $\F$, and we can control the coefficients
+of ordinal codes for these states.
+
+\begin{theorem}[Algorithms]\label{th:poly}
+Membership in $\F$ is decidable in polynomial time for a rational
+given by its binary numerator and denominator. For dyadic input
+$r$, the least fusible number at least $r$ can also be found in
+polynomial time. For arbitrary rational input, both the weak and
+strict successors can be found in time polynomial in the combined
+lengths of the input and output.
+\end{theorem}
+Here and throughout, the \emph{weak successor} may equal the query.
+The strict successor must exceed it. The distinction is essential
+even for integers. We also analyze the recursions printed in ENX
+in Section~\ref{sec:printed}. They take exponentially many calls
+on some binary inputs.
+
+\begin{theorem}[Heights]\label{th:h}
+Let $\nu(z)$ be the least nonnegative integer $k$ for which
+$2^kz$ is an integer. The heights of the trees representing $z\in\F$
+are exactly the integers in
+\[
+  [\,\max\{\nu(z),\lceil2z\rceil\},\,\hf(z)\,],
+\]
+where the height counts edges on a longest root-to-leaf path and
+$\hf(z)$ is the maximum height. The tree obtained by always using
+the prescribed split attains the maximum.
+\end{theorem}
+ENX proved the existence of the maximum and the formula
+$m(z)=2^{-\hf(z)-1}$. The interpolation argument in
+Section~\ref{sec:height} is finite. Given any one tree it realizes
+every height between the stated lower endpoint and the height of
+that tree.
+
+For the order types, let $o(x)$ be the order type of
+$\F\cap[0,x)$ and put $\iota(x)=1+o(x)$, with ordinal addition
+in this order. The shift gives zero the index one and leaves
+infinite indices unchanged.
+\begin{theorem}[Initial segments]\label{th:cuts}
+For every $x\in\F$,
+\[
+             \iota(x+1)=\omega^{\iota(x)} .
+\]
+In particular $o(n)=\tau_n$ for every positive integer $n$.
+\end{theorem}
+ENX state the recurrence for the meek numbers in their Section~7.1.
+Theorem~\ref{th:main} makes it applicable to all fusible numbers.
+We include a direct proof in Section~\ref{sec:cuts} to explain
+the role of the intervals in Figure~\ref{fig:intervals}.
+
+
+\subsection*{Three sets and the order of the proof}
+We now turn to the proof of Theorem~\ref{th:main}. Three sets
+occur in the argument.
+\begin{itemize}
+\item[$\bullet$] $\F$ is generated from zero by \emph{all} legal fusions.
+\item[$\bullet$] $X$ is the set of \emph{meek} numbers, denoted by $\F''$
+in~\cite{ENX}. A number belongs to $X$ if it has a tree obeying the
+prescription of Theorem~\ref{th:main} at every node of value at least
+one. Below one we use the chain obtained by fusing with zero.
+Thus $X\subseteq\F$.
+\item[$\bullet$] $\M$ is defined in Section~\ref{sec:model} by a test on binary
+digits. Its definition involves neither of the other sets.
+\end{itemize}
+First we show that the prescribed split works in $\M$, using
+successors in $\M$. This gives $\M\subseteq\F$. The hard step is
+to show that $\M$ is closed under arbitrary legal fusions, giving
+$\F\subseteq\M$. Only then do we identify the successors in the
+two sets and obtain Theorem~\ref{th:main}. Finally, both children of
+a legal fusion are strictly smaller than their parent. Well-founded
+induction therefore turns the assertion about a single last fusion
+into an assertion about an entire tree, giving $\F\subseteq X$.
+Section~\ref{sec:conclusion} also treats the formulation in which
+the rule for $X$ uses successors internal to $X$.
+
+\subsection*{An example}
+As $x$ varies, the intervals $[x+1,s(x)+1)$ partition $[1,\infty)$.
+Indeed, the appropriate $x$ is the largest fusible number at most
+$r-1$. Below one the only positive fusible numbers are $1-2^{-k}$
+for $k\ge1$, each obtained by fusing its predecessor with zero.
+To see this, observe that every positive fusible number is at least
+$1/2$, so a fusion giving a number below one must have a zero input.
+
+For~\eqref{eq:example}, $x=1$ and $s(1)=9/8$. In fact,
+$9/8=(1/2)\fuse(3/4)$, and a value strictly between $1$ and $9/8$
+would require a smaller input in $(0,5/8)$, necessarily $1/2$, and
+the other in $(1/2,3/4)$. The first interval is $[2,33/16)$, so the
+rule gives the second representation in~\eqref{eq:example}.
+Its other input, $31/16$, is obtained by fusing $3/2$ successively
+with $1$ three times. For the first representation use
+$25/16=(3/4)\fuse(11/8)$ and $11/8=(3/4)\fuse1$.
+
+\subsection*{Background and outline}
+Erickson, Nivasch and Xu used a different rule to
+construct the \emph{tame} fusible numbers, a proper subset of $\F$
+\cite[Section 4]{ENX}. Their formula
+$s^{(n)}(x)=x+(2-2^{1-n})m$ \cite[Corollary 2.13]{ENX}
+determines the proposed child for the meek rule. The difficulty is
+to show that its forced partner is fusible. For earlier work on binary descriptions in small intervals
+and on the gaps for meek numbers, see the notes listed
+in~\cite{OEIS}. The related question of how far one must go
+before every point of a fixed dyadic grid is fusible is the
+subject of~\cite{grid}.
+
+Suppose two members of $\M$ can be fused to give a number outside $\M$. Minimize the
+result $r$, then minimize the smaller input $u$ among representations
+of $r$. The two choices serve different purposes. Changing the inputs
+while preserving their sum gives a comparison of two paths in the
+trees of the inputs. Decreasing their sum forces certain nearby
+points to belong to $\M$. After rounding to a common grid we obtain
+a spacing restriction on those points. We transport the restriction
+through successively larger grid spacings until the geometry of a
+single interval contradicts the path comparison.
+
+The proof of meekness ends in Section~\ref{sec:conclusion}.
+The later sections use its consequences independently. For the
+gap bound the main ingredients are the digit test and
+Lemma~\ref{lem:nest}. The membership algorithm also uses the
+predecessor formula in Theorem~\ref{th:structure}.
+
+\section{Preliminaries}\label{sec:notation}
+
+Throughout, a \emph{power} means $2^j$ with $j\in\Z$. Each nonzero
+dyadic rational $t$ has a unique representation $t=b2^{-k}$ with $b$
+odd and $k\in\Z$. Write
+\[
+        L(t)=2^{-k},\qquad e(t)=k,\qquad
+        L(0)=\infty,\qquad \lambda(t)=\min\{1,L(t)\}.
+\]
+Thus $L(3/8)=1/8$ and $L(4)=4$. For a power $p$, the condition
+$t\in p\Z$ is equivalent to $p\le L(t)$.
+
+The \emph{bits} of a nonnegative dyadic $D$ are the distinct powers
+$d_1>\cdots>d_k$ whose sum is $D$. We put $\bits(D)=k$, allowing
+the empty list for zero. For $D>0$ we call $d_1$ its leading bit.
+If the bits of $E$ are $e_1>\cdots>e_l$, write $D\domi E$ when
+$k\le l$ and $d_i\le e_i$ for $1\le i\le k$. Equivalently, for each
+power $p$ the number of bits at least $p$ in $D$ is at most the
+corresponding number in $E$. For the reverse implication take
+$p=d_i$ for each $i$. In particular one may delete bits or decrease
+their sizes while preserving their strict order. We shall often use
+\begin{equation}\label{eq:tail}
+     D/2\domi D,\qquad 2(D-d_1)\domi D\quad(D>0).
+\end{equation}
+The second relation follows from $2d_{i+1}\le d_i$.
+
+For a closed well-ordered set $S\subseteq[0,\infty)$, we call $t\in S$
+a \emph{limit} if it is approached by points of $S$ strictly below
+it. All other points are \emph{isolated}. An isolated point other than
+the minimum has an immediate predecessor $\pred(t)$, by closedness.
+Write $s(t)$ for the successor, when it exists, and $m(t)=s(t)-t$.
+Until we prove $\M=\F$, these symbols refer to $\M$ or to the part
+of $\M$ already constructed.
+
+Finally, whenever $a\le b$ and $r=(a+b+1)/2$, we have
+\begin{equation}\label{eq:legal}
+ r-b=a-(r-1)=\tfrac12(1-b+a).
+\end{equation}
+Thus legality is equivalent to $b<r$, or to $a>r-1$, and
+$a\le r-1/2\le b$.
+
+\section{A set defined by binary digits}\label{sec:model}
+
+We build $\M$ one unit interval at a time. In $[N,N+1]$ we test $t$
+by reading the bits of its \emph{deficit} $N+1-t$. Think of a pointer
+that begins at $N$ and moves left through previously constructed
+points. Its two possible moves depend on whether the point under
+the pointer can be approached from below.
+
+\begin{definition}\label{def:model}
+Start with $\M\cap[0,0]=\{0\}$. Given $\M\cap[0,N]$, call $(a,D)$
+\emph{admissible} if $a\in\M\cap[0,N]$ and $D$ is dyadic with
+$0\le D\le\lambda(a)$. We call $a$ the \emph{state}. Define the
+predicate $\acc(a,D)$, meaning that $D$ is accepted at $a$, as follows.
+\begin{itemize}
+\item[$\bullet$] $\acc(a,0)$ holds for every $a$.
+\item[$\bullet$] For $D>0$, $\acc(0,D)$ holds exactly when $\bits(D)=1$.
+\item[$\bullet$] For $a,D>0$, write $D=d+S$ with leading bit $d$. Then
+\[
+ \acc(a,D)\quad\Longleftrightarrow\quad
+ \begin{cases}
+       \acc(a-d,S) &\text{if $a$ is a limit},\\
+       \acc(a-L(a),2S)&\text{if $a$ is isolated}.
+ \end{cases}
+\]
+\end{itemize}
+The next unit is
+\[
+ \M\cap[N,N+1]=
+ \{N+1-D: D\text{ dyadic},\ 0\le D\le1,\ \acc(N,D)\}.
+\]
+\end{definition}
+
+At a limit the pointer moves left by the bit just read. At a positive
+isolated point it moves to the predecessor, regardless of the bit,
+and doubles the unread remainder. At zero at most one further bit
+may be read. Each move consumes one bit, and the status of a state
+depends only on the points at or below it. We prove below that every
+move is defined and that $a-L(a)$ really is the predecessor.
+
+\subsection{The first two units}
+Starting at zero, we accept just zero and the single bits. Hence
+\[
+       \M\cap[0,1]=\{0,\tfrac12,\tfrac34,\tfrac78,\ldots\}\cup\{1\}.
+\]
+The point $1$ is a limit. The point $1-2^{-j}$, for $j\ge1$, is
+isolated and has predecessor $1-2^{1-j}$.
+
+Now start at $1$. For $1<t<2$ dyadic, write $2-t=2^{-j}+S$ with
+$j\ge1$ and $0\le S<2^{-j}$. The first move takes us to
+$1-2^{-j}$. From there $j$ further moves would take us to zero,
+where one last bit is allowed. Doubling the remainder changes the
+sizes of the bits but preserves their number. Thus
+\begin{equation}\label{eq:second}
+ \M\cap(1,2]=\{2\}\cup
+ \{2-2^{-j}-S:j\ge1,\ 0\le S<2^{-j},\ \bits(S)\le j+1\},
+\end{equation}
+where $S$ ranges over dyadics. For example, the test for $9/8$ is
+\[
+  (1,\tfrac12+\tfrac14+\tfrac18)
+  \longrightarrow(\tfrac12,\tfrac14+\tfrac18)
+  \longrightarrow(0,\tfrac14).
+\]
+The last state accepts. For $17/16$ the same two moves leave
+$(0,\tfrac14+\tfrac18)$, which rejects.
+
+For fixed $j$ the largest possible $S$ is the sum of the first $j+1$
+powers below $2^{-j}$. Hence the first point above $2-2^{1-j}$
+is $2-2^{1-j}+2^{-(2j+1)}$. In particular $s(1)=9/8$ and
+$s(3/2)=3/2+1/32$. A point $2-2^{-j}-S$ in~\eqref{eq:second} is a limit
+precisely when $\bits(S)\le j$. In that case one can append an arbitrarily
+small bit. If all $j+1$ bits have been used, any sufficiently small increase
+in the deficit retains these bits and adds at least one more.
+Thus $5/4$ and $11/8$ are limits, while $9/8$ is isolated. These
+distinctions enter the construction of the next unit. For instance,
+starting at $2$ and reading consecutive bits $1/2,1/4,1/8,\ldots$,
+the successive states, until we reach zero, are
+\[
+  2,\ \tfrac32,\ \tfrac54,\ \tfrac98,\ 1,\ \tfrac{15}{16},\
+          \tfrac78,\ \tfrac34,\ \tfrac12,\ 0.
+\]
+Indeed, the isolated transition at $9/8$ doubles the unread part,
+so the next bit read at $1$ is $1/16$. We can read one more bit
+at zero, ten in all. The largest accepted deficit strictly below one
+is therefore $1-2^{-10}$, since a larger deficit would start with
+the same ten bits and have a nonempty remainder. Thus $s(2)=2+2^{-10}$.
+
+\subsection{Structure of the model}
+Call $a+1$ a \emph{wall} if $a\in\M$. The last assertion of the next
+theorem allows us to start the test at any model point, including
+a noninteger.
+
+\begin{theorem}\label{th:structure}
+Definition~\ref{def:model} is well defined. The following hold.
+\begin{enumerate}
+\item[\rm(S1)] $\M$ is closed and well ordered. Its first unit is as
+above, and every positive integer is a limit.
+\item[\rm(S2)] At each positive isolated point $b$,
+\[
+ L(b)\le\tfrac12,\quad \pred(b)=b-L(b),\quad s(b)=b+L(b)/2.
+\]
+\item[\rm(S3)] If $a$ is a limit and $p\le\lambda(a)$ is a power,
+then $a-p\in\M$.
+\item[\rm(S4)] For every admissible pair $(a,D)$,
+\[
+                 a+1-D\in\M\quad\Longleftrightarrow\quad\acc(a,D).
+\]
+Every wall belongs to $\M$ and is a limit.
+\end{enumerate}
+\end{theorem}
+
+We first deduce two consequences of (S1) and (S2). The proofs apply
+also in a completed initial segment $[0,N]$ with $N$ a positive integer,
+so we can use them in the induction below.
+
+\begin{corollary}[Gaps]\label{cor:gap}
+Let $t\in\M$ and $m=m(t)$, taking $t<N$ in a completed segment.
+Then $m=L(s(t))$, $2m\le\lambda(t)$ and
+\[
+ s^{(j)}(t)=t+2m-2^{1-j}m\qquad(j\ge0).
+\]
+The points of $\M$ strictly between $t$ and $t+2m$ are exactly these
+successors for $j\ge1$. The least limit above $t$ is $t+2m$.
+\end{corollary}
+\begin{proof}
+The successor is positive and isolated. By (S2) it is an odd multiple
+of $m=L(s(t))\le1/2$, so $t\in2m\Z$ and $m(s(t))=m/2$.
+The iteration continues in a completed segment since $N$ is a limit.
+The resulting sequence of consecutive points exhausts the interval
+up to its supremum, which belongs to $\M$ by closedness.
+\end{proof}
+
+\begin{corollary}[Rounding]\label{cor:round}
+Rounding a point of $\M$ either up or down to a multiple of a power
+$p\le1$ gives a point of $\M$. If rounding up changes the point,
+the result is a limit.
+\end{corollary}
+\begin{proof}
+A missing grid point $g$ in the range under consideration lies
+between consecutive model points $a<s(a)$ by (S1). Both are
+multiples of $m=m(a)$, separated by $m$, so $p<m$. They are therefore
+multiples of $p$ as well. Neither open interval of length $p$ adjacent
+to $g$ contains a model point. Thus $g$ cannot be a rounding.
+If a strict upward rounding $b$ were isolated, its predecessor
+$b-L(b)\le b-p$ would be below the point rounded up.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:structure}]
+We induct on $N\ge1$. We require (S1)--(S3) on $[0,N]$ and (S4)
+for $a+1\le N$. The first unit verifies the base case, including
+(S3) at $1$.
+
+Suppose we have reached $N$. All transitions in
+Definition~\ref{def:model} are now legitimate. At a limit, $a-d\in\M$
+by (S3) and $S<d\le\lambda(a-d)$. At a positive isolated point
+$p=a-L(a)$ is in $\M$ and
+$2S<2d\le2L(a)\le\lambda(p)$ by (S2) and $p\in2L(a)\Z$.
+Thus every one-bit deficit is accepted, and the new unit includes
+both endpoints.
+
+\parthead{Extending the test to all walls}
+For $a=N$ assertion (S4) is the definition. Suppose $N-1<a<N$
+and $a\in\M$. Write the bits of $N-a$ as $b_1>\cdots>b_k$.
+Here $b_k=L(a)$. For $0\le D<L(a)$ the bits of $N-a+D$ are
+the $b_i$ followed by the bits of $D$. Starting at $N$, after
+$j$ bits with $1\le j<k$ we reach
+$N-b_1-\cdots-b_j$. Indeed, this is the strict upward rounding
+of $a$ to $b_j\Z$, hence a limit by Corollary~\ref{cor:round}.
+Since $N$ also is a limit, induction on $j$ shows that no doubling
+occurs before reaching $(a,D)$. This proves (S4) for $D<L(a)$
+simultaneously for all such $a$.
+
+For $D=L(a)$ the test accepts. Rounding $a$ down to $2L(a)\Z$
+gives $a'=a-L(a)\in\M\cap[N-1,N)$. The case $D=0$ just proved,
+or the old unit if $a'=N-1$, gives $a'+1\in\M$.
+Finally $a+1$ is approached from below using arbitrarily small
+one-bit deficits.
+
+\parthead{The structure within the new unit}
+For $a\in\M\cap[N-1,N]$ put
+\[
+ Y(a)=\M\cap(a+1-\lambda(a),a+1],\quad
+ Y_d(a)=\M\cap(a+1-2d,a+1-d]
+\]
+for powers $d<\lambda(a)$. These pieces $Y_d(a)$ and the point
+$a+1$ partition $Y(a)$. Each of their interval endpoints belongs
+to $\M$ by (S4), including the excluded lower endpoints.
+
+By induction in the well-order of $\M\cap[N-1,N]$, we prove that
+$Y(a)$ is compact and well ordered and that its points satisfy
+(S2) and (S3) in the full segment under construction. For $N-1$
+this follows from the old segment, since removing the least point
+of a compact well-order leaves a compact set if nonempty. At $a+1$
+we have already proved the limit assertion, and (S3) follows from
+(S4) since $\lambda(a+1)=\lambda(a)$. Fix $a>N-1$ and $d<\lambda(a)$.
+
+If $a$ is a limit, $a-d\in\M$ and $L(a-d)=d$ since $a\in2d\Z$.
+Also $a-d>N-1$ by the same alignment. Now $Y_d(a)=Y(a-d)$,
+and the induction hypothesis applies directly.
+
+If $a$ is isolated, put $p=\pred(a)=a-L(a)\ge N-1$.
+We have $4d\le2L(a)\le\lambda(p)$. By (S4) and the isolated
+transition, for dyadic $0\le S<d$,
+\[
+ a+1-d-S\in\M\ \Longleftrightarrow\ \acc(p,2S)
+                 \ \Longleftrightarrow\ p+1-2S\in\M.
+\]
+Thus $Y_d(a)$ is the image of $Z=\M\cap(p+1-2d,p+1]$
+under the increasing affine map
+\[
+           \phi(t)=a+1-d-\tfrac12(p+1-t).
+\]
+This map also takes the excluded endpoint $p+1-2d$ to $a+1-2d$.
+By induction $Z$ is a final segment of the compact well-order
+$Y(p)$. It has a least element and is compact. The endpoint
+correspondence shows that $\phi$ preserves limit status, including
+at $\min Z$, where both points have an immediate predecessor.
+
+Write $t=p+1-E\in Z$ and $b=\phi(t)$, with $0\le E<2d$.
+If $E>0$, then $L(t)=L(E)\le d$ and $L(b)=L(t)/2$,
+since $p+1\in4d\Z$ and $a+1\in2d\Z$.
+If $b$ is isolated then $E>0$, since $p+1$ is a limit.
+The successor $t+L(t)/2$ is at most $p+1$, and the predecessor
+$t-L(t)$ is at least $p+1-2d$ by alignment. Mapping both, including
+the possible lower endpoint, gives (S2) at $b$.
+
+If $b$ is a limit and $q\le\lambda(b)$ is a power, then for $E>0$
+we have $2q\le L(t)$, so $t-2q\in\M$ by induction. It is at least
+$p+1-2d$ by alignment, whence $b-q=\phi(t-2q)\in\M$.
+For $E=0$, $L(b)=d$. If $q=d$ use the excluded lower endpoint,
+and if $q<d$ use (S3) at $p+1$ and apply $\phi$ to $p+1-2q$.
+
+Finally, the pieces $Y_d(a)$ occur in increasing order as $d$ halves.
+Each is a compact well-order and their only possible accumulation
+point across infinitely many pieces is $a+1$. This proves the
+assertions for $Y(a)$. Taking $a=N$ adds exactly $\M\cap(N,N+1]$,
+completing the induction. The conclusions on all of $\M$ follow by
+restriction to bounded intervals.
+\end{proof}
+
+\section{Monotonicity of the digit test}\label{sec:nested}
+
+Acceptance becomes easier if we move the starting state to the right
+and replace the deficit by one with fewer or smaller bits. The
+qualification about bits is essential. For example, at zero the
+deficit $1/2$ is accepted and the smaller deficit $3/8$ is rejected.
+
+\begin{lemma}[Nested rows]\label{lem:nest}
+Let $(x,E)$ and $(y,D)$ be admissible, with $x\le y$ and $D\domi E$.
+If $\acc(x,E)$ holds, then $\acc(y,D)$ holds.
+\end{lemma}
+\begin{proof}
+Induct on $\bits(D)+\bits(E)$. If $\bits(D)\le1$ there is nothing
+to prove. Otherwise $x>0$, since at zero we could not have accepted
+$E$. Write $D=d+T$, $E=e+S$ with leading bits $d\le e$.
+Then $T\domi S$. All pairs reached by a transition are admissible
+by Theorem~\ref{th:structure}.
+
+If both states are limits, apply induction at $x-e\le y-d$ to
+$S,T$. If both are isolated, apply it at $\pred(x)\le\pred(y)$ to
+$2S,2T$. If $x$ is isolated and $y$ is a limit, then $x<y$ and
+both states lie in $d\Z$. Thus $\pred(x)<x\le y-d$, and we may
+compare $2S$ with $T\domi S\domi2S$.
+
+Finally, if $x$ is a limit and $y$ is isolated, advance only the
+second test. We have $x\le\pred(y)$ and $2T\domi D\domi E$ by
+\eqref{eq:tail}. The induction hypothesis gives $\acc(\pred(y),2T)$,
+as required.
+\end{proof}
+
+\section{The prescribed fusion in the model}\label{sec:block}
+
+Given a real $r\ge1$, put
+\[
+ x=x(r)=\max(\M\cap[0,r-1]),\qquad U=x+1,\qquad m=m(x).
+\]
+We call $U$ the \emph{cap} of $r$. Caps are nondecreasing in $r$.
+Since $U\le r<U+m$, exactly one power $w\le m$ satisfies
+\[
+                 r\in[U+m-w,U+m-w/2).
+\]
+We call this interval the \emph{block} of $r$, with base $x$ and
+parameter $w$. If $w=2^{1-n}m$, define
+\[
+ C(r)=x+2m-w=s^{(n)}(x),\qquad A(r)=2r-1-C(r).
+\]
+The equality uses Corollary~\ref{cor:gap}. As $r=U+m-w+\delta$
+runs through the block, $0\le\delta<w/2$ and $A(r)=U-w+2\delta$.
+In particular,
+\begin{equation}\label{eq:range}
+ C(r)\le U-w\le A(r)<U\le r,\qquad A(r)-C(r)<1-m,
+\end{equation}
+since $2m\le1$ and $w\le m$. Thus $r=C(r)\fuse A(r)$ is legal.
+For $t\in\M$ with $0<t<1$ put $C(t)=0$, $A(t)=2t-1$.
+Set $C(0)=A(0)=0$.
+
+\begin{lemma}[Block lemma]\label{lem:block}
+For a block $[l,l+w/2)$ of base $x$ and cap $U$, the following hold.
+\begin{enumerate}
+\item[\rm(a)] $l$ is a limit of $\M$.
+\item[\rm(b)] For every $t$ in the block, $t\in\M$ if and only if $A(t)\in\M$.
+\item[\rm(c)] On the open block, $A$ carries model points bijectively
+onto $\M\cap(U-w,U)$, preserves limit status and doubles gaps.
+\item[\rm(d)] If $t$ in the block is isolated in $\M$, then both
+$C(t)$ and $A(t)$ are positive isolated points of $\M$, and
+$L(A(t))=2L(t)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Since $l=s(x)+1-w$ and $L(s(x))=m$, (S4) gives $l\in\M$.
+For $w=m$ it is a wall. For $w<m$ and each power $\epsilon<w$,
+the test at $s(x)$ for $w+\epsilon$ moves to $(x,2\epsilon)$ and
+accepts. Hence $l-\epsilon\in\M$, proving (a).
+
+At $l$, the point $A(l)=U-w$ is in $\M$ by (S4). In the interior
+it suffices to consider dyadic $t=l+\delta$, since the affine map
+and its inverse preserve dyadicity. The leading bit of $w-\delta$
+is $w/2$. The state $s(x)$ is isolated with predecessor $x$, so
+\[
+ t\in\M\ \Longleftrightarrow\ \acc(s(x),w-\delta)
+ \ \Longleftrightarrow\ \acc(x,w-2\delta)
+ \ \Longleftrightarrow\ A(t)\in\M .
+\]
+This proves (b). The affine bijection preserves limits in the
+interior. Since $U$ is a limit, the successor of any model point
+in $(U-w,U)$ still lies there. This proves (c).
+
+An isolated $t$ is interior by (a), so $A(t)$ is isolated, and
+$A(t)\ge U-w\ge1/2$. The other child is a successor.
+Both endpoints lie in $(w/2)\Z$ and are consecutive on that grid.
+Thus $L(t)\le w/4$. Since $1+C(t)\in w\Z$, subtracting it from
+$2t$ leaves $L(2t)$ unchanged.
+\end{proof}
+
+\begin{corollary}\label{cor:paths}
+We have $\M\subseteq\F$. For each positive isolated $t\in\M$,
+the sequence $t,A(t),A^2(t),\ldots$ first reaches zero after $e(t)$
+steps. All its positive terms are isolated.
+\end{corollary}
+\begin{proof}
+Each positive model point is the legal fusion of two smaller model
+points by Lemma~\ref{lem:block} and the first-unit description.
+Well-founded induction proves the inclusion. Above one each step
+along the right child decreases $e$ by one. Below one,
+$A(1-2^{-k})=1-2^{1-k}$, proving the assertion.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\section{A least missing fusion}\label{sec:cut}
+
+\begin{theorem}\label{th:closure}
+The set $\M$ is closed under legal fusion.
+\end{theorem}
+
+We prove this theorem in Sections~\ref{sec:cut}--\ref{sec:descent}.
+Suppose it fails and choose the least $r\notin\M$ obtainable by
+legally fusing two members of $\M$. Such a least value exists.
+Otherwise, from a strictly decreasing sequence of missing outputs
+we could extract a subsequence with the first inputs nondecreasing
+and then one with the second inputs also nondecreasing, a contradiction.
+Here we use that any sequence in a well-order has a nondecreasing
+subsequence, obtained by repeatedly selecting a minimum of the
+remaining tail. Minimality gives the following implication for any new fusion.
+\begin{equation}\label{eq:early}
+    a,b\in\M,\quad |a-b|<1,\quad a\fuse b<r
+             \quad\Longrightarrow\quad a\fuse b\in\M .
+\end{equation}
+
+Call $u\le v$ a \emph{split of $r$} if $u,v\in\M$, $v-u<1$ and
+$u\fuse v=r$. Necessarily $r>1$, by the first-unit description and
+$1\in\M$. Both inputs in every split are isolated. Indeed, replacing
+a limit input by model points approaching it from below preserves
+legality eventually. By~\eqref{eq:early} the resulting outputs are
+in $\M$, contradicting closedness at $r$.
+
+Fix the block data $x,U,m,w$ of $r$. Lemma~\ref{lem:block} places
+$r$ in the interior and gives $A(r)\notin\M$. Write $A(r)=U-f$.
+Then
+\begin{equation}\label{eq:fail}
+                0<f<w,\qquad \neg\acc(x,f)
+\end{equation}
+by (S4). For any split we have
+\begin{equation}\label{eq:sum}
+ u+v=2x+1+2m-w-f,\qquad r=U+m-\frac{w+f}{2}.
+\end{equation}
+We can test every dyadic deficit at most $2m$ at $x$.
+
+\begin{lemma}[Cutoff]\label{lem:cut}
+In every split of $r$ we have $u>x+2m$.
+\end{lemma}
+\begin{proof}
+By~\eqref{eq:legal}, $u>r-1\ge x$. Equality with $x+2m$ is impossible
+since this point is a limit. If $u<x+2m$, Corollary~\ref{cor:gap}
+gives a power $b\le m$ with
+\[
+              u=x+2m-b,\qquad v=U+b-w-f .
+\]
+If $b=w$, then $v=A(r)\notin\M$.
+
+If $b>w$, then $b\ge2w$ and $U\le U+b-2w<v<U+b-w$.
+For $b=m$, the block of $v$ has parameter $2w$ and $A(v)=U-2f$.
+For $b\le m/2$, the point $v$ lies in the first block and
+$A(v)=U-K-2f$, where $K=m-2b+2w$ is a positive multiple of $2w$.
+Here $K+2f<m$ since $b\ge2w$ and $f<w$. In either case
+$A(v)\in\M$. By (S4) and Lemma~\ref{lem:nest}, $\acc(x,2f)$
+holds, since adding $K$ leaves the bits of $2f<2w$ intact.
+Another application with $f\domi2f$ contradicts~\eqref{eq:fail}.
+
+If $b<w$, put $D=w-b+f$, so $v=U-D$ and $\acc(x,D)$ holds.
+We claim $f\domi D$. For $f<b$ the bits of $f$ are unchanged in
+$D$, since $w-b$ is a multiple of $b$. Otherwise write $f=b+g$,
+so $D=w+g$. Adding $b$ to $g$ erases a possibly empty run of
+consecutive bits starting at $b$ and creates just one bit.
+This bit is below $w$ since $f<w$. At every threshold, therefore,
+the number of bits of $f$ at or above the threshold is at most the
+corresponding count for $w+g$. This proves the claim, again
+contradicting~\eqref{eq:fail} by Lemma~\ref{lem:nest}.
+\end{proof}
+
+\section{Exchanging parts of two trees}\label{sec:exchange}
+
+Among the splits of $r$ choose one with $u$ least. Since the first
+positive limit is $1$, Lemma~\ref{lem:cut} and~\eqref{eq:sum} give
+\[
+      1\le x+2m<u\le v=A(r)-(u-C(r))<U .
+\]
+Write
+\[
+ a=A(u),\qquad \beta=C(v),\qquad b=A(v),\qquad z=x(v).
+\]
+Thus $u=C(u)\fuse a$ and $v=\beta\fuse b$. Let $\omega$ be the
+parameter of the block of $v$. Then $\beta=z+2m(z)-\omega$ and
+$L(\beta)=\omega$ since $z\in2m(z)\Z$.
+
+\Needspace{7\baselineskip}
+\begin{lemma}[Exchange]\label{lem:exchange}
+We have $\beta+\omega\le x+2m<u$ and
+\[
+         A^{i+1}(u)\le A^i(\beta)\quad(i\ge0),\qquad L(u)\ge\omega .
+\]
+\end{lemma}
+\begin{proof}
+Since $z\le v-1<x$, the least limit above $z$ is at most the least
+limit above $x$. These limits are $\beta+\omega$ and $x+2m$.
+
+\parthead{A forbidden shift}
+There is no $0<h<1$ such that
+\begin{equation}\label{eq:shift}
+           a-h\in\M,\qquad \beta+h\in\M,\qquad \beta+h<u .
+\end{equation}
+Otherwise form
+\[
+ u'=C(u)\fuse(a-h)=u-h/2,\qquad
+ v'=(\beta+h)\fuse b=v+h/2.
+\]
+Both fusions are legal because $C(u)\le a$, $\beta\le b$, the
+original fusions are legal and $h<1$. Moreover $u'+v'=2r-1$ and
+$0<v'-u'=v-u+h<v-\beta<1$. Thus $u'<v'<r$ by~\eqref{eq:legal}.
+By~\eqref{eq:early}, $u',v'\in\M$, contrary to minimality of $u$.
+
+\parthead{Comparison of the paths}
+Put $p_i=A^i(a)$, $q_i=A^i(\beta)$. Suppose $j$ is the first index
+with $p_j>q_j$. Write $\Delta=p_j-q_j$, $h=2^{-j}\Delta$.
+For $j=0$ we have $0<a-\beta<1$ since $a<u\le v<\beta+1$,
+and exchanging $a$ and $\beta$ gives~\eqref{eq:shift}. Assume $j>0$.
+
+We have $q_{j-1}\ge1$, since $A$ is nondecreasing below one.
+Hence $q_i\ge1$ for all $i<j$. Also
+$p_j<p_{j-1}\le q_{j-1}\le q_j+1/2$, so $0<\Delta<1$.
+Define
+\[
+                  J_i=[q_i,q_i+2^{i-j}\Delta],\qquad 0\le i\le j .
+\]
+We claim that for $i<j$ the interval $J_i$ lies in the block of
+$q_i$ and $A$ maps it onto $J_{i+1}$. Denote that block by $B_i$,
+its cap by $U_i$ and its parameter by $w_i$. Working backwards, we
+need only show that $J_{i+1}\subseteq[U_i-w_i,U_i)$. Its left
+endpoint is $A(q_i)$. For $i=j-1$ the right endpoint is $p_j$.
+If $p_{j-1}<1$ then $p_j<1\le U_i$. Otherwise $p_j$ is strictly
+below the cap of $p_{j-1}$, which is at most $U_i$. At all preceding
+steps $J_{i+1}\subseteq B_{i+1}$ by induction. The latter block
+contains $q_{i+1}<U_i$ and cannot cross the wall $U_i$. Its open
+right endpoint therefore gives the required strict inequality.
+
+Starting with $p_j\in\M$ and applying Lemma~\ref{lem:block} backwards
+now gives $\beta+h\in\M$. If $u\in J_0$, then
+$A^j(u)\le p_j=A^{j+1}(u)$, impossible since $p_j>0$ and $A$
+strictly decreases every positive model point. Thus $\beta+h<u$.
+
+On the other path replace $p_j$ by $p'_j=q_j$ and, for $i<j$ in
+decreasing order, put $p'_i=C(p_i)\fuse p'_{i+1}$. Indeed $p_i>0$
+for all $i\le j$, and the original right child $p_{i+1}$ is at least
+$C(p_i)$. Decreasing it by $2^{i+1-j}\Delta<1$ preserves legality.
+The new output is $p'_i=p_i-2^{i-j}\Delta<p_i<r$, so~\eqref{eq:early}
+gives $p'_i\in\M$ inductively. Hence $a-h=p'_0\in\M$, completing
+the forbidden shift.
+
+\parthead{The last bits}
+The path from $a$ reaches zero no later than the path from $\beta$.
+By Corollary~\ref{cor:paths}, $e(a)\le e(\beta)$, so
+$2L(u)=L(a)\ge\omega$. Equality would give~\eqref{eq:shift} with
+$h=\omega$, since $a-\omega=\pred(a)$ and $\beta+\omega$ is a
+limit below $u$. As these lengths are powers, $L(u)\ge\omega$.
+\end{proof}
+
+\section{Rounding the inputs}\label{sec:projection}
+
+The exchange compares the precision of $u$ with the block parameter
+of $v$. We now round both inputs to the grid $w\Z$ of the missing
+output. Our aim is to understand which other grid points can support
+the same deficit as the rounding of $u$.
+
+\subsection{The block immediately below a point}
+For a limit $b$ that is not a wall, we have $b>1$. Put $c=x(b)$,
+$V=c+1$. Since $V<b<V+m(c)$, there is a unique power $W\le m(c)$
+for which
+\[
+      l<b\le R,\qquad l=V+m(c)-W,\qquad R=l+W/2.
+\]
+We call $[l,R]$ the \emph{cell} of $b$. At a shared endpoint we
+have deliberately chosen the block on the left. Extend the affine
+map of that block to the closed cell by setting
+\begin{equation}\label{eq:psi}
+ \psi(t)=V-W+2(t-l)=2t+\kappa,\qquad
+ \kappa=W-V-2m(c)\in W\Z .
+\end{equation}
+Then $\psi=A$ on $[l,R)$, whereas $\psi(R)=V$. Both $R$ and $V$
+are limits, the former being the start of the next block.
+Consequently Lemma~\ref{lem:block} gives
+\begin{align}
+ t\in\M &\ \Longleftrightarrow\ \psi(t)\in\M
+                       &&(l\le t\le R),\label{eq:closed}\\
+ t\text{ is a limit}&\ \Longleftrightarrow\ \psi(t)\text{ is a limit}
+                       &&(l<t\le R).\label{eq:limits}
+\end{align}
+Note that $\psi(t)\le t$ throughout the cell.
+
+\begin{lemma}[Left endpoints]\label{lem:edge}
+Let $c\in\M$, let $W\le m(c)$ be a power and put
+$l=c+1+m(c)-W$. If $0\le H\le W$ and $\acc(c,2H)$ holds, then
+$l-H\in\M$. Moreover, if $c>0$, then $c+1-W$ is a limit.
+\end{lemma}
+\begin{proof}
+For $H=0$ use Lemma~\ref{lem:block}. If $W=m(c)$, the assertion
+follows from $H\domi2H$, Lemma~\ref{lem:nest} and (S4).
+Otherwise $l$ is the right endpoint of the block with parameter
+$2W$. For $0<H\le W$, its map takes $l-H$ to $c+1-2H\in\M$.
+
+If $c$ is a limit then $c-W\in\M$ by (S3), so $c+1-W$ is a wall.
+If $c>0$ is isolated, put $p=\pred(c)$. Then $m(p)=2m(c)$ and
+$c+1-W=p+1+m(p)-W$ is a block start.
+\end{proof}
+
+\begin{lemma}[Support]\label{lem:support}
+Let $d\le1$ be a power, $b\in d\Z$ a limit and $0<G<d$ such
+that $b-G\in\M$.
+\begin{enumerate}
+\item[\rm(a)] If $b=T+1$ is a wall, then $\acc(T,G)$ holds.
+\item[\rm(b)] Otherwise, in the notation of~\eqref{eq:psi},
+$W\ge2d$, $l\in2d\Z$, and $\psi(b)\in2d\Z$ is a limit.
+Moreover, $l<b-G<R$, $\psi(b)-2G\in\M$ and $\acc(c,2G)$ holds.
+If $b<R$, then $W\ge4d$ and $\acc(c,2d+2G)$ also holds.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Part (a) follows from $T\in d\Z$ and (S4).
+For (b), $l\in W\Z$ and $R$ is an odd multiple of $W/2$.
+If $b=R$ then $d\le W/2$. Otherwise $b$ lies strictly between
+consecutive multiples of $W/2$, so $d\le W/4$. Thus $l\in2d\Z$
+and $b-G>b-d\ge l$. The assertions about the images follow
+from~\eqref{eq:psi}--\eqref{eq:limits}.
+
+Put $K=V-\psi(b)=W-2(b-l)$. Then $K\in2d\Z$ and
+$0\le K\le W-2d$. Since $V-K-2G\in\M$, (S4) gives
+$\acc(c,K+2G)$. Now $2G<2d$, so all its bits survive the addition
+of $K$. If $K>0$, the leading bit of $K$ is at least $2d$.
+Thus $2G\domi K+2G$ and, in the latter case,
+$2d+2G\domi K+2G$. Apply Lemma~\ref{lem:nest}.
+\end{proof}
+
+\subsection{Projection}
+Return to the minimizing split $(u,v)$ of $r$. Put
+\[
+ Q=w\lceil u/w\rceil,\qquad y=w\lceil(v-1)/w\rceil,\qquad
+ B=Q-u,\qquad J=y+1-v.
+\]
+Since $1\in w\Z$, the upward rounding of $v$ is $y+1$.
+Both $B$ and $J$ lie in $[0,w)$.
+
+\begin{lemma}[Projection]\label{lem:proj}
+We have $B,J>0$, $Q$ is a limit, $y\in\M$ and
+\begin{equation}\label{eq:proj}
+ y\le x,\qquad x+2m+w\le Q\le U,\qquad 3w\le Q-y\le1.
+\end{equation}
+For some $\iota\in\{0,1\}$,
+\begin{equation}\label{eq:carry}
+ B+J=f+\iota w,\qquad Q+y=2x+2m-(1-\iota)w.
+\end{equation}
+If $\iota=1$, then $y$ is a limit and $B$ has at least two bits.
+If $y$ is isolated, then $y\le\beta$ and $(y,\beta]$ contains no limit.
+\end{lemma}
+\begin{proof}
+First, both $B$ and $J$ are accepted at $x$. Indeed, write $t=u$
+or $v$ and let $H$ be its upward rounding, $G=H-t$. For $G>0$,
+$H$ is a limit by Corollary~\ref{cor:round}. If it is a wall,
+Lemma~\ref{lem:support} gives $\acc(H-1,G)$, where $H-1\le x$.
+Otherwise it gives $\acc(c,2G)$ for a base $c<H-1\le x$.
+In either case use Lemma~\ref{lem:nest}. The case $G=0$ is immediate.
+
+Equation~\eqref{eq:sum} gives $B+J\equiv f\pmod w$, proving
+\eqref{eq:carry} by the bounds on the three deficits. If either
+$B$ or $J$ vanished, the other would be $f$, contradicting
+\eqref{eq:fail}. Thus $Q$ is a limit and $L(u)\le w/2$.
+Rounding $x+2m<u\le v<U$ gives~\eqref{eq:proj}, since
+$x+2m,U\in w\Z$, $2m\ge2w$ and $Q\le y+1$.
+
+Recall $z=x(v)$. The point $v$ is interior to its block. Hence
+\[
+        \omega/2<s(z)-(v-1)<\omega\le L(u)\le w/2
+\]
+by Lemma~\ref{lem:exchange}. As $y-w<v-1<y$, we have
+$y-w<s(z)<y+w/2$. Thus $y$ is a rounding of $s(z)$ and belongs
+to $\M$. Since $z\le v-1<y$, we obtain $s(z)\le y$. If $y$ is
+isolated, $s(z)<y$ is impossible since it would make $y$ a strict
+upward rounding. Hence $s(z)=y$ and
+\[
+    \beta=z+2m(z)-\omega=y+L(y)-\omega\in[y,y+L(y)).
+\]
+The right endpoint is the first limit above $y$.
+
+Finally, suppose $\iota=1$. If $y$ were isolated, then
+$J=s(z)+1-v<\omega\le L(u)$. But $J=f+(w-B)$ and $w-B$ is a
+positive multiple of $L(u)$, a contradiction. If $B$ were a single
+bit, then $f<B$ because $J<w$. As $w-B$ is a multiple of $B$,
+$f\domi J$ and $\acc(x,J)$ would imply $\acc(x,f)$.
+\end{proof}
+
+\subsection{Transfer to intermediate grid points}
+Call $\xi$ a \emph{support} for $B$ if $\xi-B\in\M$.
+In particular $Q$ is a support. The following lemma imposes
+restrictions on the supports strictly between $y$ and $Q$.
+
+\begin{lemma}[Transfer]\label{lem:transfer}
+Let $\xi\in w\Z$ support $B$, with $y<\xi<Q$, and put
+$\rho=Q-\xi$. Then
+\[
+       T=x+m-\frac{w+\rho}{2}\in\M,\qquad T\le x,
+       \qquad (T,x]\text{ contains no limit}.
+\]
+Consequently
+\begin{equation}\label{eq:transfer}
+    T\in2w\Z,\qquad \rho/w\text{ is odd},\qquad \xi+y=2T+\iota w .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The grid bounds give $w\le y+1-\xi\le1-w$. Since $|B-J|<w$,
+we have $0<v-(\xi-B)<1$. Thus~\eqref{eq:early} gives
+\[
+     (\xi-B)\fuse v=r-\rho/2=T+1-f/2\in\M .
+\]
+Here $P=T+1\in(w/2)\Z$ and $0<f/2<w/2$, so $P$ is a limit
+by Corollary~\ref{cor:round}. We have $T<s(x)$, and
+$\xi+y=2T+\iota w$ follows from~\eqref{eq:carry}.
+If $P$ is not a wall, Lemma~\ref{lem:support} at spacing $w/2$
+gives $\acc(c,f)$ for a base $c<T<s(x)$. Then $c\le x$ and
+Lemma~\ref{lem:nest} contradicts~\eqref{eq:fail}. Hence $P$ is a
+wall, $T\in\M$, $T\le x$, and $\acc(T,f/2)$ holds.
+
+Suppose there is a limit in $(T,x]$. Round it up to $w\Z$.
+The result $\zeta$ is still a limit and $T<\zeta\le x$ since
+$x\in w\Z$. Write $f=d_1+S$ with leading bit $d_1\le w/2$.
+Then $\zeta-d_1\in\M$ by (S3), and $\zeta-d_1\ge T$ since both
+$\zeta,T$ lie in $(w/2)\Z$. We have $S\domi f/2$ by~\eqref{eq:tail}.
+Thus Lemma~\ref{lem:nest} gives $\acc(\zeta-d_1,S)$, as
+$S<d_1\le\lambda(\zeta-d_1)$. The limit transition gives
+$\acc(\zeta,f)$ and another use of the lemma gives $\acc(x,f)$,
+a contradiction.
+
+It follows from Corollary~\ref{cor:gap} that $x=s^{(k)}(T)$ for some
+$k\ge0$. Hence $m(T)=2^k m$ and $T,x\in2m\Z\subseteq2w\Z$.
+Now $\rho=2(x-T)+2m-w$ is an odd multiple of $w$.
+\end{proof}
+
+\begin{corollary}[Spacing]\label{cor:spacing}
+If $\xi$ is as in Lemma~\ref{lem:transfer}, then $Q-\xi\notin2w\Z$.
+If also $\xi\in2w\Z$, then $\xi-y\ge3w$. Any two distinct
+supports in $w\Z\cap(y,Q)$ differ by at least $4w$.
+\end{corollary}
+\begin{proof}
+For $\xi\in2w\Z$, $\xi-y=2(\xi-T)-\iota w>0$ and
+$\xi-T\in2w\Z$, giving $\xi-y\ge(4-\iota)w$.
+For two supports subtract the two identities in~\eqref{eq:transfer}
+to obtain $\xi-\xi'=2(T-T')\in4w\Z$, without the extra alignment
+assumption.
+\end{proof}
+
+\section{Descent}\label{sec:descent}
+
+We now discard most of the data of the original split. The spacing
+restrictions in Corollary~\ref{cor:spacing} and two observations about
+the midpoint suffice to locate the last step of the descent.
+
+\subsection{The conditions to be preserved}
+At each stage we have two points $a<q$, a grid spacing $d$ which
+is a power, and a deficit $G$. Initially they are
+\[
+                     (a,q,d,G)=(y,Q,w,B).
+\]
+The letters $a$ and $b$ used for the children in
+Section~\ref{sec:exchange} are now free. We maintain
+\begin{equation}\label{eq:state}
+ \begin{gathered}
+ a,q\in d\Z,\qquad a\in\M,\qquad q<r\text{ is a limit},\\
+ 3d\le q-a\le1,\qquad 0<G<d,\qquad q-G\in\M.
+ \end{gathered}
+\end{equation}
+For a given stage put $Z=(q+a)/2$ and
+\[
+                 S=\{t\in d\Z:a<t<q,\ t-G\in\M\}.
+\]
+We require three further conditions.
+
+\parthead{Spacing}
+For all $t\in S$ and distinct $t,t'\in S$,
+\begin{equation}\label{eq:spacing}
+ q-t\notin2d\Z,\qquad t\in2d\Z\ \Longrightarrow\ t-a\ge3d,
+ \qquad |t-t'|\ge4d .
+\end{equation}
+
+\parthead{Midpoint}
+One of the following alternatives holds.
+\begin{enumerate}
+\item[\rm(i)] $Z\notin\M$.
+\item[\rm(ii)] $a$ is a limit, $Z$ is not a limit,
+$Z-d/2\notin\M$, and $G$ is not a power.
+\end{enumerate}
+
+\parthead{Paths}
+If $a$ is isolated, there exists $b\in\M$ with $a\le b$ such that
+\begin{equation}\label{eq:paths}
+       (a,b]\text{ contains no limit},\qquad
+       A^{i+1}(q-G)\le A^i(b)\quad(i\ge0).
+\end{equation}
+
+Initially~\eqref{eq:state} follows from Lemma~\ref{lem:proj} and
+$Q\le U<r$. The spacing condition is Corollary~\ref{cor:spacing}.
+Without a carry $Z=x+m-w/2$ lies strictly between $x$ and $s(x)$.
+With a carry $Z=s(x)$ is isolated and $Z-w/2$ lies in that same
+gap. Lemma~\ref{lem:proj} gives the remaining assertions in (ii).
+For~\eqref{eq:paths} take $b=\beta$ and use
+Lemmas~\ref{lem:exchange} and~\ref{lem:proj}.
+
+\begin{lemma}\label{lem:nowall}
+The upper point $q$ cannot be a wall.
+\end{lemma}
+\begin{proof}
+If $q=t+1$ with $t\in\M$, then $t\le a<t+1$ and
+$t\fuse a=Z<q<r$. By~\eqref{eq:early}, $Z\in\M$.
+In case (ii) we can approximate $a$ strictly from below by model
+points. The corresponding fusions with $t$ are eventually legal
+and below $r$, making $Z$ a limit by~\eqref{eq:early}.
+\end{proof}
+
+\subsection{The doubling step}
+Let $[l,R]$ be the cell of $q$, with base $c$, cap $V$, parameter
+$W$ and map $\psi$ as in~\eqref{eq:psi}.
+
+\begin{lemma}\label{lem:step}
+If $l\le a$, then all the conditions above hold with
+\[
+       (a',q',d',G')=(\psi(a),\psi(q),2d,2G).
+\]
+\end{lemma}
+\begin{proof}
+Since $W/2\ge q-a\ge3d$ and $W,d$ are powers, $W\ge8d$.
+Thus $\kappa\in8d\Z$. The grid conditions follow from
+\eqref{eq:psi}. Lemma~\ref{lem:support} gives the limit $q'$ and
+$q'-G'\in\M$. Also $a'\in\M$ by~\eqref{eq:closed},
+$q'\le q<r$, and $q'-a'=2(q-a)\le W\le1/2$.
+This proves~\eqref{eq:state} at the next stage.
+
+\parthead{Pulling back the supports}
+If $t'$ belongs to the new set of supports, put $t=\psi^{-1}(t')$.
+Since $t'\in2d\Z$, we have $t\in d\Z$ and $a<t<q$.
+In particular $t-a\ge d>G$, so $t-G$ lies in the open cell and
+$\psi(t-G)=t'-2G\in\M$. Thus $t\in S$. If $t'\in4d\Z$, then
+$t\in2d\Z$ by the stronger alignment of $\kappa$. Applying
+\eqref{eq:spacing} to the preimages and doubling all differences
+gives the three new spacing assertions.
+
+\parthead{Transporting the missing point}
+The new midpoint is $Z'=\psi(Z)$. Both $Z$ and $Z-d/2$ are in the
+open cell since $q-a\ge3d$. By~\eqref{eq:closed} and
+\eqref{eq:limits}, absence and limit status pass to the images,
+and $\psi(Z-d/2)=Z'-d'/2$. In case (ii), $2G$ is not a power.
+Moreover $c>0$ in this case, since Lemma~\ref{lem:support} gives
+$\acc(c,2G)$, impossible at zero. If $a>l$, its limit status passes
+to $a'$ by~\eqref{eq:limits}. If $a=l$, use instead
+Lemma~\ref{lem:edge} at $c>0$ to see that $a'=V-W$ is a limit.
+This proves the midpoint condition.
+
+\parthead{Transporting the paths}
+In fact $c>0$ in both cases. Otherwise $q'\le V=1$, so the positive
+limit $q'$ would equal $1$, a wall, contrary to
+Lemma~\ref{lem:nowall} at the new stage. This use of the lemma is
+legitimate since it needs only~\eqref{eq:state} and the midpoint
+condition. Thus any limit $a$ maps to a limit by the preceding argument.
+
+Suppose $a'$ is isolated. Then $a$ is isolated, so take $b$ as
+in~\eqref{eq:paths}. We have $b<R$ since $R$ is a limit above $a$.
+Put $b'=\psi(b)=A(b)$. The interval $(a',b']$ contains no limit
+by~\eqref{eq:limits}. Since $q-G$ is in the open cell by
+Lemma~\ref{lem:support}, $q'-G'=A(q-G)$. The comparison at index
+$i+1$ in~\eqref{eq:paths} is exactly the new comparison at $i$.
+\end{proof}
+
+\subsection{The last cell}
+Each step doubles the positive separation $q-a$, which stays at most
+one. Thus after finitely many steps we must have $a<l$.
+The next lemma determines the cell at that stage.
+
+\begin{lemma}\label{lem:end}
+If $a<l$, then
+\[
+       q=R,\qquad W=m(c)=2d,\qquad l=V,\qquad
+       c+d\le a\le V-3d,\qquad c>0 .
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:support}, $l\in2d\Z$, $W\ge2d$ and
+$\acc(c,2G)$ holds. Lemma~\ref{lem:edge} gives $l-G\in\M$.
+Thus $l\in S$ and $l-a\ge3d$.
+
+If $q<R$, then $W\ge4d$ and $\acc(c,2d+2G)$ holds by
+Lemma~\ref{lem:support}. Apply Lemma~\ref{lem:edge} with $H=d+G$
+to obtain $l-d-G\in\M$. Thus $l-d\in S$, contradicting the
+separation of $4d$ in~\eqref{eq:spacing}. Hence $q=R$.
+The power $q-l=W/2$ is an odd multiple of $d$, so $W=2d$.
+
+If $W<m(c)$, the preceding block at the same base has parameter
+$4d$ and starts at $l-2d$. By Lemma~\ref{lem:edge}, $l-2d-G\in\M$.
+Since $l-a\ge3d$, this gives $l-2d\in S$, again impossible.
+Therefore $m(c)=W$, $l=V$ and $q=V+d$. Now $q-a\le1$ and
+$l-a\ge3d$ give the claimed bounds on $a$. If $c=0$, then
+$2d=m(0)=1/2$, forcing $a=1/4\notin\M$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:closure}]
+Apply Lemma~\ref{lem:end}. In case (ii) the fusion
+\[
+               c\fuse a=(V+a)/2=Z-d/2
+\]
+is legal since $d\le a-c\le 1-3d$. Its output is below $q<r$,
+contradicting~\eqref{eq:early} and the midpoint condition.
+In case (i), if $a$ were a limit, then $a-d\in\M$ by (S3) and
+\[
+              s(c)\fuse(a-d)=(c+2d)\fuse(a-d)=Z .
+\]
+Indeed $-2d\le(a-d)-(c+2d)\le1-6d$, and $2d=m(c)\le1/2$.
+This legal fusion again contradicts~\eqref{eq:early}.
+
+Thus $a$ is isolated. Choose $b$ as in~\eqref{eq:paths}.
+By Lemma~\ref{lem:edge}, $V-2d$ is a limit since $c>0$.
+It lies above $a$, so $b<V-2d$. On the other hand,
+$q-G=V+d-G\in(V,V+d)$ lies in the first block at $c$.
+Consequently
+\[
+                 A(q-G)=V-2G>V-2d>b ,
+\]
+contrary to~\eqref{eq:paths} at $i=0$. This proves closure.
+\end{proof}
+
+\section{Identification of the three sets}\label{sec:conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Corollary~\ref{cor:paths} gives $\M\subseteq\F$. By
+Theorem~\ref{th:closure}, $\M$ contains zero and is closed under
+every legal fusion. Hence $\F\subseteq\M$. It follows that the
+successors in the two sets agree. In particular the block based at
+$x$ with parameter $w_n$ is $I_{x,n}$, and its prescribed child
+$C(r)$ is $s^{(n)}(x)$. By Lemma~\ref{lem:block}, $z=A(r)$ belongs
+to $\M=\F$. Its range and the legality of the fusion follow from
+\eqref{eq:range}.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{corollary}\label{cor:meek}
+Let $X$ denote the set of meek numbers. Then $\M=\F=X$.
+\end{corollary}
+\begin{proof}
+Every meek tree is legal, so $X\subseteq\F$. If $r$ is the least
+member of $\F\setminus X$, then $r\ge1$ by the initial chain.
+Theorem~\ref{th:main} supplies a prescribed split of $r$ into two
+strictly smaller members of $\F$. Both already have meek trees.
+Joining the trees gives a meek tree for $r$, a contradiction.
+
+One can also read the recursion using successors internal to the set
+being generated. In fact let $X\subseteq\F$ contain the initial chain
+and be closed under the prescribed rule computed with its own
+successors whenever they exist. At a least omission $r$, take
+$x=x(r)$ and $m=m(x)$ in $\F$. The base and all the finite successors
+needed by the rule satisfy
+\[
+             x\le s^{(j)}(x)=x+2m-2^{1-j}m<x+1\le r .
+\]
+Here we used $2m\le1$ and $j\ge0$. Thus they all belong to $X$.
+No point of $X$ can lie between two consecutive ones, since
+$X\subseteq\F$. The gap, the interval and the prescribed child are
+therefore identical in both sets at this step. The partner is also
+below $r$, so the internal rule forces $r\in X$.
+\end{proof}
+
+
+\section{Heights of representations}\label{sec:height}
+
+We now work in $\F=\M$. We start with the maximum height, to
+explain why the prescribed split is useful even when one already
+has a tree. We then turn to the opposite end of the interval.
+
+\begin{lemma}[{\cite[Lemmas 2.8--2.12]{ENX}}]\label{lem:gap}
+Every $z\in\F$ has a maximum height $H=\hf(z)$, and
+$m(z)=2^{-H-1}$.
+\end{lemma}
+\begin{proof}
+A tree of height $h$ has value on the $2^{-h}$-grid, by induction.
+It gives a tree of height $h+1$ for $z+2^{-h-1}$. At zero use
+self-fusion. Otherwise increase a deepest child by $2^{-h}$
+inductively. The old difference is at most $1-2^{1-h}$ by the grid
+bound, so legality persists. Unbounded heights at $z$ would give an
+infinite decreasing sequence. Thus $H$ exists.
+
+Conversely, a tree of height $h>0$ gives one of height at least
+$h-1$ for $z-2^{-h}$. The case $h=1$ is immediate. Lower a deepest
+child by $2^{1-h}$ inductively. The only possible violation is
+equality of the difference with one, with the lowered child smaller.
+Twice self-fusing that child gives the unchanged sibling's value,
+exactly the desired result, at height at least $h$.
+
+Now $v=z+2^{-H-1}$ is fusible. If a least $w$ strictly between $z$
+and $v$ existed in $\F$, any tree for it would have height
+$k\ge H+2$. Since $w-z$ is a positive multiple of $2^{-k}$,
+decrementing gives a fusible in $[z,w)$ with height at least
+$k-1>H$. This contradicts either the choice of $w$ or that of $H$.
+\end{proof}
+
+\begin{corollary}\label{cor:max}
+In the prescribed tree of $r$, the path following $A$ at every
+step has length $\hf(r)$.
+\end{corollary}
+\begin{proof}
+For $r\ge1$, Lemma~\ref{lem:block}(b) maps the fusibles in the
+whole half-open block bijectively onto those in $[U-w,U)$ by $A$.
+Since $U$ is a limit, the successor of $A(r)$ is still below $U$.
+Thus $m(A(r))=2m(r)$, including at the left endpoint.
+Lemma~\ref{lem:gap} gives $\hf(r)=1+\hf(A(r))$.
+Below one the same identity holds at positive points by the
+explicit chain. The path ends at zero, whose height is zero.
+\end{proof}
+
+For example, $11/8=(3/4)\fuse1$ has a tree of height three.
+The prescription instead gives $(7/8)\fuse(7/8)$, a tree of
+height four, which is maximal.
+
+\subsection{Interpolation}
+Put $h_0(z)=\max\{\nu(z),\lceil2z\rceil\}$. Induction on a tree
+of height $h$ gives $\nu(z)\le h$ and $z\le h/2$, since fusion
+increases the larger input by at most $1/2$. Recall that $\nu(z)$
+uses the reduced denominator, so it is zero at every integer,
+even when the signed exponent $e(z)$ of Section~\ref{sec:notation}
+is negative.
+
+We already know by Corollary~\ref{cor:round} that we can round
+fusibles to coarser grids. To see that interpolation is independent
+of meekness and well-ordering, we give a finite proof of the
+rounding fact as well.
+
+\begin{lemma}[Grid rounding]\label{lem:round}
+Both roundings of $z\in\F$ to mesh $2^{-j}$ belong to $\F$ for every $j\ge0$.
+\end{lemma}
+\begin{proof}
+For $j=0$ all nonnegative integers are obtained by repeated self-fusion. For $j>0$ write $z=a\fuse b$, $a\le b$, omitting the trivial case $z=0$. Let $D=2^{1-j}$ and denote lower and upper $D$-roundings by subscripts $-$ and $+$. By induction on $j$ the entries of
+\[
+ (a_-,b_-),\qquad (a_+,b_-),\qquad(a_+,b_+)
+\]
+are fusible. The outer pairs differ by at most one since translation by one preserves the grid. In the middle pair $b_--a_+<1$ and $a_+-b_-\le D$. At equality of the absolute difference with one, the numerical midpoint formula returns the larger entry itself, so no illegal fusion is needed. The three sums bracket $a+b$ in steps of zero or $D$. They include both $D$-roundings of $a+b$. Adding one and halving proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:top}
+Every point of mesh $2^{-h}$ in $((h-1)/2,h/2]$ has a tree of height $h$ for $h\ge1$.
+\end{lemma}
+\begin{proof}
+For $h=1$ use $0\fuse0$. Otherwise take the two roundings of $z-1/2$ to mesh $2^{1-h}$. Their average is $z-1/2$ and their difference is at most $1/2$. The upper rounding lies in the preceding interval. The lower is there too or equals $(h-2)/2$, which has a self-fusion tree of height $h-2$. Now use induction.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:h}]
+Given a witness of height $H$ and $h_0(z)\le h\le H$, induct on $h$. At a previously established height $k$ we may also use the consequence that $h_0(v)\le k$ implies a tree of height at most $k$ for any $v\in\F$. Indeed, take any witness and shorten it if necessary.
+
+The cases $h=0,1$ are immediate. For $h\ge2$ use Lemma~\ref{lem:top} if $z>(h-1)/2$. Otherwise the root of the given tree has children $a\le b$ strictly below $z$. Put $\Delta=2^{1-h}$. Since $a+b=2z-1$ lies on the $\Delta$-grid, either both children are aligned or neither is. If both are aligned, one has a witness of height at least $h-1$. Give that child height $h-1$ and the other height at most $h-1$ by induction.
+
+In the unaligned case let $A$ be the lower rounding of $a$ and $B$ the upper rounding of $b$. The two fractional grid parts sum to one. Thus
+\[
+ (A,B),\qquad (A+\Delta,B-\Delta)
+\]
+have the required sum, and their entries are fusible by Lemma~\ref{lem:round}. All entries are at most the aligned endpoint $(h-1)/2$. The difference $B-A$ is a positive multiple of $\Delta$
+strictly less than $1+2\Delta$. Hence $\Delta\le B-A\le1+\Delta$.
+The inward difference $B-A-2\Delta$ lies in $[-\Delta,1-\Delta]$,
+so the inward pair is legal even if the order reverses. If a legal pair has an odd grid index, that entry has denominator exponent $h-1$, supplying the needed height by induction.
+
+If the inward indices are both even, both outward indices are
+odd. Thus only the case of even inward indices and an illegal
+outward pair remains. Then $B-A$ is an even multiple of $\Delta$ in $[1,1+\Delta]$, hence equals one. Set $t_0=A$ and $t_{i+1}=A\fuse t_i$. These fusions are legal and $t_i=A+1-2^{-i}$. Thus $B-\Delta=t_{h-1}$ has a witness of height at least $h-1$. Use induction on this child and the weaker consequence on $A+\Delta$.
+\end{proof}
+
+\begin{example}
+At $h=5$ the children $31/32$ and $61/32$ give $31/16$. Rounding outwards gives the forbidden pair $(15/16,31/16)$. Rounding inwards gives $(1,15/8)$ with both indices even on the sixteenth grid. The last paragraph of the proof supplies the missing height witness at $15/8$.
+\end{example}
+
+\section{The order type below a wall}\label{sec:cuts}
+
+For a well-ordered set $S$ write $\ot(S)$ for its order type.
+We use the elementary fact that every nonempty final segment of
+a well-order of type $\omega^\alpha$ has the same type. Indeed
+the sum of two ordinals smaller than $\omega^\alpha$ is smaller
+than $\omega^\alpha$, by Cantor normal form.
+
+\begin{proof}[Proof of Theorem~\ref{th:cuts}]
+Induct on $x$ in $\F$. At zero the assertion is the description
+of the chain below one. Suppose $x=s(u)$ and put $\alpha=\iota(u)$.
+The part below $u+1$ has type $\omega^\alpha$ by induction.
+Each successive interval $I_{u,j}$ carries a copy of a nonempty
+final segment of this part by Lemma~\ref{lem:block}(b).
+Indeed the preimage is $\F\cap[u+1-w_j,u+1)$, and $u+1$ is a limit.
+These copies exhaust the interval from $u+1$ up to, but excluding,
+$x+1$. Consequently
+\[
+  o(x+1)=\omega^\alpha+\omega^\alpha\cdot\omega
+        =\omega^{\alpha+1}=\omega^{\iota(x)} .
+\]
+If $x$ is a limit, let $u$ tend to $x$ from below in $\F$.
+The intervals $[0,u+1)$ exhaust $[0,x+1)$, so the result follows
+by continuity of $1+\beta$ and $\omega^\beta$ in $\beta$.
+Iteration gives the integer cuts and hence $\ot(\F)=\eps$.
+\end{proof}
+
+\section{The largest gap}\label{sec:largest}
+
+The order type of a unit interval gives little indication of
+the lengths of its gaps. For this we return to the digits.
+Write
+\[
+ d_n=-\log_2 m(n),\qquad E_j=1-2^{-j}=\sum_{i=1}^j2^{-i}.
+\]
+By Corollary~\ref{cor:gap}, $d_n$ is a positive integer.
+The first point after $n$ has deficit $E_{d_n}$ from $n+1$.
+Thus $d_n$ is exactly the largest $j$ for which $\acc(n,E_j)$ holds.
+
+\begin{lemma}\label{lem:mesh}
+Every point of $[n,n+1]$ on the grid of mesh $2^{-d_n-1}$
+is fusible except $n+2^{-d_n-1}$. Moreover $d_{n+1}\ge d_n+1$.
+\end{lemma}
+\begin{proof}
+Put $d=d_n$. A nonnegative dyadic deficit strictly below one with at most $d$ bits
+is dominated by $E_d$ since its $i$th bit is at most $2^{-i}$.
+Lemma~\ref{lem:nest} accepts it at $n$. Among the deficits in
+$[0,1)$ on the finer grid, only $E_{d+1}$ has more than $d$ bits.
+This one is rejected by the choice of $d$. The endpoint $n$ itself
+is fusible.
+
+At $n+1$ the leading half of $E_{d+1}$ moves the state to
+$n+1/2$, leaving $E_d/2$. This is admissible there and is dominated
+by $E_d$ at the smaller state $n$. Apply Lemma~\ref{lem:nest}
+once more.
+\end{proof}
+
+It follows that the first gap has length $m(n)$, while every
+subsequent gap in the same unit has length at most $m(n)/2$.
+The same bound holds in all later units, since the integers are
+fusible and $d_j$ increases strictly. This proves the assertion
+about the maximum in Theorem~\ref{th:g}. For example, the test at
+$2$ in Section~\ref{sec:model} immediately gives $g(2)=2^{-10}$.
+
+\subsection{A decreasing sequence of states}
+Read $E_{d_n}$ at $n$ and write $a_0=n$. As long as the state is
+positive, denote the state after the $i$th bit by $a_i$.
+The final bit must be read at zero. Otherwise we could append a
+smaller bit, since every state accepts a single admissible bit.
+More explicitly, the next bit after doubling or leaving the
+remainder unchanged still fits at the new state by the transition
+bounds in the proof of Theorem~\ref{th:structure}.
+Thus, writing $d=d_n$, we have
+\begin{equation}\label{eq:states}
+          n=a_0>a_1>\cdots>a_{d-1}=0,\qquad
+                  a_i\in2^{-i}\Z .
+\end{equation}
+For the alignment, the $i$th bit actually read is $2^{-i}$ times
+a nonnegative integral power of two. At a limit we subtract this
+bit. At an isolated point we subtract $L(a_{i-1})$, which is at
+least as large and therefore on the same grid.
+For $n>0$ the first move gives $a_1=n-1/2$.
+
+We need an upper bound on the length of~\eqref{eq:states}.
+Merely replacing $a_i$ by its ordinal index would leave us with
+the problem of estimating the coefficients of that index.
+We instead leave room between successive codes.
+For instance the code for $3/2$ will be $\omega^2\cdot2$,
+although its index is $\omega^2$. Indeed $3/2=s(0)+1$,
+so the latter assertion follows from Theorem~\ref{th:cuts}.
+
+\subsection{Ordinal codes with small coefficients}\label{sec:codes}
+Recall that the Cantor normal form of a nonzero ordinal below
+$\eps$ is a finite sum $\omega^{\alpha_1}c_1+\cdots+
+\omega^{\alpha_l}c_l$, with strictly decreasing exponents and
+positive integer coefficients. Two such sums are compared at
+the first differing exponent or coefficient, with a proper prefix
+smaller than the longer sum.
+For an ordinal $\alpha<\eps$ let $N(\alpha)$ be the largest
+coefficient in its Cantor normal form, including recursively all
+coefficients in the exponents. Set $N(0)=0$. For example,
+$N(\omega^{\omega^3\cdot2}+\omega\cdot5)=5$.
+
+\begin{lemma}\label{lem:code}
+There is a strictly increasing map $R:\F\to(0,\eps)$ with
+\[
+ R(n)=\tau_n,\qquad
+ N(R(z))\le k+1\quad\text{if }z\in2^{-k}\Z,\quad k\ge0 .
+\]
+For $n\ge2$ we have
+$R(n-1/2)=\omega^{R(n-3/2)}\cdot2$.
+\end{lemma}
+\begin{proof}
+Set $R(0)=1$, $R(1)=\omega$ and
+$R(1-2^{-j})=j+1$ for $j\ge1$. Suppose we have defined $R$
+through the integer $n\ge1$. We assign a code $B(a,D)$ to each
+accepted test with $a\le n$ and $0\le D<\lambda(a)$.
+Set
+\[
+ B(a,0)=\omega^{R(a)},\qquad B(0,2^{-j})=j .
+\]
+For $a,D>0$ let $2^{-j}$ be the leading bit and $(b,T)$ the
+pair left by the first transition. Define
+\begin{equation}\label{eq:code}
+ B(a,D)=\omega^{R(b)}\cdot j+B(b,T).
+\end{equation}
+Here $j\ge1$ refers to the bit as read, including any earlier
+doublings. The new pair again satisfies $T<\lambda(b)$.
+Complete the unit by putting
+\[
+ R(n+1-D)=B(n,D)\qquad(0\le D<1,\ \acc(n,D)).
+\]
+
+We check the order. At fixed $a$, the codes are positive, at most
+$\omega^{R(a)}$, and strictly decreasing with $D$. This follows
+by induction on $a$. The assertion at zero is immediate.
+For a given first bit at $a>0$, the codes lie in
+\[
+  \big(\omega^{R(b)}\cdot j,\ \omega^{R(b)}\cdot(j+1)\big]
+\]
+and are strictly below $\omega^{R(a)}$ since $b<a$.
+As $j$ increases, $b$ increases at a limit and stays fixed at an
+isolated state. In either case these intervals are disjoint and
+ordered. For equal first bits, use the induction hypothesis on the
+tails, which are either both doubled or both unchanged.
+At the integer $n$ the first state $b=n-2^{-j}$ exceeds $n-1$.
+Thus every new code exceeds $\omega^{R(n-1)}=\tau_n$, and the last
+one is $\tau_{n+1}$. A sole initial half gives the stated formula.
+
+Finally, if $a,D$ are on mesh $2^{-k}$, each transition stays on
+that mesh. The state codes already constructed have norm at most
+$k+1$ by induction on the unit. In~\eqref{eq:code} the next
+nonempty test has leading exponent strictly below $R(b)$, since
+its next state is smaller than $b$ (at zero its code is finite).
+Only the empty tail adds one to the coefficient $j$. Since
+$j\le k$, all coefficients, including those in the exponents,
+are at most $k+1$.
+\end{proof}
+
+
+\section{Hardy descent and the inverse gap}\label{sec:hardy}
+The next argument compares two descents. One is the finite run
+in~\eqref{eq:states}. The other evaluates a Hardy function.
+We shall arrange that the second descent passes through one
+specified ordinal for each state of the first, increasing the
+numerical argument along the way.
+
+For $t\ge1$ use the fundamental sequences of \cite[Section 3]{ENX}. Removing one copy of the last term of a nonzero limit gives $\alpha=\gamma+\omega^\eta$, $\eta>0$, and
+\[
+ [\alpha]_t=
+ \begin{cases}
+ \gamma+\omega^\xi t&\eta=\xi+1,\\
+ \gamma+\omega^{[\eta]_t}&\eta\text{ a limit}.
+ \end{cases}
+\]
+Set $H_0(t)=t$, $H_{\alpha+1}(t)=H_\alpha(t+1)$ and $H_\alpha(t)=H_{[\alpha]_t}(t)$ at limits. Equivalently, evaluate by descending the ordinal and increasing $t$ by one at each successor. The recursion terminates by well-ordering.
+
+The fast-growing convention is $F_0(t)=t+1$, $F_{\alpha+1}(t)=F_\alpha^{(t)}(t)$ with $t$ iterations, and $F_\alpha(t)=F_{[\alpha]_t}(t)$ at limits below $\eps$. Finally $F_{\eps}(t)=F_{\tau_t}(t)$. If the Cantor normal forms of $\mu,\nu$ concatenate without absorption, then
+\[
+ H_{\mu+\nu}(t)=H_\mu(H_\nu(t)),
+\]
+since the descent exhausts the suffix before touching the prefix. Thus $H_{\omega^\alpha}=F_\alpha$ by induction, using $[\omega^{\alpha+1}]_t=\omega^\alpha t$ and the limit rule. In particular $H_{\tau_n}=F_{\tau_{n-1}}$ for $n\ge1$, and $F_2(t)=t2^t$.
+
+\begin{lemma}[Visiting a target]\label{lem:visit}
+If $\beta<\alpha<\eps$ and $N(\beta)<t$, the Hardy descent from $(\alpha,t)$ visits $\beta$ with numerical argument at least $t$.
+\end{lemma}
+\begin{proof}
+At a limit $\alpha=\gamma+\omega^\eta$ we prove $[\alpha]_t>\beta$ by induction on $\alpha$. This holds immediately if $\beta\le\gamma$. Otherwise its suffix after $\gamma$ has leading exponent $\xi<\eta$. If $\eta$ is a successor, the new exponent is at least $\xi$, and in case of equality the coefficient $t$ strictly beats the leading coefficient of the suffix. If $\eta$ is a limit, induction gives $[\eta]_t>\xi$ since $N(\xi)\le N(\beta)$. This proves the strict comparison. A successor step cannot skip $\beta$, and the numerical argument never decreases.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:g}]
+We show more generally that $2^{d_n}\le H_{\tau_n}(t)$ for
+$n\ge3$ and every $t\ge3$. Put $d=d_n$ and let $r_i=R(a_i)$
+in~\eqref{eq:states}. We use the strictly increasing function
+\[
+              D(\rho)=\omega^2(\rho+1).
+\]
+Its purpose is to reserve a final term $\omega^2$ at each step.
+We have $N(D(\rho))\le N(\rho)+3$, since adding one increases
+the norm by at most one and left multiplication by $\omega^2$
+adds $2$ on the left of each exponent.
+
+Start the Hardy descent at $(\tau_n,t)$. The first target
+$D(r_1)$ is below $\tau_n$ and has norm at most two. Indeed
+$r_1=\omega^{R(n-3/2)}\cdot2$, with infinite exponent for $n\ge3$,
+so $D(r_1)=r_1+\omega^2$. Use Lemma~\ref{lem:code} at mesh $1/2$
+and then Lemma~\ref{lem:visit} to reach this target.
+
+Suppose the descent reaches $D(r_i)$ with argument $u\ge i+2$.
+Exhausting the final term $\omega^2$ reaches $\omega^2r_i$ with
+argument $u'=F_2(u)=u2^u$. If $i<d-1$, then
+\[
+   D(r_{i+1})\le\omega^2r_i,\qquad
+   N(D(r_{i+1}))\le i+5<u'.
+\]
+The next target is therefore either the present ordinal or one
+we visit by Lemma~\ref{lem:visit}. Its argument is at least $i+3$.
+At $i=d-1$ the final term alone raises the argument to at least
+$2^d$. This proves the upper bound with $t=3$.
+The comparison $F_{\tau_{n-1}}(3)\le F_{\eps}(n-1)$ for $n\ge8$
+uses monotonicity in the numerical argument~\cite[Lemma 3.4]{ENX}.
+Together with the lower bound of ENX this proves the theorem.
+\end{proof}
+
+\section{Computing with binary prefixes}\label{sec:alg}
+
+We prove Theorem~\ref{th:poly}. The input is an ordinary fraction
+in binary. In particular the denominator $2^k$ occupies $k+1$
+bits. The result does not concern a compressed encoding in which
+one writes only the exponent $k$.
+
+The difficulty in implementing Definition~\ref{def:model} is
+to tell whether the current state is a limit. A direct recursive
+implementation could repeat the entire test in a lower unit each
+time it reads a bit. We describe how to save the computations on
+all earlier prefixes. A change in the last few bits of a deficit
+then requires only one new bit in the lower unit.
+
+\subsection{When a prefix cannot be extended}
+Write a positive fusible $z$ uniquely as $h-D$, where $h=\lceil z\rceil$
+and $0\le D<1$. Run the test at $h-1$ on the bits of $D$ in
+decreasing order. If we read a bit at state zero, say that the
+test is \emph{exhausted}. This bit is accepted but no further bit
+can be read. Merely arriving at zero does not exhaust the test.
+
+\begin{lemma}\label{lem:status}
+An accepted prefix represents an isolated positive point if and only
+if its test is exhausted.
+\end{lemma}
+\begin{proof}
+The empty prefix represents the positive integer $h$, a limit.
+Otherwise, adding a sufficiently small positive dyadic to the
+deficit leaves its initial bits unchanged. If the test is exhausted
+no such extension is accepted. If it is not exhausted, any sufficiently
+small single bit can be appended, even after the doublings made by
+the test. These extensions approach the point from below.
+\end{proof}
+
+\subsection{Saving the states}
+A record for $z=h-D>0$ contains $h$, the position of the last
+bit of $D$ (zero for the empty prefix), and a pointer to the
+record obtained by deleting that bit, if any. It also contains
+the number $c$ of doublings so far and either an exhaustion mark
+or a pointer to the record for the current state $a$. Zero has
+a special record of its own. An integer $h\ge1$ needs just an
+empty prefix with $c=0$ and a pointer to $h-1$.
+
+The operation $\operatorname{Append}(z,j)$ reads a new bit $2^{-j}$
+strictly smaller than every bit already read, with $j\ge1$.
+It returns a record for $z-2^{-j}$ or reports rejection.
+Records are never overwritten. In particular an old prefix
+retains its old state, including all the information needed
+in lower units.
+
+\begin{enumerate}
+\item If the record is exhausted, reject. If $a=0$, make an
+exhausted record for the new prefix.
+\item If $a$ is a positive limit, set $b=2^{c-j}$.
+Use $\operatorname{Append}(a,j-c)$ to obtain the new state
+$a-b$. Leave $c$ unchanged.
+\item If $a$ is positive and isolated, the new state is
+$a-L(a)$. Obtain its record by the carry operation below,
+and increase $c$ by one.
+\end{enumerate}
+In every successful case the parent pointer of the new prefix
+points to the record of $z$. The status needed in steps 2 and 3
+is read directly from the record of $a$ by Lemma~\ref{lem:status}.
+
+\parthead{Carry operation}
+Write $a=h'-E$. As $a$ is isolated, $E>0$ and its last bit is
+$L(a)$. To add this bit to $E$, remove the final run of consecutive
+ones by following parent pointers. If the run began at position
+$i>1$, append the single bit $2^{1-i}$ to what remains, using
+$\operatorname{Append}$ at that prefix. Position $i-1$ was zero.
+If the run began at position one, the result is the integer $h'-1$,
+already available. For example, at $a=9/8$ the deficit from two
+is $.111$ in binary. The carry returns the record for $1$.
+At $a=7/8$ the deficit from one is $.001$, so the replacement
+deficit is $.01$ and the returned state is $3/4$.
+
+\begin{lemma}\label{lem:cost}
+The operation is correct and makes at most one recursive call
+per lower unit. On a grid of mesh $2^{-k}$, appending one bit
+to a record with upper endpoint $h$ creates at most $h$ records
+and uses $O(h(k+1))$ elementary operations on indices and pointers.
+\end{lemma}
+\begin{proof}
+At the beginning of a test the first bit is strictly below one.
+At any positive state $a$ the bit $b$ being read satisfies
+$b<\lambda(a)$. Indeed at a limit the next bit is smaller than
+$b=L(a-b)$, and after an isolated move it is at most $b$,
+strictly below $\lambda(a-L(a))\ge2L(a)$. This proves the
+invariant by induction. Thus in step 2 the new bit really can be
+appended to the existing deficit of $a$ without a carry, and
+(S3) guarantees acceptance. In step 3 the carry constructs exactly
+the predecessor given by (S2). Its prefix before the replacement
+bit already has a record, and the new prefix is accepted since
+the predecessor is fusible. In both cases the only recursive call
+has upper endpoint at most $h-1$, as $a\le h-1$.
+Induction on $h$ now proves correctness.
+
+No position exceeds $k$. Scaling a bit by a doubling or carrying
+it to the left can only decrease its position. A carry visits at
+most $k$ parent pointers, and one new record suffices at each
+level. All pointers into earlier computations are shared.
+\end{proof}
+
+\subsection{Membership and the two successors}
+For membership, first reduce the fraction and discard negatives
+and nondyadics. Integers are immediate. Given $r=n+1-D$ with
+$0<D<1$ on mesh $2^{-k}$, it suffices to process at most $k$
+bits. If $n\ge k$, membership follows already from $d_n\ge n+1$
+and Lemma~\ref{lem:mesh}. Otherwise construct the integer records
+through $n+1$ and append the bits of $D$. The test uses $O(k^2)$
+records and $O(k^3)$ operations on indices and pointers.
+The integers in a record have $O(\log(k+2))$ bits. The algorithm needs no tests on ordinals. These bounds give a
+polynomial bit bound even if a pointer lookup is implemented by a
+linear scan.
+
+For the weak successor on this same input, stop as soon as the
+test is exhausted and return the value of the prefix then read.
+If the test finishes without exhaustion, return $r$. Indeed, if
+the exhausted prefix has deficit $P$ and last bit $b$, then
+\[
+                       P\le D<P+b .
+\]
+Every dyadic deficit strictly between $P$ and $P+b$ extends that
+prefix and is rejected. Hence $n+1-P$ is the required ceiling.
+For instance the deficit of $17/16$ from two is $.1111$ in binary.
+The prefix $.111$ exhausts the test, giving $9/8$.
+
+Finally let $r\ge0$ be rational and seek its strict successor.
+Set $n=\lfloor r\rfloor$ and expand $n+1-r$ in binary using
+the \emph{nonterminating} expansion, including $.111\ldots$ for
+one. Run the same procedure until exhaustion. This must happen,
+since infinitely many bits would otherwise give an infinite
+decreasing sequence of states. At exhaustion we have
+\[
+                        P<n+1-r\le P+b .
+\]
+The same excluded open interval proves strict minimality, even
+when equality holds on the right. For a nondyadic query the weak
+and strict answers coincide. Negative queries give zero.
+
+If the last bit of $P$ has position $k$, the reduced denominator
+of the answer is exactly $2^k$. The first $k$ places have been
+generated by binary long division. Also $n\le k$, since each
+positive transition decreases the state by at most one, and
+exhaustion requires reaching zero. Thus even initializing the
+integer records costs only polynomial time in the output length.
+Lemma~\ref{lem:cost} finishes the proof of Theorem~\ref{th:poly}.
+
+\subsection{A correction to the recursive successor formula}
+The same strict successor $S(r)$ can be computed by the block rule.
+We record the formula because Table~3 of ENX, as printed, returns
+$1/2$ on input $1/2$. Use $S(r)=0$ for $r<0$ and the chain
+below one for $0\le r<1$. For $r\ge1$ put
+\[
+ y=S(r-1),\quad m=1/\operatorname{den}(y),\quad
+ w=2^{\lceil\log_2(y+1-r)\rceil},\quad c=y+m-w .
+\]
+Here $\operatorname{den}$ means the reduced denominator. Then
+\[
+                   S(r)=c\fuse S(2r-c-1).
+\]
+Indeed $y=s(x(r))$, so $m=L(y)$, $w$ is the parameter of the
+block and $c=C(r)$. The successor of $A(r)$ stays below the
+cap, proving the formula by Lemma~\ref{lem:block}. In particular
+the final fusion must use $c$. For $r=5/4$ it gives
+$(3/4)\fuse(7/8)=21/16$. Both recursive calls have strictly
+smaller answers than $S(r)$, so well-ordering proves termination.
+
+\section{Running times of the ENX searches}\label{sec:printed}
+
+The preceding algorithm stores prefixes of one binary expansion.
+ENX's Algorithms~1--3 search over pairs of inputs instead.
+We analyze those searches separately. We use their correctness
+and termination~\cite[Lemma 2.18]{ENX}. We count recursive calls,
+including the initial call, and assume ordinary exact arithmetic.
+
+\subsection{The dyadic case}
+\begin{theorem}\label{th:weak}
+On input $r=p/2^k\ge0$, Algorithm~3 of ENX
+(\textnormal{\scshape WeakSucc}) makes at most $3^{p+1}$ calls.
+With memoization it takes $O((p+1)^2)$ arithmetic operations
+on numbers of $O(k+\log(p+2))$ bits. The same bounds apply to
+the search in Algorithm~2 (\textnormal{\scshape IsFusible}) after its dyadic test.
+Neither printed recursion runs in polynomial time in binary input length.
+\end{theorem}
+\begin{proof}
+Fix the grid of mesh $2^{-k}$. The weak successor of a grid point
+is on the grid, by rounding the answer down using
+Corollary~\ref{cor:round}. If it strictly exceeds the query and is
+positive, it is isolated by minimality and closedness, so its
+predecessor also lies on the grid by (S2).
+
+Recall the loop at a positive query $r$. Initially $y=r$.
+While $y\ge r-1/2$, the two successive queries are
+\[
+                  u=2r-y-1,\qquad v=2r-x-1,
+\]
+where $x$ is the answer to the first. An exact answer to either
+query ends the search. Otherwise let $b$ be the second answer.
+The algorithm considers $x\fuse b$ and resets
+$y=b-1/\operatorname{den}(b)$, the predecessor of $b$ when
+$b>0$. At $b=0$ the reset gives $-1$ and the loop ends.
+
+At loop entry $y\le r$. Indeed $u\le r-1/2$, so $x\le r$ by the
+half-integer grid, and in the absence of an exact first answer
+$x>u\ge r-1$. Thus $v<r$. To see $b\le r$, put
+$\delta=x+1-r\in(0,1]$ and take a power $p'$ with
+$\delta\le p'<2\delta$, $p'\le1$. The fusible $x+1-p'$ lies in
+$(v,r]$, by (S4). This also establishes the invariant for the
+next iteration.
+
+After a reset we have $y<v$ for the previous $v$, by the strict
+second answer and the predecessor rule (also at $b=0$, since
+$v\ge r-1>-1$). The next first query therefore exceeds the
+previous $x$. Thus first queries strictly increase and second
+queries strictly decrease. A negative first query returns zero,
+so there is at most one. A negative second query ends the loop.
+Every nonnegative child query is on the grid strictly below $r$
+and occurs at most twice. For the call count this gives
+\[
+       C(p)\le3+2\sum_{j=0}^{p-1}C(j)\le 3^{p+1}
+\]
+by induction, with $C(0)=1$. There are at most $p+1$ nonnegative
+states, each requiring $O(p+1)$ operations apart from its children.
+A temporary fusion may introduce one extra denominator bit.
+
+At a positive integer $r$ the first call is on $r-1$ and returns
+exactly that integer. Hence there are $r+1$ calls, exponential in
+the input length for $r=2^j$. The same example applies to
+\textnormal{\scshape IsFusible}.
+\end{proof}
+
+\subsection{A uniform bound for rational queries}
+For completeness we bound the other branch of \textnormal{\scshape WeakSucc}.
+On a nondyadic rational its execution coincides with that of
+\textnormal{\scshape Succ}, Algorithm~1 of ENX. Indeed, the very first query is
+$r-1$, and all subsequent queries at that level subtract dyadics
+from $2r-1$. An odd factor in the reduced denominator survives.
+Thus the equality exits never apply, and a dyadic loop variable
+cannot equal $r-1/2$. The following coarse bound uses the same
+ordinal codes as the gap estimate.
+
+\begin{theorem}\label{th:stack}
+Let $r\ge0$ have binary input length $L$, and let
+$h=\max\{2,\lceil r\rceil\}$. The number of calls of \textnormal{\scshape Succ}
+is at most $H_{\tau_{h+3}}(L+20)$. The same bound holds for
+\textnormal{\scshape WeakSucc} on nondyadic inputs.
+\end{theorem}
+\begin{proof}
+We measure the stack in a depth-first execution. At a frame
+with query $v\ge0$ the loop has $v-1/2<y\le v$ at entry and
+uses the same formulas as above, now with strict answers. For
+each call from $v$ to $u$ choose a witness $z\in\F\cap(u,v]$.
+For the first call take $\lfloor2v\rfloor/2$, since $u<v-1/2$.
+For the second use $x+1-p'$ as in the preceding proof, with
+$\delta=x+1-v$. In particular every second answer is at most $v$.
+Successive second answers in one frame decrease strictly, since
+the next query for a second answer is strictly below the reset
+value of $y$, which is fusible whenever the loop continues.
+Witnesses decrease strictly down a stack, since the next witness
+is at most the new query.
+
+Put $T=\tau_h\cdot2$ and $\Lambda=\tau_{h+1}$. Give each frame
+two ordinal parameters $a,b$. Initially both are $T$ at the root.
+A child starts with $a=R(z)$ for the witness on its incoming call
+and $b=T$. A frame retains its $a$ throughout. At each loop restart
+replace $b$ by the code of the second answer just obtained.
+Thus $a$ decreases on a call and $b$ decreases on a restart, since
+all coded values are at most $h$.
+
+Give the frame exponent
+\[
+                 E=\Lambda a+\omega b+i ,
+\]
+where the phase $i$ starts at $2$, falls to $1$ on calling the
+first child and to $0$ on calling the second, and returns to $2$
+on restarting. A negative query simply returns. Form the ordinal
+$\rho$ by summing $\omega^E$ from the bottom of the stack to the
+top. The exponents decrease strictly in this order, since
+$\omega T+2<\Lambda$. Each push lowers the waiting frame's
+exponent before appending a smaller one. A restart lowers that
+frame's exponent, and a return deletes the top term.
+Thus every such transition strictly decreases $\rho$. Initially
+$E<\Lambda^2<\tau_{h+2}$ and $\rho<\tau_{h+3}$.
+
+Here are details controlling the norms. If the original denominator
+is $q$, after $j$ transitions every query has denominator dividing
+$q2^j$ and each returned dyadic has denominator dividing $2^j$.
+Indeed a return is either zero or a fusion of two earlier
+answers. If the return is the $j$th transition, both were
+already on the $2^{1-j}$-grid. Predecessor steps introduce no
+extra place, and the query formulas preserve the stated common
+denominator. A witness chosen after $j$ transitions needs at most $L+j+1$
+binary places, since $\delta\ge1/(q2^j)$ in the second case.
+By Lemma~\ref{lem:code}, $N(a),N(b)\le L+j+2$.
+Left multiplication by $\Lambda$ or $\omega$ adds respectively
+$\tau_h$ or $1$ on the left of each exponent. The resulting two
+groups of exponents are disjoint, as $\omega b<\Lambda$, and
+the phase is finite. Thus $N(\rho)\le L+j+5$, using also the
+strict decrease of the stack exponents.
+
+As in Section~\ref{sec:hardy}, use the targets
+$D(\rho)=\omega^2(\rho+1)$. The initial target is below
+$\tau_{h+3}$ with norm less than $L+20$. After $j$ transitions
+the argument at the target is at least $L+20+j$. Exhausting its
+last $\omega^2$ increases the argument by at least one, more than
+enough to visit the next target, whose norm is at most $L+j+9$.
+This uses Lemma~\ref{lem:visit} whenever the target is strictly
+below the ordinal reached. There is one return per call, so the
+final numerical argument bounds the call count.
+\end{proof}
+
+\section{Further questions}
+The first gap determines the largest gap exactly. Its size still
+presents a quantitative problem. Can one close the six-unit
+difference in the arguments of $F_{\eps}$ in Theorem~\ref{th:g}?
+The proof uses only the sizes of the coefficients of the codes
+$R(a_i)$. The transitions in~\eqref{eq:states} restrict much more
+than these sizes, and a closer comparison with the fundamental
+sequences might give sharper estimates.
+
+The polynomial membership test avoids constructing any tree.
+It would be interesting to determine the complexity of producing
+a small representation, allowing identical subtrees to be shared.
+
+\newpage
+\section*{Formal verification}
+The formalization in Lean 4.36.0 covers Theorem~\ref{th:main}
+and Corollary~\ref{cor:meek}. The height, order-type, gap and
+algorithmic results in Sections~\ref{sec:height}--\ref{sec:printed}
+are proved here on paper. The declaration
+\texttt{Pilot.conjecture71} proves \texttt{Pilot.Conjecture71}
+without hypotheses. The proof combines
+\texttt{Pilot.modelClosure} (Theorem~\ref{th:closure}) with
+\texttt{Pilot.conjecture\_of\_closure}, which derives the prescribed
+split from closure. The declarations
+\texttt{Pilot.model\_eq\_fusible} and \texttt{Pilot.model\_eq\_meek}
+give the two set equalities pointwise. The declaration
+\texttt{Pilot.internal\_meek} proves the assertion about internal
+successors in Corollary~\ref{cor:meek}.
+
+The formalization uses rational arithmetic. Every finite fusion tree
+has a dyadic value by induction, and the inclusion of the rationals
+in the reals preserves and reflects all comparisons in the definition
+of legality and in the statement of the theorem. In particular taking
+the least larger tree value gives the same successor in either
+presentation. The code also gives a separate formulation using
+finite trees, absolute distance and an iterated successor function.
+The equivalence with the main formal statement is proved in
+\texttt{ENX.statement\_iff}. In this formulation
+the existence of successors is proved from well-ordering and the
+inequality $x\fuse x>x$, without using the prescribed split.
+
+The formal and written proofs differ
+in some intermediate constructions, particularly the derivation of
+the model's order properties. For instance,
+for the closure argument it suffices to approach rational outputs
+from below. The formalization proves the required limit statements
+over the rationals, whereas Theorem~\ref{th:structure} establishes
+closedness in the real line.
+
+The exported proof of Theorem~\ref{th:main} and its dependencies was
+checked by Lean's kernel and by \texttt{con-ron} in verified mode.
+Its axiom dependencies are propositional extensionality, classical
+choice and quotient soundness.
+\ifx\LeanRepository\empty\else
+The source and reproduction instructions are available at
+\expandafter\url\expandafter{\LeanRepository}.
+\fi
+
+\section*{Supplementary code}
+The accompanying Python file \texttt{FusibleDigits.py} implements
+the prefix algorithm and includes a finite check against a separate
+enumeration by legal fusions. For each height $k=1,\ldots,12$
+the check compares the weak successors at all points of mesh
+$2^{-k}$ from zero through $k/2$ with those obtained from trees
+of height at most $k$. This comparison is justified by rounding
+and Theorem~\ref{th:h}. All 45,069 comparisons agree. The extended checks also test the
+ordinal codes on 38,422 tree values and strict successors on
+27,477 rational queries in gaps. These computations serve as checks
+on the implementation and examples only.
+
+\section*{Acknowledgments}
+Earlier working notes on binary deficits and unpublished notes generated
+by Gemini suggested parts of the digit and exchange arguments.
+A reorganization by Claude contributed to the inductive presentation
+of Theorem~\ref{th:structure}.
+
+\begin{thebibliography}{OEIS2}
+\bibitem[ENX22]{ENX}
+J. Erickson, G. Nivasch and J. Xu,
+\emph{Fusible numbers and Peano Arithmetic},
+Logical Methods in Computer Science \textbf{18} (2022), no.~3,
+6:1--6:26. \href{https://arxiv.org/abs/2003.14342}{arXiv:2003.14342}.
+\bibitem[OEIS1]{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer
+Sequences}, entry \href{https://oeis.org/A400972}{A400972},
+comments and accompanying notes on dyadic classes and gaps
+between fusible numbers.
+\bibitem[OEIS2]{grid}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer
+Sequences}, entry \href{https://oeis.org/A401905}{A401905},
+thresholds for fusibility on dyadic grids.
+\end{thebibliography}
+\end{document}

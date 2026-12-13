@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{184458}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}FUSIBLE NUMBERS}\rhead{\small A lower bound for the inverse gap}
+\cfoot{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\e}{\varepsilon_0}
+\newcommand{\R}{\mathcal R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\fu}{\mathbin{\sim}}
+\newcommand{\bb}[1]{2^{-{#1}}}
+\newcommand{\om}{\omega}
+\newcommand{\eps}{\varepsilon_0}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\norm}[1]{N(#1)}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ink}\small LEAN CAMPAIGN \quad / \quad RESEARCH NOTE \hfill 13 DECEMBER 2026}
+\par\bigskip
+{\LARGE\bfseries A stronger lower bound for the inverse gap\par}
+\medskip
+\noindent Supplement to \emph{On several questions concerning fusible numbers}
+\bigskip
+
+Write $a\fu b=(a+b+1)/2$ when $|a-b|<1$. Let $\F$ consist of the values of finite legal fusion trees with leaves zero. Write $h(x)$ for the maximum height of a tree of value $x$, counting edges, and $g(n)$ for the largest gap between consecutive points of $\F$ in $[n,\infty)$. Use the conventions of Erickson, Nivasch and Xu~\cite{ENX}, with $\tau_0=1$, $\tau_{i+1}=\omega^{\tau_i}$ and $F_{\eps}(i)=F_{\tau_i}(i)$ for $i>0$.
+
+\begin{theorem}\label{main}
+For integers $m\ge0$ and $1\le t\le h(m+2)+2$,
+\[
+                    F_{\tau_m}(t)\le h(m+4).
+\]
+Consequently, for every integer $n\ge5$,
+\[
+ \boxed{\qquad F_{\eps}(n-4)\le h(n)<2^{h(n)+1}=1/g(n).\qquad}
+\]
+\end{theorem}
+The lower estimate in \cite[Theorem 1.2]{ENX} uses $n-7$ for $n\ge8$.
+Together with the upper bound in the unified paper this gives
+$F_{\eps}(n-4)<1/g(n)\le F_{\tau_{n-1}}(3)\le F_{\eps}(n-1)$.
+The improvement comes from recording how many binary places are
+available when a limit ordinal is replaced by a term of its fundamental sequence.
+
+\head{Prerequisites.}
+We use three already proved facts from the unified paper.
+The successor gap at $x$ is $2^{-h(x)-1}$, the maximum gap on the integer tail is the first, and both roundings of a fusible number to a dyadic grid are fusible. A point is \emph{on mesh $k$} if it is an integer multiple of $b_k=2^{-k}$. Every tree of height $k$ has value on mesh $k$ by induction. In particular the least mesh index of $x$ is at most $h(x)$.
+
+\head{Idea.}
+We label dyadic points by ordinals. A label is a certificate that certain downward moves exist. Moving a label $\alpha$ from $x$ to $x+1$ will turn it into $\omega^\alpha$. At an outer sum ending in $\omega^\beta$ we follow only the exponent $\beta$. The two further units in $h(x+2)$ provide the height needed to follow the Hardy computation for $\beta$. This avoids identifying the exact ordinal rank of any nonintegral point.
+
+\newpage
+\section{Height and precision}
+\begin{lemma}\label{double}
+For every $x\in\F$, $h(x+1)\ge2(h(x)+1)$.
+\end{lemma}
+\begin{proof}
+At zero use $(0\fu0)\fu(0\fu0)$. Otherwise take a tree attaining the maximum and write $x=a\fu b$ with the longer branch on the right, so $h(x)=1+h(b)$. We have
+\[
+                 x+1=(a\fu x)\fu\bigl(x\fu(b+1)\bigr).
+\]
+Indeed $x-a,x-b\in(0,1)$, and the right input at the outer fusion exceeds the left by $(b+1-a)/2\in(0,1)$. Thus the right branch gives $h(x+1)\ge h(b+1)+2$. Induction on height proves the lemma.
+\end{proof}
+
+Put $B(x)=h(x+2)$. Suppose $x$ lies on mesh $k$ and $k\le h(x)$. Then
+\begin{equation}\label{spend}
+ B(x-b_j)<B(x)\quad\text{if } x-b_j\in\F,\quad j\ge k,\quad
+ 1\le j\le2(h(x)+1).
+\end{equation}
+Indeed $x+1$ lies on mesh $j$ and its successor is within $b_j$ by Lemma~\ref{double}. Rounding that successor up gives $x+1+b_j\in\F$. Fuse this with $x+2-b_j$ to obtain $x+2$. The input difference is $|1-2b_j|<1$. Also, whenever $j>k$, the least mesh index of $x-b_j$ is exactly $j$ since its scaled numerator is odd.
+
+\section{Ordinal conventions}
+We work below $\eps$ in Cantor normal form, with positive integer parameters. Let $[\alpha]_t$ denote the predecessor at a successor. At a limit remove one last summand $\omega^\beta$ and replace it by $\omega^\gamma t$ if $\beta=\gamma+1$, or by $\omega^{[\beta]_t}$ if $\beta$ is a limit. Let $N(\alpha)$ be the largest coefficient anywhere in the hereditary normal form, with $N(0)=0$. Write $T_\alpha(t)=t+1$ at successors and $T_\alpha(t)=t$ at limits. Then
+\[
+ H_0(t)=t,\qquad H_\alpha(t)=H_{[\alpha]_t}(T_\alpha(t))\quad(\alpha>0).
+\]
+For instance $[\omega^2+\omega]_3=\omega^2+3$, so $H_{\omega^2+\omega}(3)=H_{\omega^2}(6)$. The choice of $3$ at the limit creates three successor steps, each increasing the numerical argument by one.
+
+We use $F_\alpha(t)=H_{\omega^\alpha}(t)$ for $t>0$ and the comparison
+\[
+             N(\alpha)\le t\le u \ \Longrightarrow\ H_\alpha(t)\le H_\alpha(u).
+\]
+These are proved in the hierarchy development, independently of the lower bound. For the comparison, at a limit the shorter first target has norm at most $t$. If $u>t$, the descent from the longer first target must visit the shorter one by the visiting lemma of Section 14. Apply induction there. The successor case uses the common predecessor. The norm estimate $N([\alpha]_t)\le t$ when $N(\alpha)\le t$ follows directly from the replacement rule.
+
+\newpage
+\section{Certificates for descent}
+Call $(x,k)$ a site if $x\in\F$ lies on mesh $k$ and $k\le h(x)$. The relation $\R(x,k,\alpha)$ is generated by the following rules. Each conclusion requires a site and a normal ordinal. A subscript on $b$ is a binary position.
+\begin{enumerate}
+\item The label zero is always available.
+\item A label $\alpha$ may be carried unchanged from $(x-b_j,q)$ if $k\le j\le k+1$, $j>0$ and $q\le j$. We call this a skip.
+\item For a successor $\alpha$, require $\R(x-b_k,q,\alpha-1)$ for some $q\le k$.
+\item For a limit $\alpha$, for every $n\ge1$ require
+\[
+          \R(x-b_{k+n},k+n,[\alpha]_{f(n)}),
+            \qquad n\le f(n)\le k+n .
+\]
+The function $f$ may depend on the certificate.
+\end{enumerate}
+We write $\D(x,k,\alpha)$ if $\R(x,k,\alpha)$ holds and, whenever the last term of $\alpha$ is $\omega^\beta$ (possibly repeated),
+\begin{equation}\label{paid}
+        H_\beta(t)\le B(x)\qquad(1\le t\le k+2,\ N(\beta)\le t).
+\end{equation}
+This distinction matters. A skip to a coarser mesh can lose precision. We do not infer \eqref{paid} from an arbitrary certificate.
+
+\begin{lemma}\label{pay}
+The successor rule gives $\D$ from an $\R$ premise. The limit rule gives $\D$ from $\D$ premises. A skip with $j=q=k+1$ also preserves $\D$.
+\end{lemma}
+\begin{proof}
+At a successor $\beta=0$ and $H_0(t)=t\le k+2\le B(x)$ by Lemma~\ref{double}. For the stated skip use \eqref{spend}. At a limit choose $n=t$, $m=f(t)$ and $j=k+t$. The final exponent of $[\alpha]_m$ is $[\beta]_m$, including when $\beta$ is a successor. Put $u=T_\beta(m)$. Then
+\[
+          N([\beta]_m)\le m\le u\le j+1,\qquad j\le2(h(x)+1).
+\]
+Consequently
+\[
+ H_\beta(t)\le H_\beta(m)=H_{[\beta]_m}(u)
+             \le B(x-b_j)< B(x).
+\]
+Only the last inequality uses the translated fusion \eqref{spend}.
+\end{proof}
+
+\newpage
+\section{Raising the label to a power of omega}
+A copy with parameters $(x,r,s,X)$ consists of a site $(X,r+s)$ and the implication
+\[
+       0\le d\le b_r,\quad x+1-d\in\F
+                    \ \Longrightarrow\ X-2^{-s}d\in\F .
+\]
+A base of label $\gamma$ at $(X,K)$ means $\R(X-b_K,q,\gamma)$ for some $q\le K$. In what follows $K=r+s$, $x$ lies on mesh $k\le r$ and $x\in\F$.
+
+\head{Two geometric observations.}
+Every point $X-b_{K+n}$, $n\ge0$, is fusible. Indeed $x+1$ is a limit, by repeatedly fusing $x$ with values approaching $x+1$ starting at $x$ itself. Round down a sufficiently close point on mesh $r+n$ and apply the copy implication. For $n>0$ this gives a site at precision $K+n$ by oddness. A base at $K$ therefore gives a base of the same label at $K+n$ by successive skips, since $b_{i+1}+b_{i+1}=b_i$.
+
+Next, suppose $k\le l\le i$, $i>r$, and $y=x-b_l$ is fusible. There is a copy
+\begin{equation}\label{child}
+             (y,l,i-l+s,X-b_{i+s}).
+\end{equation}
+The site was just established. For $0\le d\le b_l$ take $y+1-d=x+1-(b_l+d)\in\F$. Halve the deficit $i-l$ times by fusing with $x$. A deficit of zero stays zero, and one of two gives $x$ after halving, so neither endpoint requires an illegal fusion. The new deficit is at most $2b_i\le b_r$. Applying the original copy gives precisely $X-b_{i+s}-2^{-(i-l+s)}d$.
+
+\begin{lemma}\label{lift}
+Suppose $\R(x,k,\alpha)$ and $(x,r,s,X)$ is a copy with $k\le r$. Let $\gamma$ be zero or have last exponent at least $\alpha$. If there is a base of label $\gamma$ at $(X,K)$, then
+\[
+                    \D(X,K,\gamma+\omega^\alpha).
+\]
+\end{lemma}
+\begin{proof}
+Induct on the certificate, allowing all copies and prefixes. Ordinal addition here concatenates normal forms, merging equal adjacent exponents. For $0<\nu\le\omega^\alpha$ the last term of $\gamma+\nu$ determines the step, so $[\gamma+\nu]_n=\gamma+[\nu]_n$. This also holds when a final coefficient drops to zero.
+
+If $\alpha=0$, apply the successor rule to the given base and Lemma~\ref{pay}. For a skip from $(x-b_l,q)$, take $i=r+1$ in \eqref{child}. Its base point is $X-2b_{K+1}=X-b_K$. Apply induction there and use the precision-increasing skip of Lemma~\ref{pay}.
+\newpage
+Suppose $\alpha=\beta+1$. The premise is at $y=x-b_k$ with some precision $q\le k$. For each $n\ge1$ take $l=k$, $i=r+n$ in \eqref{child}. The copy has upper endpoint $X-b_{K+n}$ and lower endpoint $X-b_{K+n-1}$. Applying induction on these successive intervals gives
+\[
+       \D(X-b_{K+n},K+n,\gamma+\omega^\beta n).
+\]
+Indeed the first lower endpoint has the given base label, and at each later one we have the preceding conclusion. These are exactly the premises of the limit rule with $f(n)=n$.
+
+Finally suppose $\alpha$ is a limit with choice function $f$. For $n\ge1$ take $l=i=r+n$ and $p=r+n-k$. The premise at $y=x-b_i$ has precision $i$ and label $[\alpha]_{f(p)}$. The lower endpoint in \eqref{child} has the original base label available by the first geometric observation. Induction gives
+\[
+       \D(X-b_{K+n},K+n,\gamma+\omega^{[\alpha]_{f(p)}}).
+\]
+Since $n\le p\le f(p)\le r+n\le K+n$, these are valid limit premises. Lemma~\ref{pay} finishes both limit cases.
+\end{proof}
+
+\section{The integer case}
+For each $n\ge0$, $\R(1-b_n,n,n)$ follows by the successor rule, starting at zero. The limit rule gives $\R(1,0,\omega)$. Given $\R(x,0,\alpha)$, take the identity copy $(x,0,0,x+1)$ and base zero at $x$. Lemma~\ref{lift} gives $\R(x+1,0,\omega^\alpha)$. Thus $\R(m+1,0,\tau_{m+1})$ for every $m\ge0$.
+
+For the last application of Lemma~\ref{lift} choose $r=h(m+2)$ and the identity copy $(m+1,r,0,m+2)$. Its base point is fusible by rounding, and for $r>0$ it has least mesh index $r$, hence admits label zero at precision $r$. We obtain $\D(m+2,r,\omega^{\tau_{m+1}})$. Since $N(\tau_{m+1})=1$, this gives
+\[
+      F_{\tau_m}(t)=H_{\tau_{m+1}}(t)\le h(m+4)
+                    \quad(1\le t\le r+2).
+\]
+Taking $t=m\ge1$ is valid by Lemma~\ref{double}. This proves Theorem~\ref{main}.
+
+\smallskip\noindent\small\raggedright
+\textbf{Formal record.} See \texttt{Results/Stretch.lean}, \texttt{Rich.lean}, \texttt{Prefix.lean}, \texttt{Power.lean} and \texttt{Lower.lean}. For the height estimate see \texttt{ENX.Stretch.fast\_lower}. The combined bounds are in \texttt{ENX.largest\_gap\_bounds}.
+\par\normalsize\begin{thebibliography}{1}
+\bibitem{ENX} J. Erickson, G. Nivasch and J. Xu. Fusible numbers and Peano Arithmetic. \emph{Logical Methods in Computer Science} 18(3), 6:1--6:26, 2022. \href{https://arxiv.org/abs/2003.14342}{arXiv:2003.14342}.
+\end{thebibliography}
+\end{document}

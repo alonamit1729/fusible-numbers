@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{184458}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}FUSIBLE NUMBERS}\rhead{\small Short certificates}\cfoot{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\fu}{\mathbin{\sim}}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\quad}
+\setlength{\parskip}{4pt}
+\linespread{1.07}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ink}\small LEAN CAMPAIGN \quad / \quad RESEARCH NOTE \hfill 13 DECEMBER 2026}
+\par\bigskip
+{\LARGE\bfseries Short certificates for minimum fusion size\par}
+\medskip
+\noindent\textit{A supplement to the question on shared representations in Section 17}
+
+\head{The question.}
+Start with a register holding zero. A gate takes any two available values
+$a,b$, possibly equal, with $|a-b|<1$, and stores
+$a\fu b=(a+b+1)/2$. Registers can be reused. Write $s(x)$ for the least
+number of gates needed to store $x$ in any register, taking $s(x)=\infty$
+if this is impossible. Given a rational $x$ and an integer budget $B$,
+both in binary, can one certify $s(x)\le B$ with a short witness?
+
+Even for an integer $n$ a full program can be exponentially long in
+the input length. Indeed, a gate increases the current maximum by at
+most $1/2$, and self-fusion adds exactly $1/2$, so $s(n)=2n$.
+We prove that a shortest program can always be chosen to have a short
+initial part followed by repetitions of this one operation. The main
+point is to preserve \emph{optimality}.
+
+\begin{theorem}\label{ray}
+If $s(x)=m<\infty$ and $3m<8x+3$, then
+\[
+                    s(x+d/2)=m+d\qquad(d=0,1,2,\ldots).
+\]
+\end{theorem}
+
+\head{Why a hypothesis is needed.}
+Both $15/16$ and $15/16+1/2=23/16$ cost four gates.
+After $1/2,3/4$, fuse twice with zero to reach $7/8,15/16$.
+Alternatively, fuse $1/2$ with $3/4$ to reach $9/8$, then fuse $9/8$
+with $3/4$. Four gates are necessary since each gate can at most
+double the common denominator.
+
+\begin{lemma}\label{peel}
+If a program of length $m$ stores $x$ and $8x>3m+1$, then a program
+of length at most $m-1$ stores $x-1/2$.
+\end{lemma}
+
+\begin{proof}
+A legal fusion is strictly larger than both of its inputs.
+Keep only values needed for $x$, choose one producer per distinct
+positive value and sort the retained values in increasing order.
+This gives $0=a_0<a_1<\cdots<a_\ell=x$, where $\ell\le m$.
+Call step $i$ full if $a_i=a_{i-1}+1/2$.
+
+We first claim that in the absence of consecutive full steps,
+\[
+  8a_i\le3i+1,\qquad 8(a_i+a_{i-1})\le6i-2
+\]
+for $i\ge1$, with $8a_i\le3i$ at every nonfull step.
+Indeed $a_1=1/2$ if a first step exists. At a nonfull step $i\ge2$
+at least one input is at most $a_{i-2}$, giving
+\[
+   8a_i\le4(a_{i-1}+a_{i-2})+4\le3i.
+\]
+At a full step $i\ge2$ its predecessor was nonfull, so
+$8a_i\le3(i-1)+4=3i+1$. In either case at least one of the
+last two individual bounds saves one unit, giving the sum bound.
+\renewcommand{\qedsymbol}{}\end{proof}
+\newpage
+\noindent\textit{Proof of Lemma~\ref{peel}, continued.}
+Since $8x>3m+1$, two consecutive full steps must occur. They give
+three consecutive values $t,t+1/2,t+1$. Omit the gate producing $t+1$.
+The two values strictly above $t$ so far have their translates by
+$-1/2$ available, namely $t$ and $t+1/2$.
+
+Now consider any later gate producing $z>t+1$. Each input is strictly
+greater than $z-1>t$, so both translates are available by induction.
+Translating both inputs preserves strict legality and translates the
+output by $-1/2$. Thus even if $x=t+1$ the shorter program succeeds.
+\hfill$\square$
+
+\begin{proof}[Proof of Theorem~\ref{ray}]
+Self-fusion gives $s(x+1/2)\le m+1$. If at most $m$ gates sufficed,
+then $8(x+1/2)>3m+1$ would give a program for $x$ with fewer than $m$
+gates by Lemma~\ref{peel}. This proves equality for one step. The
+quantity $8x+3-3m$ increases by one at each step, so induction applies.
+\end{proof}
+
+\head{A uniform threshold.}
+We use two earlier results on shared representations, proved in
+\texttt{wide\_unit} and \texttt{shared\_code}. If $x=n+r$, with $n$ a
+nonnegative integer, $0\le r<1$ and $2^k r$ integral, then $n\ge k$
+suffices for fusibility. At the endpoint $r=0$ this follows by
+self-fusion. Whenever $x$ is fusible we have
+\[
+ s(x)\le 2n+A(k),\qquad A(k)=2+2k(k+1)^2.
+\]
+Set $C(k)=\lfloor3A(k)/2\rfloor$. For $n\ge C(k)\ge k$ we obtain
+$3s(x)\le6n+3A(k)<8n+3\le8x+3$. Thus Theorem~\ref{ray} applies
+simultaneously to every point of this mesh from $C(k)$ onward.
+
+\begin{theorem}\label{finite}
+With $n,r,k$ as above, let $u=\min\{n,C(k)\}$ and $d=2(n-u)$.
+For any nonnegative budget $B$,
+\[
+ s(n+r)\le B
+ \quad\Longleftrightarrow\quad
+ d\le B\ \text{ and }\ s(u+r)\le\min\{B-d,4A(k)\}.
+\]
+\end{theorem}
+\begin{proof}
+For $u=n$ use $2u+A(k)\le4A(k)$ whenever the target is fusible.
+For $u<n$, the point $u+r$ is fusible and Theorem~\ref{ray} gives
+$s(n+r)=s(u+r)+d$. The same upper bound applies to $s(u+r)$.
+\end{proof}
+
+\head{A smaller instance of the same problem.}
+Take $k$ to be the reduced denominator exponent of a nonnegative
+dyadic input. If $B<d$, return a fixed negative instance such as
+$(x,B)=(1,0)$. Otherwise replace the input by the target and budget
+on the right of Theorem~\ref{finite}. The new numerator is less than
+$(C(k)+1)2^k$, its denominator is at most $2^k$, and its budget is
+at most $4A(k)$. Ordinary binary arithmetic performs this reduction
+in polynomial time. Thus the decision problem has a kernel of
+$O(k+1)$ bits, regardless of the original integer part or budget.
+
+\head{In practice.}
+Instead of starting as high as $C(k)$, the Lean program tries
+$r,r+1,\ldots,r+u$ in order. At each fusible point it finds an
+optimum by exhaustive search. It stops as soon as the point is
+the target or Theorem~\ref{ray} applies. The uniform threshold
+guarantees success for fusible inputs.
+
+\newpage
+\head{What a verifier needs.}
+For a rational $x$ in lowest terms put $k=\lfloor\log_2\operatorname{den}(x)\rfloor$.
+A witness consists of a list of at most $4A(k)$ gates and a nonnegative
+binary integer $d$. Reject if the list length plus $d$ exceeds $B$.
+Replay the list from zero, checking both addresses and strict legality
+at each gate. If $y$ is the last value (zero for an empty list), accept
+exactly when $y+d/2=x$.
+
+Acceptance is sound by $d$ self-fusions. Conversely every obtainable
+value is nonnegative and dyadic, so Theorem~\ref{finite} supplies a
+witness whenever $s(x)\le B$. A shortest initial program must have
+its output last, since otherwise a proper prefix would suffice.
+The witness certifies the upper bound. It need not certify that
+smaller budgets fail.
+
+\head{Complexity consequences.}
+Let $w$ be the combined binary length of the original numerator and
+positive denominator, and put $M=4A(w)$. Even without reducing the
+input first, $k\le w$. The list needs $O(M\log(M+2))$ bits and the
+count needs $O(\log(B+2))$ bits. After $j$ gates every stored number
+is on the $2^{-j}$ grid and at most $j/2$. The reduced numerator and
+denominator therefore have $O(M+1)$ bits. Equivalently one can replay
+on a single grid of denominator $2^M$ using integer addition, comparison
+and halving, then check the final equality by cross multiplication.
+This proves that the binary budget problem is in $\mathsf{NP}$.
+
+For a nonnegative dyadic input, Theorem~\ref{finite} also bounds
+exhaustive search by $(4A(k)+1)^{O(A(k))}$ lists, independently of
+the integer part. Trying these lists in order of length yields an
+optimizer returning a compressed optimum in time $2^{O((k+1)^3\log(k+2))}$ times a
+polynomial in input length. A nondyadic or negative input is rejected
+directly. This leaves polynomial time in unrestricted precision open.
+
+\head{An example.}
+The gates $1/2,1,5/4,13/8$ are optimal for $13/8$ by the magnitude
+bound. Since $12<8(13/8)+3$, the same four gates followed by
+$2(N-1)$ self-fusions are optimal for $N+5/8$ for every integer
+$N\ge1$. The optimum is $2N+2$, even for $N=10^{100}$.
+
+\head{Formal scope.}
+In \texttt{ENX.Sharing}, the results are \texttt{save\_gate},
+\texttt{Optimal.ray}, \texttt{stable\_grid} and \texttt{finite\_reduction}.
+The executable optimizer tries earlier translates too.
+\texttt{packed\_ok} proves optimality after expansion.
+\texttt{certificate\_iff} and \texttt{certificate\_bounds} prove the
+verifier equivalence and size bounds. The bit-time deductions above
+are mathematical arguments outside Lean.
+\end{document}

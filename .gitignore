@@ -1,0 +1,14 @@
+.lake/
+*.olean
+*.ilean
+*.ndjson
+__pycache__/
+*.py[cod]
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+.DS_Store

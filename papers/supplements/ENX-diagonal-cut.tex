@@ -1,0 +1,484 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{184458}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}FUSIBLE NUMBERS}\rhead{\small The diagonal cut for the inverse gap}
+\cfoot{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\e}{\varepsilon_0}
+\newcommand{\R}{\mathcal R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\fu}{\mathbin{\sim}}
+\newcommand{\bb}[1]{2^{-{#1}}}
+\newcommand{\om}{\omega}
+\newcommand{\eps}{\varepsilon_0}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\norm}[1]{N(#1)}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{ink}\small LEAN CAMPAIGN \quad / \quad RESEARCH NOTE \hfill 13 DECEMBER 2026}
+\par\bigskip
+{\LARGE\bfseries The diagonal cut for the inverse gap\par}
+\medskip
+\noindent Supplement to \emph{On several questions concerning fusible numbers}
+
+\medskip
+How large must a positive integer $j$ be before $F_{\eps}(j)$ exceeds
+the reciprocal of the largest gap between consecutive fusible numbers
+starting at or beyond $n$? We show that for every integer $n\ge4$ the
+first such $j$ is exactly $n-1$.
+
+Following Erickson, Nivasch and Xu~\cite{ENX}, let $\F$ be generated from zero by $a\fu b=(a+b+1)/2$ with $|a-b|<1$.
+For $x\in\F$ let $h(x)$ be the maximum height of a legal fusion tree with
+value $x$, counting edges, and let $g(x)$ be the distance to the next
+fusible number. Write $b_i=2^{-i}$ and
+\[
+                    u_{N,i}=N+1-b_i .
+\]
+This is the last point of the grid $b_i\mathbb Z$ strictly below $N+1$.
+It is fusible since $u_{N,0}=N$ and $u_{N,i+1}=N\fu u_{N,i}$.
+In particular $h(u_{N,i})\ge h(N)+i$.
+
+By the largest-gap theorem of the unified paper, $g(n)$ is the unique
+largest gap on the indicated tail. Put $\tau_0=1$,
+$\tau_{r+1}=\omega^{\tau_r}$ and $F_{\eps}(r)=F_{\tau_r}(r)$ for $r>0$.
+We use the iteration and fundamental sequences specified in Section~2.
+The numerical shifts depend on these conventions.
+
+\begin{theorem}\label{main}
+For every integer $n\ge4$,
+\[
+\boxed{\displaystyle
+ F_{\eps}(n-2)<h(n)<\frac1{g(n)}
+ <F_{\tau_{n-1}}(3)\le F_{\eps}(n-1).}
+\]
+For integers $N\ge3$ and $i\ge3$ we also have
+\[
+ F_{\tau_{N-1}}(i-2)\le h(u_{N,i})<\frac1{g(u_{N,i})}
+                 \le F_{\tau_{N-1}}(i+3).
+\]
+\end{theorem}
+
+The first line locates the reciprocal gap strictly between consecutive
+values of the diagonal. In the
+second line the hierarchy level is fixed while the grid is refined.
+Only five units separate the two arguments, independently of both
+parameters.
+
+\head{What is new.}
+The earlier grid note gave $n-3$ on the left of the first line and
+proved the upper estimate in the second. Here we obtain both new lower
+estimates by interpreting iteration as passage through adjacent
+intervals. We also exclude equality in the upper bound at argument
+three. We recall the necessary results on digits and ordinals from the
+unified paper and give the construction of the ordinal labels below.
+
+\newpage
+\section{Gaps and runs of ones}
+We use the digit characterization and height theorem of the unified
+paper. In particular $g(x)=b_{h(x)+1}$ and both roundings of a fusible
+number to a binary grid are fusible. Say that $x$ is on mesh $k$ if
+$x\in b_k\mathbb Z$. A tree of height $k$ has its value on mesh $k$.
+
+For later use we record the identity
+\begin{equation}\label{wall}
+                 h(N+1)=1+h(u_{N,h(N)+1}).
+\end{equation}
+At the left endpoint $N+1$ of the first prescribed interval over $N$,
+the left input is $N+g(N)$ and the right input is $N+1-g(N)$.
+The height theorem adds one to the maximum height of this right input.
+
+\begin{lemma}\label{double}
+For every $x\in\F$, $h(x+1)\ge2(h(x)+1)$.
+\end{lemma}
+\begin{proof}
+At zero use $(0\fu0)\fu(0\fu0)$. Otherwise take a tree attaining the maximum and write $x=a\fu b$ with the longer branch on the right, so $h(x)=1+h(b)$. We have
+\[
+                 x+1=(a\fu x)\fu\bigl(x\fu(b+1)\bigr).
+\]
+Indeed $x-a,x-b\in(0,1)$, and the right input at the outer fusion exceeds the left by $(b+1-a)/2\in(0,1)$. Thus the right branch gives $h(x+1)\ge h(b+1)+2$. Induction on height proves the lemma.
+\end{proof}
+
+
+\head{Digit facts used below.}
+A finite set of positive positions $E$ represents the deficit
+$v(E)=\sum_{d\in E} b_d$. Starting at $N$, the digit test accepts $E$
+exactly when $N+1-v(E)$ is fusible. Read in increasing order, starting
+with shift $p=0$. At a positive limit state $a$, digit $j$ takes the
+state to $a-b_{j-p}$, leaving $p$ unchanged. At a positive isolated
+state, move to its immediate predecessor and increase $p$ by one.
+At zero only one further digit is allowed. The empty word is accepted.
+For consecutive positions
+$i+1,\ldots,i+d$ the tested point is
+\begin{equation}\label{ones}
+ N+1-(b_i-b_{i+d})=u_{N,i}+b_{i+d}.
+\end{equation}
+Write $P(x,i,L)$ if the digit test starting at $x$ with zero initial
+shift accepts every such string with $d\ge0$ and $i+d\le L+1$.
+
+We use the nesting lemma for states on mesh $i$. At fixed $i$, $P$
+passes from a smaller fusible state to a larger one on this mesh.
+At an integer $N$, $P(N,i,L)$ implies $L\le h(u_{N,i})$. Indeed if
+$L>h(u_{N,i})$, choose $i+d=h(u_{N,i})+2$ in \eqref{ones}. This
+would give a point strictly inside the outgoing gap.
+
+A limit means a point approached by smaller fusible numbers. If $x$ is a
+limit on mesh $i$, reading position $i+1$ moves to $x-b_{i+1}$ with
+unchanged shift. That state is fusible by rounding. Thus for any fusible
+$y<x$ on mesh $i+1$,
+\begin{equation}\label{one}
+                  P(y,i+1,L)\ \Longrightarrow\ P(x,i,L).
+\end{equation}
+Indeed $y\le x-b_{i+1}$, and nesting applies to the suffix. This includes
+a one-digit word, whose suffix is empty.
+
+\newpage
+\section{Ordinal conventions}
+We work below $\eps$ in Cantor normal form, with positive integer parameters. Let $[\alpha]_t$ denote the predecessor at a successor. At a limit remove one last summand $\omega^\beta$ and replace it by $\omega^\gamma t$ if $\beta=\gamma+1$, or by $\omega^{[\beta]_t}$ if $\beta$ is a limit. Let $N(\alpha)$ be the largest coefficient anywhere in the hereditary normal form, with $N(0)=0$. Write $T_\alpha(t)=t+1$ at successors and $T_\alpha(t)=t$ at limits. Then
+\[
+ H_0(t)=t,\qquad H_\alpha(t)=H_{[\alpha]_t}(T_\alpha(t))\quad(\alpha>0).
+\]
+For instance $[\omega^2+\omega]_3=\omega^2+3$, so $H_{\omega^2+\omega}(3)=H_{\omega^2}(6)$. The choice of $3$ at the limit creates three successor steps, each increasing the numerical argument by one.
+
+We use $F_\alpha(t)=H_{\omega^\alpha}(t)$ for $t>0$ and the comparison
+\[
+             N(\alpha)\le t\le u \ \Longrightarrow\ H_\alpha(t)\le H_\alpha(u).
+\]
+Here $F_0(t)=t+1$, $F_{\alpha+1}(t)$ is the result of applying $F_\alpha$
+exactly $t$ times to $t$, and $F_\lambda(t)=F_{[\lambda]_t}(t)$ for a
+limit $\lambda$. The identity with $H$ and the comparison are proved
+in the hierarchy development, independently of the lower bound. For the comparison, at a limit the shorter first target has norm at most $t$. If $u>t$, the descent from the longer first target must visit the shorter one by the visiting lemma of Section 14. Apply induction there. The successor case uses the common predecessor. The norm estimate $N([\alpha]_t)\le t$ when $N(\alpha)\le t$ follows directly from the replacement rule.
+
+
+\section{Certificates for descent}
+Call $(x,k)$ a site if $x\in\F$ lies on mesh $k$ and $k\le h(x)$. The relation $\R(x,k,\alpha)$ is generated by the following rules. Each conclusion requires a site and a normal ordinal. A subscript on $b$ is a binary position.
+\begin{enumerate}
+\item The label zero is always available.
+\item A label $\alpha$ may be carried unchanged from $(x-b_j,q)$ if $k\le j\le k+1$, $j>0$ and $q\le j$. We call this a skip.
+\item For a successor $\alpha$, require $\R(x-b_k,q,\alpha-1)$ for some $q\le k$.
+\item For a limit $\alpha$, for every $n\ge1$ require
+\[
+          \R(x-b_{k+n},k+n,[\alpha]_{f(n)}),
+            \qquad n\le f(n)\le k+n .
+\]
+The function $f$ may depend on the certificate.
+\end{enumerate}
+
+\head{A first example.}
+The points $1-b_j$ carry the labels $j$ at precision $j$, by the
+successor rule starting at zero. The limit rule with $f(n)=n$ then
+assigns $\omega$ to $1$ at precision zero. We next recall how to
+repeat this construction one unit higher. The construction only
+supplies the labels. The quantitative estimate comes afterwards.
+\newpage
+\section{Raising the label to a power of omega}
+A copy with parameters $(x,r,s,X)$ consists of a site $(X,r+s)$ and the implication
+\[
+       0\le d\le b_r,\quad x+1-d\in\F
+                    \ \Longrightarrow\ X-2^{-s}d\in\F .
+\]
+A base of label $\gamma$ at $(X,K)$ means $\R(X-b_K,q,\gamma)$ for some $q\le K$. In what follows $K=r+s$, $x$ lies on mesh $k\le r$ and $x\in\F$.
+
+\head{Two geometric observations.}
+Every point $X-b_{K+n}$, $n\ge0$, is fusible. Indeed $x+1$ is a limit, by repeatedly fusing $x$ with values approaching $x+1$ starting at $x$ itself. Round down a sufficiently close point on mesh $r+n$ and apply the copy implication. For $n>0$ this gives a site at precision $K+n$ by oddness. A base at $K$ therefore gives a base of the same label at $K+n$ by successive skips, since $b_{i+1}+b_{i+1}=b_i$.
+
+Next, suppose $k\le l\le i$, $i>r$, and $y=x-b_l$ is fusible. There is a copy
+\begin{equation}\label{child}
+             (y,l,i-l+s,X-b_{i+s}).
+\end{equation}
+The site was just established. For $0\le d\le b_l$ take $y+1-d=x+1-(b_l+d)\in\F$. Halve the deficit $i-l$ times by fusing with $x$. A deficit of zero stays zero, and one of two gives $x$ after halving, so neither endpoint requires an illegal fusion. The new deficit is at most $2b_i\le b_r$. Applying the original copy gives precisely $X-b_{i+s}-2^{-(i-l+s)}d$.
+
+\begin{lemma}\label{lift}
+Suppose $\R(x,k,\alpha)$ and $(x,r,s,X)$ is a copy with $k\le r$. Let $\gamma$ be zero or have last exponent at least $\alpha$. If there is a base of label $\gamma$ at $(X,K)$, then
+\[
+                    \R(X,K,\gamma+\omega^\alpha).
+\]
+\end{lemma}
+\begin{proof}
+Induct on the certificate, allowing all copies and prefixes. Ordinal addition here concatenates normal forms, merging equal adjacent exponents. For $0<\nu\le\omega^\alpha$ the last term of $\gamma+\nu$ determines the step, so $[\gamma+\nu]_n=\gamma+[\nu]_n$. This also holds when a final coefficient drops to zero.
+
+If $\alpha=0$, apply the successor rule to the given base. For a skip from $(x-b_l,q)$, take $i=r+1$ in \eqref{child}. Its base point is $X-2b_{K+1}=X-b_K$. Apply induction there and use the precision-increasing skip.
+\newpage
+Suppose $\alpha=\beta+1$. The premise is at $y=x-b_k$ with some precision $q\le k$. For each $n\ge1$ take $l=k$, $i=r+n$ in \eqref{child}. The copy has upper endpoint $X-b_{K+n}$ and lower endpoint $X-b_{K+n-1}$. Applying induction on these successive intervals gives
+\[
+       \R(X-b_{K+n},K+n,\gamma+\omega^\beta n).
+\]
+Indeed the first lower endpoint has the given base label, and at each later one we have the preceding conclusion. These are exactly the premises of the limit rule with $f(n)=n$.
+
+Finally suppose $\alpha$ is a limit with choice function $f$. For $n\ge1$ take $l=i=r+n$ and $p=r+n-k$. The premise at $y=x-b_i$ has precision $i$ and label $[\alpha]_{f(p)}$. The lower endpoint in \eqref{child} has the original base label available by the first geometric observation. Induction gives
+\[
+       \R(X-b_{K+n},K+n,\gamma+\omega^{[\alpha]_{f(p)}}).
+\]
+Since $n\le p\le f(p)\le r+n\le K+n$, these are valid limit premises.
+\end{proof}
+
+\head{The integer case.}
+For each $n\ge0$, $\R(1-b_n,n,n)$ follows by the successor rule, starting at zero. The limit rule gives $\R(1,0,\omega)$. Given $\R(x,0,\alpha)$, take the identity copy $(x,0,0,x+1)$ and base zero at $x$. Lemma~\ref{lift} gives $\R(x+1,0,\omega^\alpha)$. Thus $\R(m+1,0,\tau_{m+1})$ for every $m\ge0$.
+
+\head{Limit points below a translate.}
+If $x>0$ is fusible on mesh $d$, then $x+1-b_d$ is a limit.
+For limit $x$, rounding gives $x-b_d\in\F$, and adding one to
+any fusible number gives a limit. Otherwise let $y$ be the immediate
+predecessor of $x$. Then $x=y+g(y)$ and $g(y)$ is the weight of the final nonzero digit in the terminating binary expansion of $x$, by the isolated-point formula. Thus $b_d\le g(y)$,
+and $x+1-b_d$ is the included left endpoint of a prescribed interval
+over $y$. Such endpoints are limits by the interval lemma
+(\texttt{Pilot.Digit.Cell.left\_limit}).
+
+
+\newpage
+\section{Passing through adjacent intervals}
+For fusible states $x,y$ write
+\[
+ (x,i)\longrightarrow(y,j)
+ \quad\text{if for every $L$,}\quad P(y,j,L)\Longrightarrow P(x,i,L).
+\]
+The arrow records the order in which we reduce the problem. These
+implications compose. Nesting allows us to move down on the same mesh
+without changing $i$. From a limit we can increase $i$ by one, as in
+\eqref{one}. Such a move uses the order of the states. It need not be
+the actual transition of the digit test.
+
+Fix a copy $(x,r,s,X)$, set $K=r+s$ and write $X_d=X-b_{K+d}$
+for $d\ge0$. Suppose $(x,k)$ is a site with $k\le r$. The top $X$
+is a limit since $x+1$ is a limit. If $x>0$, then every $X_d$ with
+$d>0$ is a limit too. Indeed $x+1-b_{r+d}$ is a limit by the preceding
+paragraph. In both cases the source deficit is strictly below $b_r$,
+so sufficiently close approximants from below stay in the copy.
+We make no such assertion at $X_0$.
+
+If $x>0$ and $i\ge K+2m$, nesting takes us to $X_{2m}$ at precision
+$i$. Applying \eqref{one} at $X_{2m},\ldots,X_{m+1}$ gives
+\begin{equation}\label{enter}
+                   (X,i)\longrightarrow(X_m,i+m).
+\end{equation}
+For example, with $m=2$, the two steps are from $X_4$ to $X_3$ and
+then to $X_2$. All these points already lie on mesh $i$. Starting
+instead at $X_2$ by nesting and going down to $X_0$ gives
+$(X,i)\longrightarrow(X_0,i+2)$ whenever $i\ge K+2$.
+
+\begin{lemma}\label{amp}
+Suppose $\R(x,k,\alpha)$, $k\le r$ and $(x,r,s,X)$ is a copy.
+For any $\beta<\alpha$ and $t\ge1$ with $\norm{\beta}\le t$, if
+$i\ge K+2t+2$, there is a $j$ such that
+\[
+        (X,i)\longrightarrow(X_0,j),\qquad
+        j-i\ge 2\bigl(F_\beta(t)-t\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Induct on the certificate, varying all other data. The zero label
+leaves no target. In every other case the certificate gives a
+nonnegative point strictly below $x$, so $x>0$.
+
+For a skip from $x-b_l$, enter $X_1$ by \eqref{enter}. Use
+\eqref{child} with $i$ there replaced by $r+1$. Its mesh index is
+$K+1$, its lower endpoint is $X_0$, and the available precision has
+risen to $i+1$. Thus induction applies with the same target.
+
+\newpage
+Suppose $\alpha=\delta+1$. When $\beta=0$ we need just two steps,
+already supplied above. Otherwise put $\eta=[\beta]_t$. Then
+$\eta<\beta\le\delta$ and $\norm{\eta}\le t$. Choose $m=t$ for
+successor $\beta$ and $m=1$ for limit $\beta$. In either case
+\[
+                        F_\beta(t)=F_\eta^{\,m}(t),
+\]
+where the superscript means iteration. Use \eqref{enter}, then pass
+through the $m$ intervals
+\[
+                    [X_{d-1},X_d],\quad d=m,m-1,\ldots,1.
+\]
+Each is the copy in \eqref{child} with $l=k$ and index $r+d$, so
+its source $x-b_k$ has the required label $\delta$.
+
+Start with $u=t$. At the upper endpoint of interval $d$ we have
+precision $v\ge K+d+2u+2$. For the first interval this follows from
+$v=i+m$. Apply induction with target $\eta$ at argument $u$. It
+increases precision by at least $2(F_\eta(u)-u)$. Replace $u$ by
+$F_\eta(u)$, which is at least $u$, so the norm still fits. The next
+mesh index is one smaller, and the same inequality holds for the
+updated argument. Summing the gains proves the claim.
+
+Finally let $\alpha$ be a limit. Choose $m=t+1$ and $p=r+m-k$.
+Then $f(p)\ge p\ge t+1>\norm{\beta}$, so
+\[
+                         \beta<[\alpha]_{f(p)}.
+\]
+Here we used the strict form of the visiting lemma for a single
+limit step. The strict norm inequality matters. Enter $X_m$ by
+\eqref{enter}, which is possible even when $i=K+2t+2$. Take
+$l=r+m$ and index $r+m$ in \eqref{child}. The premise at $x-b_l$
+has the displayed larger label, and the available precision $i+m$
+meets the hypothesis for this copy. Induction ends at $X_{m-1}$.
+Nesting takes us the rest of the way to $X_0$ at the same precision.
+\end{proof}
+
+\head{Application at an integer.}
+For $N\ge2$ take the identity copy with $x=N-1$, $X=N$, $K=0$.
+Its source has label $\alpha=\tau_{N-1}$, a limit. Choose
+$\beta=[\alpha]_t$. Then $\beta<\alpha$, $\norm{\beta}\le t$ and
+$F_\beta(t)=F_\alpha(t)$. If $i\ge2t+2$, Lemma~\ref{amp} gives
+$j\ge2F_\alpha(t)+2$. With $L=F_\alpha(t)$ the terminal condition
+$P(X_0,j,L)$ is vacuous. Hence $P(N,i,L)$ holds and Section~1 gives
+\begin{equation}\label{half}
+                 F_{\tau_{N-1}}(t)\le h(u_{N,i}).
+\end{equation}
+\newpage
+\section{The exact diagonal threshold}
+Set $N=n-1$ and $t=n-2$. By Lemma~\ref{double} and $h(n-3)\ge n-3$
+we have $h(n-1)+1\ge2t+2$. The elementary estimate $h(k)\ge k$ for
+integers follows by induction from the same lemma. Taking
+$i=h(n-1)+1$ in \eqref{half} and using \eqref{wall} gives
+\[
+                     F_{\eps}(n-2)\le h(n)-1.
+\]
+In particular the comparison already holds before converting height
+to reciprocal gap.
+
+For $n\ge4$ the Hardy upper bound of Section~14 of the unified paper,
+followed by the comparison of Section~2 with $3\le n-1$, gives
+\[
+           2^{h(n)+1}\le F_{\tau_{n-1}}(3)\le F_{\eps}(n-1).
+\]
+The paper states the diagonal comparison for $n\ge8$. The same proof works here since $\norm{\tau_n}=1$. The first inequality is strict for an arithmetic reason.
+
+\begin{lemma}
+For every nonzero $\alpha$ and every positive integer $t$,
+$t$ divides $F_\alpha(t)$.
+\end{lemma}
+\begin{proof}
+Induct on $\alpha$. At $1$ the result is $F_1(t)=2t$. At a successor
+of a nonzero ordinal, each value in the iteration divides its
+successor by induction. At a limit $[\alpha]_t>0$ by the strict
+visiting property applied to $0$, so induction applies there too.
+\end{proof}
+
+Thus $F_{\tau_{n-1}}(3)$ is divisible by three, whereas $2^{h(n)+1}$
+is not. This proves the first chain in Theorem~\ref{main}.
+
+\head{Why the cut is exact.}
+The diagonal is nondecreasing on positive integers. Indeed
+$F_{\eps}(j)=H_{\tau_{j+1}}(j)$, and descent from $\tau_{j+2}$ at
+$j+1$ visits $\tau_{j+1}$ since its norm is $1<j+1$. The argument
+there is at least $j+1$. Apply the comparison of Section~2. It follows
+for all $j\ge1$ that
+\[
+\begin{aligned}
+ F_{\eps}(j)<1/g(n)&\quad\Longleftrightarrow\quad j\le n-2,\\
+ 1/g(n)<F_{\eps}(j)&\quad\Longleftrightarrow\quad j\ge n-1.
+\end{aligned}
+\]
+These two ranges cover every positive integer. In particular equality
+never occurs. We have used no general monotonicity in the ordinal
+index at a fixed numerical argument.
+
+\newpage
+\section{A constant shift on each grid}
+To improve $2t+2$ in \eqref{half} to $t+2$, we first prove a simpler
+estimate that works even when the initial precision equals the mesh
+index. Recall that $\norm{\alpha}$ is the largest hereditary coefficient.
+
+\begin{lemma}\label{linear}
+For $\R(x,k,\alpha)$ and a copy as in Lemma~\ref{amp}, if $i\ge K$
+there is a $j$ with $(X,i)\longrightarrow(X_0,j)$ and
+$j\ge i+\norm{\alpha}$.
+\end{lemma}
+\begin{proof}
+Every descent satisfies $\norm{\alpha}\le1+\norm{[\alpha]_v}$ for
+$v>0$. Indeed the last coefficient drops by at most one. When its
+last copy is replaced, its exponent either disappears at zero or
+undergoes one descent, for which the same assertion holds by induction.
+
+Induct on the certificate. For zero use nesting. In all other cases
+go directly from $X$ to $X_1$ at precision $i+1$ by \eqref{one}.
+This uses only that the top is a limit. For a skip take its given
+$l$, for a successor take $l=k$, and for a limit take $l=k+1$ using
+the premise at $1$. In all cases \eqref{child} with index $r+1$ ends
+at $X_0$. The mesh index has risen by one and the label has lost at
+most one unit of norm. Induction finishes the proof.
+\end{proof}
+
+Fix $N\ge2$ and put $\alpha=\tau_{N-1}$ and $Y_d=N-b_d$.
+For $d>0$ the point $N-1-b_d$ has label $[\alpha]_d$ at precision
+$d$. For $N=2$ this is the finite label $d$ at $1-b_d$.
+For the next integer apply Lemma~\ref{lift} at that point with the
+identity copy of index $d$ and base zero. The lower endpoint
+$N-b_{d-1}$ is fusible on mesh $d-1$, and admits the zero label at
+that precision since $h(N-b_{d-1})\ge d-1$. Exponentiation gives
+the required fundamental-sequence label for the next tower. Also
+$\norm{[\alpha]_d}=d$, by induction starting with $[\omega]_d=d$.
+
+Suppose $i\ge t+2$ with $t\ge1$. From $N$ move to $Y_{t+3}$ at
+precision $i+1$ by \eqref{one}. Apply Lemma~\ref{linear} on the
+two intervals ending first at $Y_{t+2}$ and then at $Y_{t+1}$.
+For the interval $[Y_{d-1},Y_d]$ use the identity copy of index $d$
+with source $N-1-b_d$. The precision is now at least
+\[
+              i+1+(t+3)+(t+2)\ge (t+1)+2t+2.
+\]
+At $Y_{t+1}$ apply Lemma~\ref{amp} with target $[\alpha]_t$, strictly
+below $[\alpha]_{t+1}$ by the norm criterion. The final precision
+exceeds $F_\alpha(t)+1$, as before. This proves the lower grid bound
+by taking $t=i-2$.
+
+\newpage
+\section*{Upper comparison and formal record}
+\head{Grid upper bound.}
+For completeness we recall the argument of the preceding grid note.
+Take $N\ge3$ and $i\ge3$.
+The accepted word \eqref{ones}
+with $i+d=h(u_{N,i})+1$ gives $d-1$ transitions from $N$.
+The next longer word fails. The first transition is to $N-b_{i+1}$.
+Its ordinal code is $\omega^\beta(i+2)$ where $\beta$ is the code of
+$N-1-b_{i+1}$. We have $\omega<\beta<\tau_{N-1}$ and
+$N(\beta)\le i+2$. The reserve operation in the upper bound therefore
+adds only a final $\omega^2$, giving norm at most $i+2$ and code
+strictly below $\tau_N$. Starting the Hardy comparison at $i+3$
+is sufficient. The remaining argument is the chain estimate of
+the unified paper, starting at position $i+1$.
+
+Since $H_{\tau_N}(i+3)=F_{\tau_{N-1}}(i+3)$, this proves the
+upper grid comparison of Theorem~\ref{main}. For the details of the
+ordinal code, reserve and chain estimate see Sections~13--14 of the
+unified paper. The use of earlier results here is limited to the
+mathematical exposition. The Lean development includes their proofs.
+
+\head{Formal record.}
+The proof uses Lean 4.36.0. The following declarations are in the
+\texttt{ENX} namespace. The first four rows are in its
+\texttt{Stretch} subnamespace.
+\begin{center}
+\small
+\begin{tabular}{ll}
+\textbf{Declaration}&\textbf{Content}\\[3pt]
+\texttt{Copy.enterShell} & Equation \eqref{enter}\\
+\texttt{Rich.amplify} & Lemma~\ref{amp}\\
+\texttt{Rich.linear} & Lemma~\ref{linear}\\
+\texttt{additive} & Equation \eqref{half} under $i\ge t+2$\\
+\texttt{one\_shift\_bounds} & Height and unique largest gap\\
+\texttt{Ord.fast\_multiple} & Divisibility at nonzero indices\\
+\texttt{diagonal\_cut} & Both equivalences for all positive $j$\\
+\texttt{grid\_additive} & Both grid bounds
+\end{tabular}
+\end{center}
+
+See the six files in \texttt{Results/}. The argument begins in \texttt{Pass.lean},
+\texttt{Amplify.lean} and \texttt{OneShift.lean}. It continues in
+\texttt{DiagonalCut.lean}, \texttt{Linear.lean} and
+\texttt{GridLevel.lean}. The lower estimates are independent of the
+ordinal ranking used for the upper estimates. See
+\texttt{inspect-diagonal.sh} for a check on exported dependencies.
+In this notation \texttt{exponent} is the maximum tree height, and
+the reciprocal gap is two raised to one more than this height.
+All comparisons use unbounded natural numbers or exact rationals.
+
+\par\normalsize\begin{thebibliography}{1}
+\bibitem{ENX} J. Erickson, G. Nivasch and J. Xu. Fusible numbers and Peano Arithmetic. \emph{Logical Methods in Computer Science} 18(3), 6:1--6:26, 2022. \href{https://arxiv.org/abs/2003.14342}{arXiv:2003.14342}.
+\end{thebibliography}
+\end{document}
