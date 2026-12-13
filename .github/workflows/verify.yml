@@ -1,0 +1,32 @@
+name: Verify Lean proofs
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check the file manifest
+        run: sha256sum --check verification/SHA256SUMS
+      - name: Install the pinned Linux distribution of Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat lean/lean-toolchain)" = leanprover/lean4:v4.36.0
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o lean.tar.zst
+          echo '2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  lean.tar.zst' | sha256sum --check -
+          mkdir lean-release
+          tar --zstd -xf lean.tar.zst --strip-components=1 -C lean-release
+          echo "$RUNNER_TEMP/lean-release/bin" >> "$GITHUB_PATH"
+      - name: Build, audit axioms and replay proofs
+        run: sh verification/check.sh
