@@ -57,7 +57,7 @@
 \setcounter{secnumdepth}{2}
 \begin{document}
 \begin{abstract}
-A fusible number is obtained from zero by repeated applications of
+A fusible number is obtained from $0$ by repeated applications of
 $(a,b)\mapsto(a+b+1)/2$ with $|a-b|<1$. We prove the conjecture
 of Erickson, Nivasch and Xu that every fusible number is meek.
 The proof gives a description of the fusible numbers in terms of
@@ -66,7 +66,7 @@ and to show that the largest gap beyond any nonnegative integer $n$
 is the first one. With the fast-growing hierarchy of Erickson,
 Nivasch and Xu, we locate the reciprocal of this gap strictly
 between $F_{\eps}(n-2)$ and $F_{\eps}(n-1)$ for every $n\ge3$.
-We sharpen the comparison to adjacent ordinal indices at input two
+We sharpen the comparison to adjacent ordinal indices at input $2$
 and determine when an entire dyadic grid becomes fusible.
 We also compute the order type below every translate $x+1$ of a
 fusible number and all possible heights of a tree representing a
@@ -84,9 +84,9 @@ For real numbers $a,b$ with $|a-b|<1$, write
                     a\fuse b=\frac{a+b+1}{2}.
 \]
 We call this operation a \emph{legal fusion}. The set $\F$ of
-\emph{fusible numbers} consists of zero and all numbers obtainable from
-zero by finitely many legal fusions. Equivalently, a fusible number is
-the value of a finite binary tree whose leaves have value zero and at
+\emph{fusible numbers} consists of $0$ and all numbers obtainable from
+$0$ by finitely many legal fusions. Equivalently, a fusible number is
+the value of a finite binary tree whose leaves have value $0$ and at
 each of whose internal nodes the values of the two children can be
 legally fused.
 
@@ -99,7 +99,7 @@ well ordered, of order type $\varepsilon_0$. However, they left
 several questions open~\cite[Sections 7 and 8]{ENX}. We resolve their
 conjecture that every fusible number is meek, in the sense explained
 below. We pinpoint the rate at which the largest gap $g(n)$ between
-consecutive fusible numbers beyond $n$ tends to zero, bound the
+consecutive fusible numbers beyond $n$ tends to $0$, bound the
 running times of their algorithms for membership and weak successor,
 and prove that every height between two attainable tree heights is
 itself attainable.
@@ -131,8 +131,8 @@ to be $2r-1-s^{(n)}(x)$. The question is whether this child is
 fusible whenever $r$ is.
 
 A number is \emph{meek} if it has a representation tree that follows
-this rule at every node of value at least one. At a positive node
-below $1$ a child must be zero, since every positive fusible number
+this rule at every node of value at least $1$. At a positive node
+below $1$ a child must be $0$, since every positive fusible number
 is at least $1/2$.
 
 \begin{theorem}[Meekness, {\cite[Conjecture 7.1]{ENX}}]\label{th:main}
@@ -191,7 +191,7 @@ The tree obtained by always using the prescribed split attains the maximum.
 
 Let $o(x)$ be the order type of $\F\cap[0,x)$ and put
 $\iota(x)=1+o(x)$, with ordinal addition in this order.
-The shift gives zero the index one and leaves infinite indices
+The shift gives $0$ the index $1$ and leaves infinite indices
 unchanged. ENX give the following recurrence for the meek numbers
 \cite[Section 7.1]{ENX}.
 
@@ -221,7 +221,7 @@ For $n\ge4$, put $A=\tau_{n-2}$ and $k=h(n-1)$. Then
 \[
             F_A(k-1)<h(n)<1/g(n)<F_{A+1}(2).
 \]
-In particular, at input two the reciprocal gap lies strictly between
+In particular, at input $2$ the reciprocal gap lies strictly between
 $F_A(2)$ and $F_{A+1}(2)$.
 \end{theorem}
 
@@ -232,7 +232,7 @@ $k=h(n)+2$ the only missing point on that entire grid from $n$
 onward is $n+2^{-k}$.
 \end{theorem}
 
-A \emph{fusion program} starts with zero and stores the result of
+A \emph{fusion program} starts with $0$ and stores the result of
 each legal fusion. Each step may use any two stored values, possibly
 the same one twice. Let $\sigma(x)$ be the least number of steps
 needed to obtain $x$, with $\sigma(x)=\infty$ if none exists.
@@ -307,9 +307,9 @@ describes the formal proofs and how to check them.
 
 \section{Preliminaries}\label{sec:notation}
 
-The positive fusible numbers below one are $1-2^{-k}$ for $k\ge1$.
-Indeed, one child must be zero, so the chain starts at zero and
-repeatedly replaces $t$ by $(1+t)/2$. The first limit point is one.
+The positive fusible numbers below $1$ are $1-2^{-k}$ for $k\ge1$.
+Indeed, one child must be $0$, so the chain starts at $0$ and
+repeatedly replaces $t$ by $(1+t)/2$. The first limit point is $1$.
 We write $X$ for the set of meek numbers, denoted by $\F''$
 in~\cite{ENX}. The \emph{tame} numbers of \cite[Section 4]{ENX}
 obey a different rule and form a proper subset of $\F$.
@@ -377,7 +377,7 @@ $t\in p\Z$ is equivalent to $p\le L(t)$.
 
 The \emph{bits} of a nonnegative dyadic $D$ are the distinct powers
 $d_1>\cdots>d_k$ whose sum is $D$. We put $\bits(D)=k$, allowing
-the empty list for zero. For $D>0$ we call $d_1$ its leading bit.
+the empty list for $0$. For $D>0$ we call $d_1$ its leading bit.
 If the bits of $E$ are $e_1>\cdots>e_l$, write $D\domi E$ when
 $k\le l$ and $d_i\le e_i$ for $1\le i\le k$. Equivalently, for each
 power $p$ the number of bits at least $p$ in $D$ is at most the
@@ -443,13 +443,13 @@ The next unit is
 
 At a limit the pointer moves left by the bit just read. At a positive
 isolated point it moves to the predecessor, regardless of the bit,
-and doubles the unread remainder. At zero at most one further bit
+and doubles the unread remainder. At $0$ at most one further bit
 may be read. Each move consumes one bit, and the status of a state
 depends only on the points at or below it. We prove below that every
 move is defined and that $a-L(a)$ really is the predecessor.
 
 \subsection{The first two units}
-Starting at zero, we accept just zero and the single bits. Hence
+Starting at $0$, we accept just $0$ and the single bits. Hence
 \[
        \M\cap[0,1]=\{0,\tfrac12,\tfrac34,\tfrac78,\ldots\}\cup\{1\}.
 \]
@@ -458,7 +458,7 @@ isolated and has predecessor $1-2^{1-j}$.
 
 Now start at $1$. For $1<t<2$ dyadic, write $2-t=2^{-j}+S$ with
 $j\ge1$ and $0\le S<2^{-j}$. The first move takes us to
-$1-2^{-j}$. From there $j$ further moves would take us to zero,
+$1-2^{-j}$. From there $j$ further moves would take us to $0$,
 where one last bit is allowed. Doubling the remainder changes the
 sizes of the bits but preserves their number. Thus
 \begin{equation}\label{eq:second}
@@ -484,14 +484,14 @@ in the deficit retains these bits and adds at least one more.
 Thus $5/4$ and $11/8$ are limits, while $9/8$ is isolated. These
 distinctions enter the construction of the next unit. For instance,
 starting at $2$ and reading consecutive bits $1/2,1/4,1/8,\ldots$,
-the successive states, until we reach zero, are
+the successive states, until we reach $0$, are
 \[
   2,\ \tfrac32,\ \tfrac54,\ \tfrac98,\ 1,\ \tfrac{15}{16},\
           \tfrac78,\ \tfrac34,\ \tfrac12,\ 0.
 \]
 Indeed, the isolated transition at $9/8$ doubles the unread part,
 so the next bit read at $1$ is $1/16$. We can read one more bit
-at zero, ten in all. The largest accepted deficit strictly below one
+at $0$, ten in all. The largest accepted deficit strictly below $1$
 is therefore $1-2^{-10}$, since a larger deficit would start with
 the same ten bits and have a nonempty remainder. Thus $s(2)=2+2^{-10}$.
 
@@ -652,7 +652,7 @@ restriction to bounded intervals.
 
 Acceptance becomes easier if we move the starting state to the right
 and replace the deficit by one with fewer or smaller bits. The
-qualification about bits is essential. For example, at zero the
+qualification about bits is essential. For example, at $0$ the
 deficit $1/2$ is accepted and the smaller deficit $3/8$ is rejected.
 
 \begin{lemma}[Nested rows]\label{lem:nest}
@@ -661,7 +661,7 @@ If $\acc(x,E)$ holds, then $\acc(y,D)$ holds.
 \end{lemma}
 \begin{proof}
 Induct on $\bits(D)+\bits(E)$. If $\bits(D)\le1$ there is nothing
-to prove. Otherwise $x>0$, since at zero we could not have accepted
+to prove. Otherwise $x>0$, since at $0$ we could not have accepted
 $E$. Write $D=d+T$, $E=e+S$ with leading bits $d\le e$.
 Then $T\domi S$. All pairs reached by a transition are admissible
 by Theorem~\ref{th:structure}.
@@ -753,14 +753,14 @@ $2t$ leaves $L(2t)$ unchanged.
 
 \begin{corollary}\label{cor:paths}
 We have $\M\subseteq\F$. For each positive isolated $t\in\M$,
-the sequence $t,A(t),A^2(t),\ldots$ first reaches zero after $e(t)$
+the sequence $t,A(t),A^2(t),\ldots$ first reaches $0$ after $e(t)$
 steps. All its positive terms are isolated.
 \end{corollary}
 \begin{proof}
 Each positive model point is the legal fusion of two smaller model
 points by Lemma~\ref{lem:block} and the first-unit description.
-Well-founded induction proves the inclusion. Above one each step
-along the right child decreases $e$ by one. Below one,
+Well-founded induction proves the inclusion. Above $1$ each step
+along the right child decreases $e$ by $1$. Below $1$,
 $A(1-2^{-k})=1-2^{1-k}$, proving the assertion.
 \end{proof}
 
@@ -896,7 +896,7 @@ with $p_j>q_j$. Write $\Delta=p_j-q_j$, $h=2^{-j}\Delta$.
 For $j=0$ we have $0<a-\beta<1$ since $a<u\le v<\beta+1$,
 and exchanging $a$ and $\beta$ gives~\eqref{eq:shift}. Assume $j>0$.
 
-We have $q_{j-1}\ge1$, since $A$ is nondecreasing below one.
+We have $q_{j-1}\ge1$, since $A$ is nondecreasing below $1$.
 Hence $q_i\ge1$ for all $i<j$. Also
 $p_j<p_{j-1}\le q_{j-1}\le q_j+1/2$, so $0<\Delta<1$.
 Define
@@ -928,7 +928,7 @@ gives $p'_i\in\M$ inductively. Hence $a-h=p'_0\in\M$, completing
 the forbidden shift.
 
 \parthead{The last bits}
-The path from $a$ reaches zero no later than the path from $\beta$.
+The path from $a$ reaches $0$ no later than the path from $\beta$.
 By Corollary~\ref{cor:paths}, $e(a)\le e(\beta)$, so
 $2L(u)=L(a)\ge\omega$. Equality would give~\eqref{eq:shift} with
 $h=\omega$, since $a-\omega=\pred(a)$ and $\beta+\omega$ is a
@@ -1240,7 +1240,7 @@ open cell since $q-a\ge3d$. By~\eqref{eq:closed} and
 \eqref{eq:limits}, absence and limit status pass to the images,
 and $\psi(Z-d/2)=Z'-d'/2$. In case (ii), $2G$ is not a power.
 Moreover $c>0$ in this case, since Lemma~\ref{lem:support} gives
-$\acc(c,2G)$, impossible at zero. If $a>l$, its limit status passes
+$\acc(c,2G)$, impossible at $0$. If $a>l$, its limit status passes
 to $a'$ by~\eqref{eq:limits}. If $a=l$, use instead
 Lemma~\ref{lem:edge} at $c>0$ to see that $a'=V-W$ is a limit.
 This proves the midpoint condition.
@@ -1262,7 +1262,7 @@ $i+1$ in~\eqref{eq:paths} is exactly the new comparison at $i$.
 
 \subsection{The last cell}
 Each step doubles the positive separation $q-a$, which stays at most
-one. Thus after finitely many steps we must have $a<l$.
+$1$. Thus after finitely many steps we must have $a<l$.
 The next lemma determines the cell at that stage.
 
 \begin{lemma}\label{lem:end}
@@ -1320,7 +1320,7 @@ contrary to~\eqref{eq:paths} at $i=0$. This proves closure.
 
 \begin{proof}[Proof of Theorem~\ref{th:main}]
 Corollary~\ref{cor:paths} gives $\M\subseteq\F$. By
-Theorem~\ref{th:closure}, $\M$ contains zero and is closed under
+Theorem~\ref{th:closure}, $\M$ contains $0$ and is closed under
 every legal fusion. Hence $\F\subseteq\M$. It follows that the
 successors in the two sets agree. In particular the block based at
 $x$ with parameter $w_n$ is $I_{x,n}$, and its prescribed child
@@ -1368,7 +1368,7 @@ $m(z)=2^{-H-1}$.
 \end{lemma}
 \begin{proof}
 A tree of height $h$ has value on the $2^{-h}$-grid, by induction.
-It gives a tree of height $h+1$ for $z+2^{-h-1}$. At zero use
+It gives a tree of height $h+1$ for $z+2^{-h-1}$. At $0$ use
 self-fusion. Otherwise increase a deepest child by $2^{-h}$
 inductively. The old difference is at most $1-2^{1-h}$ by the grid
 bound, so legality persists. Unbounded heights at $z$ would give an
@@ -1377,7 +1377,7 @@ infinite decreasing sequence. Thus $H$ exists.
 Conversely, a tree of height $h>0$ gives one of height at least
 $h-1$ for $z-2^{-h}$. The case $h=1$ is immediate. Lower a deepest
 child by $2^{1-h}$ inductively. The only possible violation is
-equality of the difference with one, with the lowered child smaller.
+equality of the difference with $1$, with the lowered child smaller.
 Twice self-fusing that child gives the unchanged sibling's value,
 exactly the desired result, at height at least $h$.
 
@@ -1398,19 +1398,19 @@ whole half-open block bijectively onto those in $[U-w,U)$ by $A$.
 Since $U$ is a limit, the successor of $A(r)$ is still below $U$.
 Thus $m(A(r))=2m(r)$, including at the left endpoint.
 Lemma~\ref{lem:gap} gives $\hf(r)=1+\hf(A(r))$.
-Below one the same identity holds at positive points by the
-explicit chain. The path ends at zero, whose height is zero.
+Below $1$ the same identity holds at positive points by the
+explicit chain. The path ends at $0$, whose height is $0$.
 \end{proof}
 
-For example, $11/8=(3/4)\fuse1$ has a tree of height three.
+For example, $11/8=(3/4)\fuse1$ has a tree of height $3$.
 The prescription instead gives $(7/8)\fuse(7/8)$, a tree of
-height four, which is maximal.
+height $4$, which is maximal.
 
 \subsection{Interpolation}
 Put $h_0(z)=\max\{\nu(z),\lceil2z\rceil\}$. Induction on a tree
 of height $h$ gives $\nu(z)\le h$ and $z\le h/2$, since fusion
 increases the larger input by at most $1/2$. Recall that $\nu(z)$
-uses the reduced denominator, so it is zero at every integer,
+uses the reduced denominator, so it is $0$ at every integer,
 even when the signed exponent $e(z)$ of Section~\ref{sec:notation}
 is negative.
 
@@ -1427,7 +1427,7 @@ For $j=0$ all nonnegative integers are obtained by repeated self-fusion. For $j>
 \[
  (a_-,b_-),\qquad (a_+,b_-),\qquad(a_+,b_+)
 \]
-are fusible. The outer pairs differ by at most one since translation by one preserves the grid. In the middle pair $b_--a_+<1$ and $a_+-b_-\le D$. At equality of the absolute difference with one, the numerical midpoint formula returns the larger entry itself, so no illegal fusion is needed. The three sums bracket $a+b$ in steps of zero or $D$. They include both $D$-roundings of $a+b$. Adding one and halving proves the claim.
+are fusible. The outer pairs differ by at most $1$ since translation by $1$ preserves the grid. In the middle pair $b_--a_+<1$ and $a_+-b_-\le D$. At equality of the absolute difference with $1$, the numerical midpoint formula returns the larger entry itself, so no illegal fusion is needed. The three sums bracket $a+b$ in steps of $0$ or $D$. They include both $D$-roundings of $a+b$. Adding $1$ and halving proves the claim.
 \end{proof}
 
 \begin{lemma}\label{lem:top}
@@ -1442,7 +1442,7 @@ Given a witness of height $H$ and $h_0(z)\le h\le H$, induct on $h$. At a previo
 
 The cases $h=0,1$ are immediate. For $h\ge2$ use Lemma~\ref{lem:top} if $z>(h-1)/2$. Otherwise the root of the given tree has children $a\le b$ strictly below $z$. Put $\Delta=2^{1-h}$. Since $a+b=2z-1$ lies on the $\Delta$-grid, either both children are aligned or neither is. If both are aligned, one has a witness of height at least $h-1$. Give that child height $h-1$ and the other height at most $h-1$ by induction.
 
-In the unaligned case let $A$ be the lower rounding of $a$ and $B$ the upper rounding of $b$. The two fractional grid parts sum to one. Thus
+In the unaligned case let $A$ be the lower rounding of $a$ and $B$ the upper rounding of $b$. The two fractional grid parts sum to $1$. Thus
 \[
  (A,B),\qquad (A+\Delta,B-\Delta)
 \]
@@ -1453,7 +1453,7 @@ so the inward pair is legal even if the order reverses. If a legal pair has an o
 
 If the inward indices are both even, both outward indices are
 odd. Thus only the case of even inward indices and an illegal
-outward pair remains. Then $B-A$ is an even multiple of $\Delta$ in $[1,1+\Delta]$, hence equals one. Set $t_0=A$ and $t_{i+1}=A\fuse t_i$. These fusions are legal and $t_i=A+1-2^{-i}$. Thus $B-\Delta=t_{h-1}$ has a witness of height at least $h-1$. Use induction on this child and the weaker consequence on $A+\Delta$.
+outward pair remains. Then $B-A$ is an even multiple of $\Delta$ in $[1,1+\Delta]$, hence equals $1$. Set $t_0=A$ and $t_{i+1}=A\fuse t_i$. These fusions are legal and $t_i=A+1-2^{-i}$. Thus $B-\Delta=t_{h-1}$ has a witness of height at least $h-1$. Use induction on this child and the weaker consequence on $A+\Delta$.
 \end{proof}
 
 \begin{example}
@@ -1468,7 +1468,7 @@ a well-order of type $\omega^\alpha$ has the same type. Indeed
 the sum of two ordinals smaller than $\omega^\alpha$ is smaller
 than $\omega^\alpha$, by Cantor normal form.
 
-For $x=1/2$, the only fusible number strictly below $x$ is zero,
+For $x=1/2$, the only fusible number strictly below $x$ is $0$,
 so $\iota(x)=2$. The interval below $1$ has order type $\omega$.
 Each block $I_{0,j}$ between $1$ and $3/2$ contains another copy
 of a tail of this chain. In the first block the partner ranges
@@ -1476,8 +1476,8 @@ over $\F\cap[1/2,1)$, and in the next it ranges over
 $\F\cap[3/4,1)$. Hence $o(3/2)=\omega+\omega\cdot\omega=\omega^2$.
 
 \begin{proof}[Proof of Theorem~\ref{th:cuts}]
-Induct on $x$ in $\F$. At zero the assertion is the description
-of the chain below one. Suppose $x=s(u)$ and put $\alpha=\iota(u)$.
+Induct on $x$ in $\F$. At $0$ the assertion is the description
+of the chain below $1$. Suppose $x=s(u)$ and put $\alpha=\iota(u)$.
 The part below $u+1$ has type $\omega^\alpha$ by induction.
 Each successive interval $I_{u,j}$ carries a copy of a nonempty
 final segment of this part by Lemma~\ref{lem:block}(b).
@@ -1511,7 +1511,7 @@ Every point of $[n,n+1]$ on the grid of mesh $2^{-d_n-1}$
 is fusible except $n+2^{-d_n-1}$. Moreover $d_{n+1}\ge d_n+1$.
 \end{lemma}
 \begin{proof}
-Put $d=d_n$. A nonnegative dyadic deficit strictly below one with at most $d$ bits
+Put $d=d_n$. A nonnegative dyadic deficit strictly below $1$ with at most $d$ bits
 is dominated by $E_d$ since its $i$th bit is at most $2^{-i}$.
 Lemma~\ref{lem:nest} accepts it at $n$. Among the deficits in
 $[0,1)$ on the finer grid, only $E_{d+1}$ has more than $d$ bits.
@@ -1538,7 +1538,7 @@ Since $d_3\ge11$, there are no further exceptions on the half-line.
 \subsection{A decreasing sequence of states}
 Read $E_{d_n}$ at $n$ and write $a_0=n$. As long as the state is
 positive, denote the state after the $i$th bit by $a_i$.
-The final bit must be read at zero. Otherwise we could append a
+The final bit must be read at $0$. Otherwise we could append a
 smaller bit, since every state accepts a single admissible bit.
 More explicitly, the next bit after doubling or leaving the
 remainder unchanged still fits at the new state by the transition
@@ -1549,7 +1549,7 @@ Thus, writing $d=d_n$, we have
                   a_i\in2^{-i}\Z .
 \end{equation}
 For the alignment, the $i$th bit actually read is $2^{-i}$ times
-a nonnegative integral power of two. At a limit we subtract this
+a nonnegative integral power of $2$. At a limit we subtract this
 bit. At an isolated point we subtract $L(a_{i-1})$, which is at
 least as large and therefore on the same grid.
 For $n>0$ the first move gives $a_1=n-1/2$.
@@ -1614,7 +1614,7 @@ doubles the last unread bit.
 
 We check the order. At fixed $a$, the codes are positive, at most
 $\omega^{R(a)}$, and strictly decreasing with $D$. This follows
-by induction on $a$. The assertion at zero is immediate.
+by induction on $a$. The assertion at $0$ is immediate.
 For a given first bit at $a>0$, the codes lie in
 \[
   \big(\omega^{R(b)}\cdot j,\ \omega^{R(b)}\cdot(j+1)\big]
@@ -1632,8 +1632,8 @@ Finally, if $a,D$ are on mesh $2^{-k}$, each transition stays on
 that mesh. The state codes already constructed have norm at most
 $k+1$ by induction on the unit. In~\eqref{eq:code} the next
 nonempty test has leading exponent strictly below $R(b)$, since
-its next state is smaller than $b$ (at zero its code is finite).
-Only the empty tail adds one to the coefficient $j$. Since
+its next state is smaller than $b$ (at $0$ its code is finite).
+Only the empty tail adds $1$ to the coefficient $j$. Since
 $j\le k$, all coefficients, including those in the exponents,
 are at most $k+1$.
 \end{proof}
@@ -1653,7 +1653,7 @@ For $t\ge1$ use the fundamental sequences of \cite[Section 3]{ENX}. Removing one
  \gamma+\omega^{[\eta]_t}&\eta\text{ a limit}.
  \end{cases}
 \]
-Set $H_0(t)=t$, $H_{\alpha+1}(t)=H_\alpha(t+1)$ and $H_\alpha(t)=H_{[\alpha]_t}(t)$ at limits. Equivalently, evaluate by descending the ordinal and increasing $t$ by one at each successor. The recursion terminates by well-ordering.
+Set $H_0(t)=t$, $H_{\alpha+1}(t)=H_\alpha(t+1)$ and $H_\alpha(t)=H_{[\alpha]_t}(t)$ at limits. Equivalently, evaluate by descending the ordinal and increasing $t$ by $1$ at each successor. The recursion terminates by well-ordering.
 
 The fast-growing convention is $F_0(t)=t+1$, $F_{\alpha+1}(t)=F_\alpha^{(t)}(t)$ with $t$ iterations, and $F_\alpha(t)=F_{[\alpha]_t}(t)$ at limits below $\eps$. Finally $F_{\eps}(t)=F_{\tau_t}(t)$. If the Cantor normal forms of $\mu,\nu$ concatenate without absorption, then
 \[
@@ -1682,12 +1682,12 @@ in~\eqref{eq:states}. We use the strictly increasing function
               D(\rho)=\omega^2(\rho+1).
 \]
 Its purpose is to reserve a final term $\omega^2$ at each step.
-We have $N(D(\rho))\le N(\rho)+3$, since adding one increases
-the norm by at most one and left multiplication by $\omega^2$
+We have $N(D(\rho))\le N(\rho)+3$, since adding $1$ increases
+the norm by at most $1$ and left multiplication by $\omega^2$
 adds $2$ on the left of each exponent.
 
 Start the Hardy descent at $(\tau_n,t)$. The first target
-$D(r_1)$ is below $\tau_n$ and has norm at most two. Indeed
+$D(r_1)$ is below $\tau_n$ and has norm at most $2$. Indeed
 $r_1=\omega^{R(n-3/2)}\cdot2$, with infinite exponent for $n\ge3$,
 so $D(r_1)=r_1+\omega^2$. Use Lemma~\ref{lem:code} at mesh $1/2$
 and then Lemma~\ref{lem:visit} to reach this target.
@@ -1725,9 +1725,9 @@ then requires only one new bit in the lower unit.
 \subsection{When a prefix cannot be extended}
 Write a positive fusible $z$ uniquely as $h-D$, where $h=\lceil z\rceil$
 and $0\le D<1$. Run the test at $h-1$ on the bits of $D$ in
-decreasing order. If we read a bit at state zero, say that the
+decreasing order. If we read a bit at state $0$, say that the
 test is \emph{exhausted}. This bit is accepted but no further bit
-can be read. Merely arriving at zero does not exhaust the test.
+can be read. Merely arriving at $0$ does not exhaust the test.
 
 \begin{lemma}\label{lem:status}
 An accepted prefix represents an isolated positive point if and only
@@ -1744,10 +1744,10 @@ the test. These extensions approach the point from below.
 
 \subsection{Saving the states}
 A record for $z=h-D>0$ contains $h$, the position of the last
-bit of $D$ (zero for the empty prefix), and a pointer to the
+bit of $D$ ($0$ for the empty prefix), and a pointer to the
 record obtained by deleting that bit, if any. It also contains
 the number $c$ of doublings so far and either an exhaustion mark
-or a pointer to the record for the current state $a$. Zero has
+or a pointer to the record for the current state $a$. $0$ has
 a special record of its own. An integer $h\ge1$ needs just an
 empty prefix with $c=0$ and a pointer to $h-1$.
 
@@ -1766,7 +1766,7 @@ Use $\operatorname{Append}(a,j-c)$ to obtain the new state
 $a-b$. Leave $c$ unchanged.
 \item If $a$ is positive and isolated, the new state is
 $a-L(a)$. Obtain its record by the carry operation below,
-and increase $c$ by one.
+and increase $c$ by $1$.
 \end{enumerate}
 In every successful case the parent pointer of the new prefix
 points to the record of $z$. The status needed in steps 2 and 3
@@ -1775,13 +1775,13 @@ is read directly from the record of $a$ by Lemma~\ref{lem:status}.
 \parthead{Carry operation}
 Write $a=h'-E$. As $a$ is isolated, $E>0$ and its last bit is
 $L(a)$. To add this bit to $E$, remove the final run of consecutive
-ones by following parent pointers. If the run began at position
+$1$s by following parent pointers. If the run began at position
 $i>1$, append the single bit $2^{1-i}$ to what remains, using
-$\operatorname{Append}$ at that prefix. Position $i-1$ was zero.
-If the run began at position one, the result is the integer $h'-1$,
-already available. For example, at $a=9/8$ the deficit from two
+$\operatorname{Append}$ at that prefix. Position $i-1$ was $0$.
+If the run began at position $1$, the result is the integer $h'-1$,
+already available. For example, at $a=9/8$ the deficit from $2$
 is $.111$ in binary. The carry returns the record for $1$.
-At $a=7/8$ the deficit from one is $.001$, so the replacement
+At $a=7/8$ the deficit from $1$ is $.001$, so the replacement
 deficit is $.01$ and the returned state is $3/4$.
 
 \begin{lemma}\label{lem:cost}
@@ -1791,7 +1791,7 @@ to a record with upper endpoint $h$ creates at most $h$ records
 and uses $O(h(k+1))$ elementary operations on indices and pointers.
 \end{lemma}
 \begin{proof}
-At the beginning of a test the first bit is strictly below one.
+At the beginning of a test the first bit is strictly below $1$.
 At any positive state $a$ the bit $b$ being read satisfies
 $b<\lambda(a)$. Indeed at a limit the next bit is smaller than
 $b=L(a-b)$, and after an isolated move it is at most $b$,
@@ -1832,13 +1832,13 @@ the exhausted prefix has deficit $P$ and last bit $b$, then
 \]
 Every dyadic deficit strictly between $P$ and $P+b$ extends that
 prefix and is rejected. Hence $n+1-P$ is the required ceiling.
-For instance the deficit of $17/16$ from two is $.1111$ in binary.
+For instance the deficit of $17/16$ from $2$ is $.1111$ in binary.
 The prefix $.111$ exhausts the test, giving $9/8$.
 
 Finally let $r\ge0$ be rational and seek its strict successor.
 Set $n=\lfloor r\rfloor$ and expand $n+1-r$ in binary using
 the \emph{nonterminating} expansion, including $.111\ldots$ for
-one. Run the same procedure until exhaustion. This must happen,
+$1$. Run the same procedure until exhaustion. This must happen,
 since infinitely many bits would otherwise give an infinite
 decreasing sequence of states. At exhaustion we have
 \[
@@ -1846,18 +1846,18 @@ decreasing sequence of states. At exhaustion we have
 \]
 The same excluded open interval proves strict minimality, even
 when equality holds on the right. For a nondyadic query the weak
-and strict answers coincide. Negative queries give zero.
+and strict answers coincide. Negative queries give $0$.
 
 At $r=9/8$ the terminating deficit $.111$ gives $9/8$ as the
 weak successor. For the strict successor we read $.110111\ldots$
-instead. The third set bit is now at position four, so the test
+instead. The third set bit is now at position $4$, so the test
 exhausts at $.1101$, returning $2-13/16=19/16$.
 
 If the last bit of $P$ has position $k$, the reduced denominator
 of the answer is exactly $2^k$. The first $k$ places have been
 generated by binary long division. Also $n\le k$, since each
-positive transition decreases the state by at most one, and
-exhaustion requires reaching zero. Thus even initializing the
+positive transition decreases the state by at most $1$, and
+exhaustion requires reaching $0$. Thus even initializing the
 integer records costs only polynomial time in the output length.
 Lemma~\ref{lem:cost} finishes the proof of Theorem~\ref{th:poly}.
 
@@ -1865,7 +1865,7 @@ Lemma~\ref{lem:cost} finishes the proof of Theorem~\ref{th:poly}.
 The same strict successor $S(r)$ can be computed by the block rule.
 We record the formula because the rule printed in \cite[Table 3]{ENX} returns
 $1/2$ on input $1/2$. Use $S(r)=0$ for $r<0$ and the chain
-below one for $0\le r<1$. For $r\ge1$ put
+below $1$ for $0\le r<1$. For $r\ge1$ put
 \[
  y=S(r-1),\quad m=1/\operatorname{den}(y),\quad
  w=2^{\lceil\log_2(y+1-r)\rceil},\quad c=y+m-w .
@@ -1928,7 +1928,7 @@ After a reset we have $y<v$ for the previous $v$, by the strict
 second answer and the predecessor rule (also at $b=0$, since
 $v\ge r-1>-1$). The next first query therefore exceeds the
 previous $x$. Thus first queries strictly increase and second
-queries strictly decrease. A negative first query returns zero,
+queries strictly decrease. A negative first query returns $0$,
 so there is at most one. A negative second query ends the loop.
 Every nonnegative child query is on the grid strictly below $r$
 and occurs at most twice. For the call count this gives
@@ -2001,7 +2001,7 @@ $E<\Lambda^2<\tau_{h+2}$ and $\rho<\tau_{h+3}$.
 Here are details controlling the norms. If the original denominator
 is $q$, after $j$ transitions every query has denominator dividing
 $q2^j$ and each returned dyadic has denominator dividing $2^j$.
-Indeed a return is either zero or a fusion of two earlier
+Indeed a return is either $0$ or a fusion of two earlier
 answers. If the return is the $j$th transition, both were
 already on the $2^{1-j}$-grid. Predecessor steps introduce no
 extra place, and the query formulas preserve the stated common
@@ -2018,7 +2018,7 @@ As in Section~\ref{sec:hardy}, use the targets
 $D(\rho)=\omega^2(\rho+1)$. The initial target is below
 $\tau_{h+3}$ with norm less than $L+20$. After $j$ transitions
 the argument at the target is at least $L+20+j$. Exhausting its
-last $\omega^2$ increases the argument by at least one, more than
+last $\omega^2$ increases the argument by at least $1$, more than
 enough to visit the next target, whose norm is at most $L+j+9$.
 This uses Lemma~\ref{lem:visit} whenever the target is strictly
 below the ordinal reached. There is one return per call, so the
@@ -2076,7 +2076,7 @@ intervals. A label $\alpha$ at a point will certify the existence of
 enough downward moves to simulate a computation in the hierarchy.
 Translating a point one unit to the right will replace its label
 by $\omega^\alpha$.
-\subsection{Gaps and runs of ones}
+\subsection{Gaps and runs of \texorpdfstring{$1$}{1}s}
 We use the digit characterization and height theorem of Sections~\ref{sec:model}--\ref{sec:height}. In particular $g(x)=b_{h(x)+1}$ and both roundings of a fusible
 number to a binary grid are fusible. Say that $x$ is on mesh $k$ if
 $x\in b_k\mathbb Z$. A tree of height $k$ has its value on mesh $k$.
@@ -2087,13 +2087,13 @@ For later use we record the identity
 \end{equation}
 At the left endpoint $N+1$ of the first prescribed interval over $N$,
 the left input is $N+g(N)$ and the right input is $N+1-g(N)$.
-The height theorem adds one to the maximum height of this right input.
+The height theorem adds $1$ to the maximum height of this right input.
 
 \begin{lemma}\label{double}
 For every $x\in\F$, $h(x+1)\ge2(h(x)+1)$.
 \end{lemma}
 \begin{proof}
-At zero use $(0\fu0)\fu(0\fu0)$. Otherwise take a tree attaining the maximum and write $x=a\fu b$ with the longer branch on the right, so $h(x)=1+h(b)$. We have
+At $0$ use $(0\fu0)\fu(0\fu0)$. Otherwise take a tree attaining the maximum and write $x=a\fu b$ with the longer branch on the right, so $h(x)=1+h(b)$. We have
 \[
                  x+1=(a\fu x)\fu\bigl(x\fu(b+1)\bigr).
 \]
@@ -2106,15 +2106,15 @@ $v(E)=\sum_{d\in E} b_d$. Starting at $N$, the digit test accepts $E$
 exactly when $N+1-v(E)$ is fusible. Read in increasing order, starting
 with shift $p=0$. At a positive limit state $a$, digit $j$ takes the
 state to $a-b_{j-p}$, leaving $p$ unchanged. At a positive isolated
-state, move to its immediate predecessor and increase $p$ by one.
-At zero only one further digit is allowed. The empty word is accepted.
+state, move to its immediate predecessor and increase $p$ by $1$.
+At $0$ only one further digit is allowed. The empty word is accepted.
 For consecutive positions
 $i+1,\ldots,i+d$ the tested point is
 \begin{equation}\label{ones}
  N+1-(b_i-b_{i+d})=u_{N,i}+b_{i+d}.
 \end{equation}
-Write $P(x,i,L)$ if the digit test starting at $x$ with zero initial
-shift accepts every such string with $d\ge0$ and $i+d\le L+1$.
+Write $P(x,i,L)$ if the digit test starting at $x$ with initial
+shift $0$ accepts every such string with $d\ge0$ and $i+d\le L+1$.
 
 We use the nesting lemma for states on mesh $i$. At fixed $i$, $P$
 passes from a smaller fusible state to a larger one on this mesh.
@@ -2137,7 +2137,7 @@ We work below $\eps$ in Cantor normal form, with positive integer parameters. Le
 \[
  H_0(t)=t,\qquad H_\alpha(t)=H_{[\alpha]_t}(T_\alpha(t))\quad(\alpha>0).
 \]
-For instance $[\omega^2+\omega]_3=\omega^2+3$, so $H_{\omega^2+\omega}(3)=H_{\omega^2}(6)$. The choice of $3$ at the limit creates three successor steps, each increasing the numerical argument by one.
+For instance $[\omega^2+\omega]_3=\omega^2+3$, so $H_{\omega^2+\omega}(3)=H_{\omega^2}(6)$. The choice of $3$ at the limit creates three successor steps, each increasing the numerical argument by $1$.
 
 We use $F_\alpha(t)=H_{\omega^\alpha}(t)$ for $t>0$ and the comparison
 \[
@@ -2151,7 +2151,7 @@ in the hierarchy development, independently of the lower bound. For the comparis
 \subsection{Certificates for descent}
 Call $(x,k)$ a site if $x\in\F$ lies on mesh $k$ and $k\le h(x)$. The relation $\R(x,k,\alpha)$ is generated by the following rules. Each conclusion requires a site and a normal ordinal. A subscript on $b$ is a binary position.
 \begin{enumerate}
-\item The label zero is always available.
+\item The label $0$ is always available.
 \item A label $\alpha$ may be carried unchanged from $(x-b_j,q)$ if $k\le j\le k+1$, $j>0$ and $q\le j$. We call this a skip.
 \item For a successor $\alpha$, require $\R(x-b_k,q,\alpha-1)$ for some $q\le k$.
 \item For a limit $\alpha$, for every $n\ge1$ require
@@ -2164,8 +2164,8 @@ The function $f$ may depend on the certificate.
 
 \head{A first example.}
 The points $1-b_j$ carry the labels $j$ at precision $j$, by the
-successor rule starting at zero. The limit rule with $f(n)=n$ then
-assigns $\omega$ to $1$ at precision zero. We next recall how to
+successor rule starting at $0$. The limit rule with $f(n)=n$ then
+assigns $\omega$ to $1$ at precision $0$. We next recall how to
 repeat this construction one unit higher. The construction only
 supplies the labels. The quantitative estimate comes afterwards.
 
@@ -2184,16 +2184,16 @@ Next, suppose $k\le l\le i$, $i>r$, and $y=x-b_l$ is fusible. There is a copy
 \begin{equation}\label{child}
              (y,l,i-l+s,X-b_{i+s}).
 \end{equation}
-The site was just established. For $0\le d\le b_l$ take $y+1-d=x+1-(b_l+d)\in\F$. Halve the deficit $i-l$ times by fusing with $x$. A deficit of zero stays zero, and one of two gives $x$ after halving, so neither endpoint requires an illegal fusion. The new deficit is at most $2b_i\le b_r$. Applying the original copy gives precisely $X-b_{i+s}-2^{-(i-l+s)}d$.
+The site was just established. For $0\le d\le b_l$ take $y+1-d=x+1-(b_l+d)\in\F$. Halve the deficit $i-l$ times by fusing with $x$. A deficit of $0$ stays $0$, and a deficit of $2$ gives $x$ after halving, so neither endpoint requires an illegal fusion. The new deficit is at most $2b_i\le b_r$. Applying the original copy gives precisely $X-b_{i+s}-2^{-(i-l+s)}d$.
 
 \begin{lemma}\label{lift}
-Suppose $\R(x,k,\alpha)$ and $(x,r,s,X)$ is a copy with $k\le r$. Let $\gamma$ be zero or have last exponent at least $\alpha$. If there is a base of label $\gamma$ at $(X,K)$, then
+Suppose $\R(x,k,\alpha)$ and $(x,r,s,X)$ is a copy with $k\le r$. Let $\gamma$ be $0$ or have last exponent at least $\alpha$. If there is a base of label $\gamma$ at $(X,K)$, then
 \[
                     \R(X,K,\gamma+\omega^\alpha).
 \]
 \end{lemma}
 \begin{proof}
-Induct on the certificate, allowing all copies and prefixes. Ordinal addition here concatenates normal forms, merging equal adjacent exponents. For $0<\nu\le\omega^\alpha$ the last term of $\gamma+\nu$ determines the step, so $[\gamma+\nu]_n=\gamma+[\nu]_n$. This also holds when a final coefficient drops to zero.
+Induct on the certificate, allowing all copies and prefixes. Ordinal addition here concatenates normal forms, merging equal adjacent exponents. For $0<\nu\le\omega^\alpha$ the last term of $\gamma+\nu$ determines the step, so $[\gamma+\nu]_n=\gamma+[\nu]_n$. This also holds when a final coefficient drops to $0$.
 
 If $\alpha=0$, apply the successor rule to the given base. For a skip from $(x-b_l,q)$, take $i=r+1$ in \eqref{child}. Its base point is $X-2b_{K+1}=X-b_K$. Apply induction there and use the precision-increasing skip.
 
@@ -2211,11 +2211,11 @@ Since $n\le p\le f(p)\le r+n\le K+n$, these are valid limit premises.
 \end{proof}
 
 \head{The integer case.}
-For each $n\ge0$, $\R(1-b_n,n,n)$ follows by the successor rule, starting at zero. The limit rule gives $\R(1,0,\omega)$. Given $\R(x,0,\alpha)$, take the identity copy $(x,0,0,x+1)$ and base zero at $x$. Lemma~\ref{lift} gives $\R(x+1,0,\omega^\alpha)$. Thus $\R(m+1,0,\tau_{m+1})$ for every $m\ge0$.
+For each $n\ge0$, $\R(1-b_n,n,n)$ follows by the successor rule, starting at $0$. The limit rule gives $\R(1,0,\omega)$. Given $\R(x,0,\alpha)$, take the identity copy $(x,0,0,x+1)$ and base $0$ at $x$. Lemma~\ref{lift} gives $\R(x+1,0,\omega^\alpha)$. Thus $\R(m+1,0,\tau_{m+1})$ for every $m\ge0$.
 
 \head{Limit points below a translate.}
 If $x>0$ is fusible on mesh $d$, then $x+1-b_d$ is a limit.
-For limit $x$, rounding gives $x-b_d\in\F$, and adding one to
+For limit $x$, rounding gives $x-b_d\in\F$, and adding $1$ to
 any fusible number gives a limit. Otherwise let $y$ be the immediate
 predecessor of $x$. Then $x=y+g(y)$ and $g(y)$ is the weight of the final nonzero digit in the terminating binary expansion of $x$, by the isolated-point formula. Thus $b_d\le g(y)$,
 and $x+1-b_d$ is the included left endpoint of a prescribed interval
@@ -2230,7 +2230,7 @@ For fusible states $x,y$ write
 \]
 The arrow records the order in which we reduce the problem. These
 implications compose. Nesting allows us to move down on the same mesh
-without changing $i$. From a limit we can increase $i$ by one, as in
+without changing $i$. From a limit we can increase $i$ by $1$, as in
 \eqref{one}. Such a move uses the order of the states. It need not be
 the actual transition of the digit test.
 
@@ -2262,7 +2262,7 @@ $i\ge K+2t+2$, there is a $j$ such that
 \]
 \end{lemma}
 \begin{proof}
-Induct on the certificate, varying all other data. The zero label
+Induct on the certificate, varying all other data. The label $0$
 leaves no target. In every other case the certificate gives a
 nonnegative point strictly below $x$, so $x>0$.
 
@@ -2291,7 +2291,7 @@ precision $v\ge K+d+2u+2$. For the first interval this follows from
 $v=i+m$. Apply induction with target $\eta$ at argument $u$. It
 increases precision by at least $2(F_\eta(u)-u)$. Replace $u$ by
 $F_\eta(u)$, which is at least $u$, so the norm still fits. The next
-mesh index is one smaller, and the same inequality holds for the
+mesh index decreases by $1$, and the same inequality holds for the
 updated argument. Summing the gains proves the claim.
 
 Finally let $\alpha$ be a limit. Choose $m=t+1$ and $p=r+m-k$.
@@ -2348,7 +2348,7 @@ successor by induction. At a limit $[\alpha]_t>0$ by the strict
 visiting property applied to $0$, so induction applies there too.
 \end{proof}
 
-Thus $F_{\tau_{n-1}}(3)$ is divisible by three, whereas $2^{h(n)+1}$
+Thus $F_{\tau_{n-1}}(3)$ is divisible by $3$, whereas $2^{h(n)+1}$
 is not. This proves the first chain in Theorem~\ref{main}.
 
 \head{Why the cut is exact.}
@@ -2379,16 +2379,16 @@ $j\ge i+\norm{\alpha}$.
 \end{lemma}
 \begin{proof}
 Every descent satisfies $\norm{\alpha}\le1+\norm{[\alpha]_v}$ for
-$v>0$. Indeed the last coefficient drops by at most one. When its
-last copy is replaced, its exponent either disappears at zero or
+$v>0$. Indeed the last coefficient drops by at most $1$. When its
+last copy is replaced, its exponent either disappears at $0$ or
 undergoes one descent, for which the same assertion holds by induction.
 
-Induct on the certificate. For zero use nesting. In all other cases
+Induct on the certificate. For $0$ use nesting. In all other cases
 go directly from $X$ to $X_1$ at precision $i+1$ by \eqref{one}.
 This uses only that the top is a limit. For a skip take its given
 $l$, for a successor take $l=k$, and for a limit take $l=k+1$ using
 the premise at $1$. In all cases \eqref{child} with index $r+1$ ends
-at $X_0$. The mesh index has risen by one and the label has lost at
+at $X_0$. The mesh index has risen by $1$ and the label has lost at
 most one unit of norm. Induction finishes the proof.
 \end{proof}
 
@@ -2396,8 +2396,8 @@ Fix $N\ge2$ and put $\alpha=\tau_{N-1}$ and $Y_d=N-b_d$.
 For $d>0$ the point $N-1-b_d$ has label $[\alpha]_d$ at precision
 $d$. For $N=2$ this is the finite label $d$ at $1-b_d$.
 For the next integer apply Lemma~\ref{lift} at that point with the
-identity copy of index $d$ and base zero. The lower endpoint
-$N-b_{d-1}$ is fusible on mesh $d-1$, and admits the zero label at
+identity copy of index $d$ and base $0$. The lower endpoint
+$N-b_{d-1}$ is fusible on mesh $d-1$, and admits the label $0$ at
 that precision since $h(N-b_{d-1})\ge d-1$. Exponentiation gives
 the required fundamental-sequence label for the next tower. Also
 $\norm{[\alpha]_d}=d$, by induction starting with $[\omega]_d=d$.
@@ -2434,7 +2434,7 @@ ordinal code, reserve and chain estimate see Sections~\ref{sec:largest}--\ref{se
 
 \section{A single ordinal successor and the small cases}\label{sec:single}
 We sharpen Theorem~\ref{th:adjintro} to include the small cases. Put $Q(x)=1/g(x)=2^{h(x)+1}$. We now hold the numerical
-argument fixed at two and vary the ordinal index.
+argument fixed at $2$ and vary the ordinal index.
 \begin{theorem}\label{adjacent}
 Let $n\ge4$ be an integer, $A=\tau_{n-2}$ and $k=h(n-1)$. Then
 \[
@@ -2445,12 +2445,12 @@ In particular $F_A(2)<Q(n)<F_{A+1}(2)$. At $n=3$ we have instead
  F_{\omega+1}(2)<h(3)<Q(3)<F_{\omega+2}(2).
 \]
 For every $n\ge3$, the least positive $t$ with
-$F_{\tau_{n-1}}(t)>Q(n)$ is two. At $n=2$ it is three.
+$F_{\tau_{n-1}}(t)>Q(n)$ is $2$. At $n=2$ it is $3$.
 \end{theorem}
 
 The central observation is a comparison between consecutive integers.
 For $n\ge3$ it gives $Q(n)<F_{\tau_{n-2}}(Q(n-1))$. For $n\ge4$ apply the bound
-at argument two to $n-1$ and the result follows from two iterations
+at argument $2$ to $n-1$ and the result follows from two iterations
 of the same function. The earlier diagonal inequalities now hold from
 $n=3$ onward, since $n-1\ge2$ and $n-2\le h(n-1)-1$ in this range.
 For the second comparison use $h(m)\ge2m$ by induction for integers
@@ -2458,12 +2458,12 @@ $m\ge0$.
 
 \head{A qualification.}
 Consecutive indices alone do not imply a cut in the ordinal order.
-Even finite indices can give arbitrarily large values at two.
+Even finite indices can give arbitrarily large values at $2$.
 The last subsection gives the precise comparison for indices
 with bounded coefficients.
 \subsection{Growth under a change of input}
 Hardy descent from $(\alpha,t)$ replaces $\alpha$ by $[\alpha]_t$,
-increasing $t$ by one at successors only. At zero the final argument is
+increasing $t$ by $1$ at successors only. At $0$ the final argument is
 $H_\alpha(t)$. We recall the identities
 \[
  F_\alpha(t)=H_{\omega^\alpha}(t),\qquad
@@ -2481,7 +2481,7 @@ $G(2)\ge8$, and $G(t+1)\ge2G(t)$ for $t\ge2$.
 \end{lemma}
 \begin{proof}
 We have $F_\omega(2)=F_2(2)=8$, since $F_1(x)=2x$ and $F_2(x)=x2^x$.
-For larger towers visit $\omega^\omega$ of norm one. More generally
+For larger towers visit $\omega^\omega$ of norm $1$. More generally
 $F_\beta(x)\ge2x$ for nonzero $\beta$ and $x\ge2$, by equality at
 $\beta=1$ and visitation of $\omega$ otherwise.
 
@@ -2524,9 +2524,9 @@ strictly decrease, with $\norm{r_j}\le i+j+1$.
 
 Use $D(r)=\omega^2(r+1)$. The first target $D(r_1)$ is at most
 $\omega^2\tau_N=\tau_N$, since $N\ge2$. Its norm is at most $i+4$.
-Indeed left multiplication adds two on the left of each finite exponent
+Indeed left multiplication adds $2$ on the left of each finite exponent
 and fixes each infinite exponent. A finite final coefficient increases
-by at most one. Thus the first target is either the initial ordinal or
+by at most $1$. Thus the first target is either the initial ordinal or
 is visited from input $i+5$. This argument also works for finite leading
 exponents, which is why it covers $N=2$.
 
@@ -2556,20 +2556,20 @@ For $A=\tau_{N-1}$ and $N\ge2$,
 Put $v=F_{A+1}(2)=G(G(2))\ge8$. Then $F_{A+2}(2)=G^v(v)$,
 which dominates $G(G(8))$ by monotonicity and $G(x)\ge x$.
 
-For $N=2$ the successive limit steps of the fast hierarchy at two are
+For $N=2$ the successive limit steps of the fast hierarchy at $2$ are
 \[
               \omega^\omega,\quad \omega^2,\quad \omega\cdot2,
               \quad\omega+2 .
 \]
 For $N\ge3$ we have $A>\omega$. The target $\omega^{A+\omega}$
-is strictly below $\omega^{\tau_N}$ and has norm one. Hence
+is strictly below $\omega^{\tau_N}$ and has norm $1$. Hence
 $F_{\tau_N}(2)\ge F_{A+\omega}(2)=F_{A+2}(2)$ by visitation and one
 limit step. Directly visiting $\omega^{A+2}$ would fail the strict
 norm test.
 \end{proof}
 
 It follows that $Q(n)<F_{\tau_{n-1}}(2)$ for all $n\ge3$. Every
-$F_\beta(1)$ equals two by induction, so this input is optimal. For
+$F_\beta(1)$ equals $2$ by induction, so this input is optimal. For
 $N\ge3$ we can now apply the same inequality at $N$ to get $Q(N)<G(2)$.
 Substitution into \eqref{carry} gives
 \[
@@ -2584,13 +2584,13 @@ $d+1$. For $u_i=2-2^{-i}$ a run starting at $i+1$ thus has maximum
 length $i+3$. Hence $h(u_i)=2i+2$, so $h(1)=2$ and $h(2)=1+h(2-2^{-3})=9$.
 Thus $F_\omega(2)=8<Q(2)=1024<F_\omega(3)=F_2^3(3)$. At $N=2$,
 \eqref{lower} gives $F_\omega(8)=F_{\omega+1}(2)<h(3)$, proving
-that the previous upper index really must change at three.
+that the previous upper index really must change at $3$.
 
 This completes Theorem~\ref{th:g}. Indeed for $n\ge3$ we have
 $n-2\le h(n-1)-1$, so \eqref{lower} bounds $F_{\eps}(n-2)$
-strictly below $h(n)$. The upper bound at input two is at most
+strictly below $h(n)$. The upper bound at input $2$ is at most
 $F_{\eps}(n-1)$. The monotonicity argument of Section~\ref{sec:diag}
-now gives the exact diagonal cut also at three.
+now gives the exact diagonal cut also at $3$.
 
 \begin{corollary}[Intermediate lower estimates]
 For $m\ge0$ and $i\ge2t\ge2$ we have
@@ -2600,11 +2600,11 @@ and $F_{\tau_m}(t)\le h(m+4)$ for $1\le t\le h(m+2)+2$.
 \end{corollary}
 \begin{proof}
 For $t\ge2$, apply the grid lower estimate at $N=m+2$
-and use $i\ge t+2$. At $t=1$ the left side is two.
+and use $i\ge t+2$. At $t=1$ the left side is $2$.
 For the first consequence use \eqref{wall}. For the second, $t=1$ is immediate. For $t\ge2$, $h(m+3)+1\ge 2h(m+2)+3\ge t+2$,
 so the grid lower estimate gives the result directly at $N=m+3$
 with the larger index $\tau_{m+2}$. Lemma~\ref{lem:visit}
-applies to $\omega^{\tau_m}$ since its norm is one.
+applies to $\omega^{\tau_m}$ since its norm is $1$.
 \end{proof}
 \subsection{Comparing inputs below the coefficient norm}
 For use with arbitrary indices we give a proof of strict monotonicity
@@ -2612,8 +2612,8 @@ in the numerical argument. In the earlier visiting argument the entire
 target had to have small coefficients. Here equal initial terms of the
 two normal forms can have arbitrarily large coefficients.
 
-Write $b\prec_s a$ for the following recursive comparison. Zero precedes
-every positive ordinal, and nothing precedes zero. For positive ordinals
+Write $b\prec_s a$ for the following recursive comparison. $0$ precedes
+every positive ordinal, and nothing precedes $0$. For positive ordinals
 $b=\omega^\beta c+w$ and $a=\omega^\alpha d+v$, with their leading
 terms separated, require one of the following.
 \begin{enumerate}
@@ -2644,7 +2644,7 @@ $\norm w\le s$ and $w<\omega^\alpha$.
 Consequently Hardy descent from $(a,t)$ visits $b$. For a limit $a$
 and $0<t<j$, $[a]_t\prec_t[a]_j$ by induction on the final exponent.
 A successor exponent gives coefficients $t<j$, and a limit exponent
-uses case 1 with coefficient one. Common prefixes use case 3.
+uses case 1 with coefficient $1$. Common prefixes use case 3.
 It follows by induction on $a$ that $H_a(t)<H_a(j)$. At a successor
 apply induction to the common predecessor. At a limit descend first
 from $[a]_j$ to $[a]_t$ with argument at least $j$, then apply induction
@@ -2667,13 +2667,13 @@ Then the following two equivalences hold.
 Indeed, for $\alpha<A$, the descent evaluating $F_A(k-1)$ visits
 $\omega^\alpha$ since its norm is less than $k-1$. Monotonicity then
 gives $F_\alpha(t)\le F_A(k-1)$, which also holds for $\alpha=A$.
-For $\alpha>A$, the target $\omega^{A+1}$ has norm one. It is either
+For $\alpha>A$, the target $\omega^{A+1}$ has norm $1$. It is either
 $\omega^\alpha$ itself or is visited from argument $t$. Hence
 $F_\alpha(t)\ge F_{A+1}(2)>Q(n)$. The latter argument needs only
 $t\ge2$, with no upper bound on $t$ or on the coefficients of $\alpha$.
 
 \head{Why restrict coefficients?}
-At input two, $F_m(2)\ge m+3$ for each finite $m$. Indeed
+At input $2$, $F_m(2)\ge m+3$ for each finite $m$. Indeed
 $F_{m+1}(2)=F_m(F_m(2))>F_m(2)$ by strict monotonicity. Taking
 $m=Q(n)$ therefore gives a finite index below $A$ for which
 $F_m(2)>Q(n)$. The bounded comparison cannot be promoted to an
@@ -2704,7 +2704,7 @@ The successor of $x$ has deficit in the unit ending at $N+1$ equal to
 \[
         (u_{N,i}-x)+(b_i-b_{h+1}).
 \]
-The first part is positive and on mesh $i$. The second has ones in all
+The first part is positive and on mesh $i$. The second has $1$s in all
 positions $i+1,\ldots,h+1$. Erase all but one of the first part's
 digits and place that digit at $i$. The nesting lemma permits the
 change, since in order each retained position can only increase.
@@ -2723,7 +2723,7 @@ For $N>0$, put $u=u_{N,i}$ and $\delta=g(u)$. We have
 $2\delta<b_i$ since $h(u)\ge h(N)+i>i$. The inputs $N-\delta$
 and $u+\delta$ are fusible and differ by $1-b_i+2\delta\in(0,1)$.
 Their fusion is $u_{N,i+1}$. The second input has height $h(u)+1$
-by the gap-halving law, so heights increase by at least two.
+by the gap-halving law, so heights increase by at least $2$.
 Equation \eqref{wall} now gives the switch, including equality.
 \end{proof}
 
@@ -2735,7 +2735,7 @@ there is a tie between $3/4$ and $1$.
 
 \head{Strict successors.}
 The fractional length of a dyadic is the exponent of its reduced
-denominator, with integers having length zero. For a fusible query $x$
+denominator, with integers having length $0$. For a fusible query $x$
 the answer has length exactly $h(x)+1$ since $x$ is on mesh $h(x)$
 and its successor adds a single finer bit. If a query on mesh $i$
 is absent, its strict successor equals its weak successor and hence
@@ -2766,23 +2766,23 @@ ordinal code of Section~\ref{sec:largest}.
 We recall the facts about fusible numbers used in the argument.
 The height theorem gives the first successor of $n$ as
 $n+2^{-h(n)-1}$. The digit description gives the following consequence.
-Write $n+1-x$ as a terminating sum of distinct negative powers of two,
+Write $n+1-x$ as a terminating sum of distinct negative powers of $2$,
 where $n<x\le n+1$. If the sum has at most $h(n)+1$ terms, then
-$x$ is fusible. Indeed, the deficit of the successor of $n$ has ones
+$x$ is fusible. Indeed, the deficit of the successor of $n$ has $1$s
 in the first $h(n)+1$ positions, and the digit comparison theorem
 allows one to delete final positions and move the retained positions
 to the right. Recall also Lemma~\ref{double}.
 \begin{proof}[Proof of Theorem~\ref{start}]
 If $k>h(n)+1$, the first step of the grid falls strictly inside the
 first gap. Conversely, for $k\le h(n)+1$ each point of $G_k$ in
-$(n,n+1]$ has a deficit with at most $k$ ones. Heights increase at
+$(n,n+1]$ has a deficit with at most $k$ $1$s. Heights increase at
 successive integers, so the same argument covers every later unit.
 The left endpoint $n$ is fusible by self-fusion. Since
 $h(n)+2\ge 2^{n+1}$ by induction, the desired threshold exists and
 satisfies the logarithmic bound.
 
 For $k=h(n)+2$ the only possible failure in the first unit has
-a deficit containing all $k$ ones. This is precisely the excluded first
+a deficit containing all $k$ $1$s. This is precisely the excluded first
 step. Every later unit is full, so $R(k)=n+1$.
 \end{proof}
 
@@ -2798,7 +2798,7 @@ k &0,1&2,3&4,\dots,10&11\\\hline
 R(k)&0&1&2&3
 \end{array}
 \]
-At precision eleven, $2+1/2048$ is the sole missing point above two.
+At precision $11$, $2+1/2048$ is the sole missing point above $2$.
 \subsection{The size of the threshold}
 Put $D(j)=F_{\eps}(j)$.
 \begin{theorem}\label{inverse}
@@ -2834,7 +2834,7 @@ why the bound improves sharply for ordinary input sizes. For instance
 $R(32)=3$.
 
 \section{Constructing shared fusion programs}\label{sec:sharing}
-Start with zero. A fusion gate takes two previously available values $u,v$, possibly the same, and stores
+Start with $0$. A fusion gate takes two previously available values $u,v$, possibly the same, and stores
 \[
                  u\fu v=(u+v+1)/2,\qquad |u-v|<1.
 \]
@@ -2872,13 +2872,13 @@ Let $a$ be available at unfolded height $h$. For every $i\ge h$, at most $i$ add
 \]
 \end{lemma}
 \begin{proof}
-Select a deepest leaf in the unfolding. Replace that one occurrence of zero by $1-b_{i-h}$, constructed in $i-h$ gates by successively fusing with zero. Copy just the $h$ gates on the path back to the root, reusing each unchanged sibling. The increase is halved at every step, giving the required increment $2^{-h}(1-b_{i-h})$.
+Select a deepest leaf in the unfolding. Replace that one occurrence of $0$ by $1-b_{i-h}$, constructed in $i-h$ gates by successively fusing with $0$. Copy just the $h$ gates on the path back to the root, reusing each unchanged sibling. The increase is halved at every step, giving the required increment $2^{-h}(1-b_{i-h})$.
 
 To check legality, consider a copied gate $u\fu v$ where $u$ is the changed input before replacement and has height $r$. Then $v$ has height at most $r$. Both old inputs are on mesh $r$, so $v+1-u\ge b_r$. The increase in $u$ is $b_r(1-b_{i-h})<b_r$. This preserves the strict inequality even if the old margin was exactly $b_r$. The other inequality is immediate. If $i=h$ we may simply keep $a$.
 \end{proof}
 
 For instance, take $a=3/4=0\fuse(0\fuse0)$, $h=2$ and $i=4$.
-Replace a deepest zero by $3/4$. The two recomputed ancestors are
+Replace a deepest leaf of value $0$ by $3/4$. The two recomputed ancestors are
 $0\fuse(3/4)=7/8$ and $0\fuse(7/8)=15/16$. This gives exactly
 $3/4+2^{-2}-2^{-4}$, and the other two leaves are unchanged.
 
@@ -2901,9 +2901,9 @@ since $0<L\le1/2$. This includes both endpoints of the suffix interval.
 
 \subsection{Reversing the digit test}
 
-We recall the facts about the scanner used here. In the unit ending at the integer $N+1$, read the one bits of the deficit from this endpoint in decreasing order of weight. An empty prefix starts at state $a=N$. A stored prefix has value $z$, last position $\ell$ (zero initially), and doubling count $c$ (zero initially). Unless exhausted, it points to a state $a$ on mesh $\ell-c$, where $c\le\ell$. When the next position is $j>\ell$, its weight at the state is $d=b_{j-c}$. We use a fixed maximum position $k$ throughout.
+We recall the facts about the scanner used here. In the unit ending at the integer $N+1$, read the set bits of the deficit from this endpoint in decreasing order of weight. An empty prefix starts at state $a=N$. A stored prefix has value $z$, last position $\ell$ ($0$ initially), and doubling count $c$ ($0$ initially). Unless exhausted, it points to a state $a$ on mesh $\ell-c$, where $c\le\ell$. When the next position is $j>\ell$, its weight at the state is $d=b_{j-c}$. We use a fixed maximum position $k$ throughout.
 
-The scanner keeps all earlier records. Each state is itself represented by a record in a lower unit or by zero. At a positive limit the transition appends the scaled bit to the state. At an isolated point it obtains the predecessor by following parent pointers through a carry and possibly appending one replacement bit. In either case there is at most one recursive append, in a lower unit. All requested positions are at most $k$. These are the append and carry properties proved in Section~\ref{sec:alg}.
+The scanner keeps all earlier records. Each state is itself represented by a record in a lower unit or by $0$. At a positive limit the transition appends the scaled bit to the state. At an isolated point it obtains the predecessor by following parent pointers through a carry and possibly appending one replacement bit. In either case there is at most one recursive append, in a lower unit. All requested positions are at most $k$. These are the append and carry properties proved in Section~\ref{sec:alg}.
 
 \head{Invariant.}
 Keep a program producing the values of the stored records. For a live record also keep the following rule, usable after any extension of the program. Given an available $a+1-D$ with $0\le D\le b_{\ell-c}$, we can produce
@@ -2922,11 +2922,11 @@ The new state is $a-L$ and the shift becomes $c+1$. Given $(a-L)+1-D$, we have $
 \]
 Prepare $C$ once when creating the record, using at most $i\le k$ gates. The old state $a$ remains available after the carry. Each use of the new rule costs just $1+\ell\le j$ gates at most, since $C$ is already stored.
 
-\head{Zero.}
-One final bit exhausts the record. Construct $1-d$ in $j-c$ gates by repeatedly fusing with zero. The old rule with suffix $d$ now gives $z-b_j$. No further rule is needed for this exhausted record.
+\head{State $0$.}
+One final bit exhausts the record. Construct $1-d$ in $j-c$ gates by repeatedly fusing with $0$. The old rule with suffix $d$ now gives $z-b_j$. No further rule is needed for this exhausted record.
 
 \subsection{Counting the gates}
-A new live record can be realized immediately. Self-fuse its new state twice and apply its rule with suffix zero. This costs at most $2+j$ gates in addition to the at most $k$ gates for preparing $C$. The zero case above costs at most $k+\ell$. Thus a common bound per new record is
+A new live record can be realized immediately. Self-fuse its new state twice and apply its rule with suffix $0$. This costs at most $2+j$ gates in addition to the at most $k$ gates for preparing $C$. The case of state $0$ above costs at most $k+\ell$. Thus a common bound per new record is
 \[
                          B=2+2k .
 \]
@@ -2951,7 +2951,7 @@ In addition to its value pointer, give each live record a linked list of prepare
 There are at most $k(k+1)$ noninteger records after the initial translation. Each uses $O(k+1)$ pointer operations, including the carry and its own newly emitted gates. Thus the construction uses $O(n+(k+1)^3)$ such operations, apart from input processing, on indices of $O(\log(n+k+2))$ bits. Even sequential access gives a polynomial in the input and explicit output lengths, since every output has at least $2n$ gates. This running-time argument is informal.
 
 \section{The largest output at a prescribed precision}\label{sec:frontier}
-Every gate increases the maximum by at most $1/2$. Achieving this increase requires fusing the current maximum with itself. But self-fusion merely adds $1/2$ and cannot increase the denominator beyond $2$ if we start at zero. How much distance must we sacrifice to attain a prescribed precision?
+Every gate increases the maximum by at most $1/2$. Achieving this increase requires fusing the current maximum with itself. But self-fusion merely adds $1/2$ and cannot increase the denominator beyond $2$ if we start at $0$. How much distance must we sacrifice to attain a prescribed precision?
 
 \begin{theorem}\label{extreme}
 Let $2\le k\le m$. Define $z_0=0$, $z_1=1/2$ and $z_{j+2}=z_{j+1}\fu z_j$. Then
@@ -2984,7 +2984,7 @@ Initially take $j=1$, so $A=0$ and $B=-1/2$. In general, $A-B=d_{j-1}\in[1/4,1/2
 
 If the two inputs are equal, retain $j$. The grid suffices since $j\ge1$. The new bounds are $A+1/2$ and $B+1/2$. The output is at most the former, and every old value is at most the latter since $A\le B+1/2$.
 
-If the inputs are different, their sum is at most $A+B$. Increase $j$ by one, which suffices for the division by two. The new bounds are
+If the inputs are different, their sum is at most $A+B$. Increase $j$ by $1$, which suffices for the division by $2$. The new bounds are
 \[
  C(m+1,j+1)=\frac{A+B+1}{2},\qquad C(m+1,j)-1/2=A.
 \]
@@ -3000,7 +3000,7 @@ For the converse, $z_j$ has precision exactly $j$. This holds for $j=0,1$. If $z
 \subsection{Minimum height and minimum size}
 Unfolding a program gives a tree, and any root-to-leaf path uses at most as many gates as the program. Conversely, a short tree may require more gates than its height, even with unrestricted sharing.
 
-The proof above gives $x\le C(\sigma(x),\nu(x))$ also at precisions zero and one. The closed form implies
+The proof above gives $x\le C(\sigma(x),\nu(x))$ also at precisions $0$ and $1$. The closed form implies
 \[
        6x+\nu(x)\le 3\sigma(x)+2,
 \]
@@ -3016,7 +3016,7 @@ Take $k=6r+2$ and $m=8r+2$ in Theorem~\ref{extreme}. This gives the gate count a
 \head{An exact algorithm for individual inputs.}
 The extremal formula need not identify the shortest program for a given $x$. Our Lean function \decl{lean/Results/Shortest.lean}{140}{ENX.Sharing.shortest} first checks membership, then tries successive budgets through the proved cubic-overhead bound. It skips budgets violating the precision, magnitude or linear inequality above. Within a budget it enumerates unordered input pairs with repetition, keeping only strictly increasing outputs at most $x$. With $n$ gates left after producing $y$, the branch must have $2x\le2y+n$.
 
-To see completeness, fix any successful program within the budget. Starting at zero, repeatedly choose its least stored value above the current maximum until reaching $x$. Both inputs producing that value are strictly smaller by legality, so they are already available. Every selection consumes at least one remaining register of the original program. Each increase is at most $1/2$, so the pruning test succeeds along this branch. The first successful budget therefore gives a shortest program. This search may be expensive.
+To see completeness, fix any successful program within the budget. Starting at $0$, repeatedly choose its least stored value above the current maximum until reaching $x$. Both inputs producing that value are strictly smaller by legality, so they are already available. Every selection consumes at least one remaining register of the original program. Each increase is at most $1/2$, so the pruning test succeeds along this branch. The first successful budget therefore gives a shortest program. This search may be expensive.
 
 \section{Deleting a gate and translating an optimum}\label{sec:ray}
 Set $\sigma(x)=\infty$ if no program produces $x$. Given a rational
@@ -3038,7 +3038,7 @@ If $\sigma(x)=m<\infty$ and $3m<8x+3$, then
 
 \head{Why a hypothesis is needed.}
 Both $15/16$ and $15/16+1/2=23/16$ cost four gates.
-After $1/2,3/4$, fuse twice with zero to reach $7/8,15/16$.
+After $1/2,3/4$, fuse twice with $0$ to reach $7/8,15/16$.
 Alternatively, fuse $1/2$ with $3/4$ to reach $9/8$, then fuse $9/8$
 with $3/4$. Four gates are necessary since each gate can at most
 double the common denominator.
@@ -3084,7 +3084,7 @@ output by $-1/2$. Thus even if $x=t+1$ the shorter program succeeds.
 Self-fusion gives $\sigma(x+1/2)\le m+1$. If at most $m$ gates sufficed,
 then $8(x+1/2)>3m+1$ would give a program for $x$ with fewer than $m$
 gates by Lemma~\ref{peel}. This proves equality for one step. The
-quantity $8x+3-3m$ increases by one at each step, so induction applies.
+quantity $8x+3-3m$ increases by $1$ at each step, so induction applies.
 \end{proof}
 
 \section{A quadratic bound for the number of gates}\label{sec:quadratic}
@@ -3121,7 +3121,7 @@ We recall the parts of the digit compiler relevant to its cost.
 In the unit $[a,a+1)$ it starts with $a+1$ and subtracts the binary
 digits of the deficit one at a time. A record stores a link to its
 previous prefix and, separately, a link to the lower state for processing
-additional digits. An exhausted record has no lower state. Zero is
+additional digits. An exhausted record has no lower state. $0$ is
 represented by a distinguished record with no lower state. Each link
 to a lower state strictly decreases the integer endpoint of the unit.
 
@@ -3131,7 +3131,7 @@ record has $a+1$ links. No later record can have more. The shift counts previous
 offset in this unit. A lower call at shift $c$ reads position $j-c$
 for the incoming position $j$. The compiler
 also keeps a list of saved operands for the return path. Its length
-is bounded by the record's shift $c$. This holds initially with zero
+is bounded by the record's shift $c$. This holds initially with no
 operands. A limit step leaves both unchanged. An isolated step saves
 one operand and increments the shift. The invariant is retained on
 all previous prefixes, including the ones exposed during a carry.
@@ -3145,9 +3145,9 @@ the integer endpoint of $r$. If $C$ gates are emitted, then
 \]
 \end{lemma}
 \begin{proof}
-Induct on $f$. No append succeeds at zero fuel. The shift $c$ never
+Induct on $f$. No append succeeds when $f=0$. The shift $c$ never
 exceeds the last position, which is strictly less than $j$.
-If the lower state is zero the compiler needs at most $j-c$ gates
+If the lower state is $0$ the compiler needs at most $j-c$ gates
 to form $1-2^{-(j-c)}$ and at most $c$ return gates.
 Here $L(r)=1$ and $L(b)=0$.
 
@@ -3247,8 +3247,8 @@ $O(k+1)$ bits, regardless of the original integer part or budget.
 For a rational $x$ in lowest terms put $k=\lfloor\log_2\operatorname{den}(x)\rfloor$.
 A witness consists of a list of at most $4A(k)$ gates and a nonnegative
 binary integer $d$. Reject if the list length plus $d$ exceeds $B$.
-Replay the list from zero, checking both addresses and strict legality
-at each gate. If $y$ is the last value (zero for an empty list), accept
+Replay the list from $0$, checking both addresses and strict legality
+at each gate. If $y$ is the last value ($0$ for an empty list), accept
 exactly when $y+d/2=x$.
 
 Acceptance is sound by $d$ self-fusions. Conversely every obtainable
@@ -3330,14 +3330,14 @@ faster. The lower bound here concerns membership and weak successor.
 
 A record for $z>0$ represents $z=h-D$ with $h=\lceil z\rceil$.
 It stores the last occupied position $\ell$ in the finite binary
-expansion of $D$ (zero for $D=0$), a pointer to the preceding prefix,
+expansion of $D$ ($0$ for $D=0$), a pointer to the preceding prefix,
 a shift $c$, and either an exhaustion mark or a pointer to a lower
-state $a$. Zero has its own record. The record for an integer $h>0$
+state $a$. $0$ has its own record. The record for an integer $h>0$
 points to the record for $h-1$. All old records remain accessible.
 
 A live record is one with a state pointer. A bit at position $j$
 has value $2^{-j}$. An append at position $j>\ell$ tries to replace $z$ by $z-2^{-j}$.
-An exhausted record rejects. A pointer to zero allows the append and
+An exhausted record rejects. A pointer to $0$ allows the append and
 produces an exhausted record. If $a>0$ and its record is live, we
 recurse at $a$ with position $j-c$. Otherwise $a>0$ is exhausted and
 we carry in its deficit. In either recursive case the upper endpoint
@@ -3346,7 +3346,7 @@ the lower record's last position $d$ satisfies $d\le\ell-c$ when $a>0$.
 Indeed $a$ lies on the mesh of spacing $2^{-(\ell-c)}$.
 
 Carrying adds the last occupied bit to the deficit of $a$. Follow
-parent pointers to drop the terminal run of ones, then append a one
+parent pointers to drop the terminal run of $1$s, then append the digit $1$
 at the first missing position to their left. If the run extends to
 the binary point, the result is the next smaller integer, whose
 record is already available.
@@ -3360,7 +3360,7 @@ $p=0$ if it returns an existing integer record. Then
 \]
 \end{lemma}
 \begin{proof}
-At position zero there is one lookup and the carry ends. At a missing
+At position $0$ there is one lookup and the carry ends. At a missing
 positive position the carry makes one lookup and requests that position.
 Otherwise it follows one parent pointer and continues one place to the
 left. These three rules prove the identity by induction.
@@ -3378,20 +3378,20 @@ Initialization and the $k$ decisions thus cost in all at most
 \]
 
 \parthead{Example}
-At $a=9/8$ the deficit from two is $.111$ in binary. The carry
-visits positions $3,2,1,0$ and returns the record for one. At $a=7/8$
-the deficit from one is $.001$. The carry visits positions $3,2$
+At $a=9/8$ the deficit from $2$ is $.111$ in binary. The carry
+visits positions $3,2,1,0$ and returns the record for $1$. At $a=7/8$
+the deficit from $1$ is $.001$. The carry visits positions $3,2$
 and requests an append at position $2$. Both cases give $v+p=4$.
 
 \subsection{Inputs that force long chains}
 
 Set $n=k-1$. For $t_k=n+2^{-k}$ the denominator is exactly $2^k$,
 so the shortcut for $k\le n$ does not apply. The deficit from $k$ is
-$.11\ldots1$ with $k$ ones. The test starts at $k$ with $k$ live
-links down to zero. A link into zero counts as a link.
+$.11\ldots1$ with $k$ $1$s. The test starts at $k$ with $k$ live
+links down to $0$. A link into $0$ counts as a link.
 
 A successful append loses at most one link in this chain. If the
-child is zero or exhausted, the old chain has length one. Otherwise
+child is $0$ or exhausted, the old chain has length $1$. Otherwise
 the first link is retained and we apply the assertion recursively to
 the child. Moreover an append on a chain of length $L$ creates at least
 $L$ rows. It writes one at the root and must recurse on the remaining
@@ -3411,7 +3411,7 @@ Each new row costs at least one unit of the first count.
 
 \parthead{Sequential cost}
 Write $w$ for the sum of the binary lengths of the numerator magnitude
-and positive denominator, counting zero as one bit. For a path of $k$
+and positive denominator, counting $0$ as one bit. For a path of $k$
 places put $W=2(w+k+2)$, taking $k=0$ for a shortcut. The charge is
 \[
              16C+32W(W+E+1),
@@ -3465,7 +3465,7 @@ This assertion includes $k=0$, when the initial record is live.
 For $a\in\F$ let $h(a)$ be its maximum representation height.
 We use the following established results from the height and gap theorems.
 The outgoing gap has length $2^{-h(a)-1}$ and $a$ lies on the
-$2^{-h(a)}$ grid. Passing to the successor raises $h$ by one.
+$2^{-h(a)}$ grid. Passing to the successor raises $h$ by $1$.
 For an integer $n\ge0$, every fusible $a>n$ has $h(a)>h(n)$.
 These are the gap theorem, its halving property and uniqueness
 of the largest gap on the tail.
@@ -3563,20 +3563,20 @@ prove the fifth-degree lower bound in Section~\ref{sec:work} now take the shortc
 \parthead{A carry in one lookup}
 A row stores the last position $d$ in a binary deficit and the
 address of its parent, the prefix with that bit removed. At an
-integer the last position is zero and the parent is the preceding
-integer. The carry at position zero returns the parent. At positive
+integer the last position is $0$ and the parent is the preceding
+integer. The carry at position $0$ returns the parent. At positive
 position $j$ different from $d$, it requests an append at $j$ in
 the present row. If $j=d>0$, it continues at the parent at $j-1$.
 Store the result for $j=d$ alongside each row. To fill a new entry
 we need only the parent and possibly its saved result. All old
 entries remain valid because all parent pointers point backwards.
-The zero sentinel has parent zero. A stored result is either an
+The sentinel for $0$ has parent $0$. A stored result is either an
 address or an address together with a position.
 
 \subsection{What the cost theorem measures}\label{sec:cached}
 The input length $w$ is the sum of the binary lengths of the
 numerator magnitude and the positive denominator, allowing
-unreduced fractions and counting one bit for zero. Take $N=w$
+unreduced fractions and counting one bit for $0$. Take $N=w$
 for membership and dyadic weak queries. For either successor in
 general add the length of the reduced answer to $w$ to obtain $N$.
 The scanner uses $k\le N$ places. A shortcut has $k=0$.
@@ -3628,7 +3628,7 @@ explicit charges in the formalization. In particular the lower
 bounds apply to these choices of charges.
 \topic{Two different improvements}
 Write $\ell(k)=\lfloor\log_2 k\rfloor$ with $\ell(0)=0$. Let $d(k)$
-count iterations of $\ell$ until reaching at most one. The first
+count iterations of $\ell$ until reaching at most $1$. The first
 cached scanner skips a nonnegative dyadic membership or weak query
 of precision $k$ if its integer part is at least $\ell(k)$.
 \decl{lean/Results/Star.lean}{59}{Star.cached} uses $\min(\ell(k),d(k)+3)$. The key height estimate is
@@ -3714,7 +3714,7 @@ for the membership problem itself. The separate theorem
 each actual scan path. The price observer may use the final path length
 because it does not participate in any branching decision.
 
-\subsection{Replacing both reductions gives exponent two}\label{sec:binarygcd}
+\subsection{Replacing both reductions gives exponent \texorpdfstring{$2$}{2}}\label{sec:binarygcd}
 The cubic cost above comes from dividing at full width in every
 Euclidean round. The program \decl{lean/Results/NearCost.lean}{71}{Quick.run} changes the reduction of
 the input and the reduction of the final answer. It still accepts an
@@ -3723,10 +3723,10 @@ saved jumps and the iterated pretest described above.
 
 \topic{Dividing only at the end}
 For two positive integers $a,b$ of at most $u$ bits each, remove a
-factor of two from both when possible and restore it in the answer.
+factor of $2$ from both when possible and restore it in the answer.
 If exactly one is even, halve it. Otherwise replace the larger by
-half the difference, allowing zero for a tie. The gcd is preserved
-up to the recorded factor, since an odd operand is coprime to two.
+half the difference, allowing $0$ for a tie. The gcd is preserved
+up to the recorded factor, since an odd operand is coprime to $2$.
 Each round at least halves $ab<2^{2u}$. After at most $2u$ rounds
 one operand vanishes. Reserving two $u$-bit subtractors per round and
 two divisions by the resulting gcd costs at most
@@ -3747,7 +3747,7 @@ give
 The second bound uses the budgets of the preceding section. Neither the final
 depth nor the price bound is needed to choose the next digit.
 
-\topic{Meaning of exponent two}
+\topic{Meaning of exponent \texorpdfstring{$2$}{2}}
 Let $Q_m(N)$ denote the worst price under the budget used for $P_m$.
 For each integer $p\ge1$, for all sufficiently large $N$,
 \[
@@ -3757,10 +3757,10 @@ The lower estimate uses the wide conversion charge. For the upper one,
 put $j=\ell(N+1)$. A fixed polynomial in $j+1$ is eventually at most
 $2^j$. Indeed, $(j+1)^b\le b^b2^j$ for $b\ge1$ by dividing $j$ by $b$.
 Apply this with one extra power to absorb any constant.
-This proves exponent two, leaving room for logarithmic factors.
+This proves exponent $2$, leaving room for logarithmic factors.
 
 \topic{The same inputs}
-For the Fibonacci examples with $n=3i$, the denominator is odd and greater than one.
+For the Fibonacci examples with $n=3i$, the denominator is odd and greater than $1$.
 Membership skips the scan and both successors use two places.
 Thus the new price is quadratic in input length on this subsequence,
 where the old price is cubic. The larger control allowance makes the
@@ -3778,7 +3778,7 @@ successor. In each case the price is at least
 \]
 This is \decl{lean/Results/LogFloor.lean}{155}{Quick.superquadratic}. Together with the upper estimate for $P$, the upper and
 lower estimates differ by at most a constant times $(4+d(N+1))^2$.
-The exponent is two even though the ratio to $N^2$ is unbounded.
+The exponent is $2$ even though the ratio to $N^2$ is unbounded.
 
 \topic{A witness for every budget}
 Put $j=\lfloor N/16\rfloor$, $k=2j+3$ and
@@ -3851,7 +3851,7 @@ For every $N\ge48$,
 \]
 \end{theorem}
 The upper estimate in Lean also covers negative arguments, where the
-floor converted to a natural number is zero. The preceding construction gives the lower
+floor converted to a natural number is $0$. The preceding construction gives the lower
 estimate on the smaller open interval $(1,2)$, even when restricted
 to reduced fusible inputs.
 
@@ -4044,7 +4044,7 @@ The accompanying Python file \source{python/FusibleDigits.py}{\id{FusibleDigits.
 the prefix algorithm and includes a finite check against a separate
 enumeration by legal fusions. For each height $k=1,\ldots,12$
 the check compares the weak successors at all points of mesh
-$2^{-k}$ from zero through $k/2$ with those obtained from trees
+$2^{-k}$ from $0$ through $k/2$ with those obtained from trees
 of height at most $k$. This comparison is justified by rounding
 and Theorem~\ref{th:h}. All 45,069 comparisons agree. The extended checks also test the
 ordinal codes on 38,422 tree values and strict successors on
