@@ -1,6 +1,6 @@
 # From the papers to Lean
 
-Numbering follows the [combined manuscript](../papers/On-several-questions-concerning-fusible-numbers.pdf). The [standalone paper](../papers/Every-fusible-number-is-meek.pdf) covers the prescribed split and meekness. Read [TreeSpec.lean](../lean/Pilot/TreeSpec.lean) first to compare the formal statement to the mathematical question. It imports only Lean's initial library.
+For the current [On Fusible Numbers](../papers/On-Fusible-Numbers.pdf), see Section 29 and the [December 13 additions](#december-13-additions) below. Numbering in the first table follows the earlier [combined manuscript](../papers/On-several-questions-concerning-fusible-numbers.pdf). The [standalone paper](../papers/Every-fusible-number-is-meek.pdf) covers the prescribed split and meekness. Read [TreeSpec.lean](../lean/Pilot/TreeSpec.lean) first to compare the formal statement to the mathematical question. It imports only Lean's initial library.
 
 | Result | Lean declarations and sources |
 | --- | --- |

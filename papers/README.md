@@ -1,6 +1,8 @@
 # Papers and supplements
 
-The [combined paper](On-several-questions-concerning-fusible-numbers.pdf) gives the main arguments. The [standalone paper](Every-fusible-number-is-meek.pdf) focuses on the first theorem. The verification paragraph in the combined paper describes the earlier state of the project. The [theorem index](../docs/theorems.md) records the subsequent formalizations.
+The current draft is [On Fusible Numbers](On-Fusible-Numbers.pdf) ([LaTeX](On-Fusible-Numbers.tex)). Section 29 links directly to the Lean proofs.
+
+The earlier [combined paper](On-several-questions-concerning-fusible-numbers.pdf) gives the main arguments. The [standalone paper](Every-fusible-number-is-meek.pdf) focuses on the first theorem. The verification paragraph in the combined paper describes the earlier state of the project. The [theorem index](../docs/theorems.md) records the subsequent formalizations.
 
 ## Inverse gaps
 

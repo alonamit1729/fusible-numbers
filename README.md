@@ -2,14 +2,20 @@
 
 A fusible number is the value of a finite tree whose leaves are zero. Each fork takes two values $a,b$ with $|a-b|<1$ and returns $(a+b+1)/2$. The papers below prove that every fusible number is meek, resolving Conjecture 7.1 of Erickson, Nivasch and Xu in [*Fusible numbers and Peano Arithmetic*](https://arxiv.org/abs/2003.14342).
 
-## Papers
+## Current paper
+
+**[On Fusible Numbers](papers/On-Fusible-Numbers.pdf)** by Alon Amit and GPT-6.3 Astra · [LaTeX](papers/On-Fusible-Numbers.tex)
+
+The December 14 draft collects the results on meekness, gaps, tree heights, ordinals, shared programs and binary algorithms. Section 29 links to the verified sources at [039676a](https://github.com/alonamit1729/fusible-numbers/tree/039676a5812ac8a3c85c63053739a80f6f3dbbba). The audit covers [1,011 named declarations](lean/final-index.tsv).
+
+## Earlier papers
 
 | Manuscript by Alon Amit and ChatGPT | Files |
 | --- | --- |
 | *On several questions of Erickson, Nivasch and Xu concerning fusible numbers* · Heights, order types, gaps and algorithms | [PDF](papers/On-several-questions-concerning-fusible-numbers.pdf) · [LaTeX](papers/On-several-questions-concerning-fusible-numbers.tex) |
 | *Every fusible number is meek* · Self-contained proof of Conjecture 7.1 | [PDF](papers/Every-fusible-number-is-meek.pdf) · [LaTeX](papers/Every-fusible-number-is-meek.tex) |
 
-These are working manuscripts. The [supplements](papers/README.md) and [Lean results](docs/theorems.md) extend the combined paper. In particular, the [diagonal cut](papers/supplements/ENX-diagonal-cut.pdf) answers the integer-shift question in Section 17. The [single-successor bound](papers/supplements/ENX-single-successor.pdf) narrows the interval further.
+These are working manuscripts. The [supplements](papers/README.md) and [Lean results](docs/theorems.md) extend the earlier combined paper. In particular, the [diagonal cut](papers/supplements/ENX-diagonal-cut.pdf) answers the integer-shift question in Section 17. The [single-successor bound](papers/supplements/ENX-single-successor.pdf) narrows the interval further.
 
 ## Reproduce the proofs
 
