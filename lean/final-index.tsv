@@ -1,0 +1,1012 @@
+Lean name	Audit.lean line	verification.txt axiom line	Transitive axioms
+ENX.Binary.Stein.cancel	1867	3953	propext, Quot.sound
+ENX.Binary.Stein.exact_cost	1933	4141	propext, Classical.choice, Quot.sound
+ENX.Binary.Stein.loop_ok	1871	3960	propext, Classical.choice, Quot.sound
+ENX.Binary.Stein.reduce_ok	1873	3965	propext, Classical.choice, Quot.sound
+ENX.Binary.Stein.round_count	1931	4138	propext, Quot.sound
+ENX.Binary.Stein.step_ok	1869	3957	propext, Classical.choice, Quot.sound
+ENX.Binary.area_le	1184	2554	propext, Quot.sound
+ENX.Binary.compare_sub	646	1541	propext, Classical.choice, Quot.sound
+ENX.Binary.div_spec	648	1545	propext, Classical.choice, Quot.sound
+ENX.Binary.divide_ok	650	1549	propext, Classical.choice, Quot.sound
+ENX.Binary.euclid_le	652	1552	propext, Classical.choice, Quot.sound
+ENX.Binary.euclid_ok	656	1557	propext, Classical.choice, Quot.sound
+ENX.Binary.half_two	654	1554	propext, Quot.sound
+ENX.Binary.plus_ok	1182	2552	propext, Classical.choice, Quot.sound
+ENX.Binary.reduce_ok	658	1562	propext, Classical.choice, Quot.sound
+ENX.Binary.sub_spec	644	1537	propext, Classical.choice, Quot.sound
+ENX.Binary.times_ok	1186	2557	propext, Classical.choice, Quot.sound
+ENX.Cuts.Chart.tail	355	1033	propext, Classical.choice, Quot.sound
+ENX.Cuts.Code.above	351	1029	propext, Classical.choice, Quot.sound
+ENX.Cuts.Code.difference	352	1030	propext, Classical.choice, Quot.sound
+ENX.Cuts.Code.irrefl	354	1032	propext, Classical.choice, Quot.sound
+ENX.Cuts.Code.plus_fits	349	1027	propext, Classical.choice, Quot.sound
+ENX.Cuts.Code.translate	350	1028	propext, Classical.choice, Quot.sound
+ENX.Cuts.Code.trichotomy	353	1031	propext, Classical.choice, Quot.sound
+ENX.Cuts.Table.compare	427	1129	propext, Classical.choice, Quot.sound
+ENX.Cuts.Table.transport	428	1130	propext, Classical.choice, Quot.sound
+ENX.Cuts.Table.unpack	426	1128	propext, Classical.choice, Quot.sound
+ENX.Cuts.Table.valid	425	1127	propext, Classical.choice, Quot.sound
+ENX.Cuts.assemble	358	1036	propext, Classical.choice, Quot.sound
+ENX.Cuts.charts	359	1037	propext, Classical.choice, Quot.sound
+ENX.Cuts.exact_cut	361	1039	propext, Classical.choice, Quot.sound
+ENX.Cuts.final_segment	360	1038	propext, Classical.choice, Quot.sound
+ENX.Cuts.integer_cut	430	1132	propext, Classical.choice, Quot.sound
+ENX.Cuts.piece_exists	356	1034	propext, Classical.choice, Quot.sound
+ENX.Cuts.piece_order	357	1035	propext, Classical.choice, Quot.sound
+ENX.Cuts.tables	429	1131	propext, Classical.choice, Quot.sound
+ENX.Mesh.both_ends	1502	3116	propext, Classical.choice, Quot.sound
+ENX.Mesh.capacity	1490	3097	propext, Classical.choice, Quot.sound
+ENX.Mesh.cutoff_le	1763	3679	propext, Quot.sound
+ENX.Mesh.cutoff_ok	1761	3677	propext, Classical.choice, Quot.sound
+ENX.Mesh.depth_iff	1751	3667	propext, Classical.choice, Quot.sound
+ENX.Mesh.depth_le	1755	3671	propext, Classical.choice, Quot.sound
+ENX.Mesh.depth_mono	1753	3669	propext, Classical.choice, Quot.sound
+ENX.Mesh.exact_tail	1496	3104	propext, Classical.choice, Quot.sound
+ENX.Mesh.first_step	1482	3089	propext, Classical.choice, Quot.sound
+ENX.Mesh.full_iff	1486	3093	propext, Classical.choice, Quot.sound
+ENX.Mesh.inverse_band	1498	3107	propext, Classical.choice, Quot.sound
+ENX.Mesh.ladder_ge	1749	3665	propext, Quot.sound
+ENX.Mesh.later	1484	3091	propext, Classical.choice, Quot.sound
+ENX.Mesh.one_hole	1500	3112	propext, Classical.choice, Quot.sound
+ENX.Mesh.raised	1757	3673	propext, Classical.choice, Quot.sound
+ENX.Mesh.reservoir	1759	3675	propext, Classical.choice, Quot.sound
+ENX.Mesh.seek_spec	1488	3095	propext, Classical.choice, Quot.sound
+ENX.Mesh.shrink	1747	3663	propext, Quot.sound
+ENX.Mesh.start_iff	1492	3099	propext, Classical.choice, Quot.sound
+ENX.Mesh.start_le	1494	3101	propext, Classical.choice, Quot.sound
+ENX.Mesh.strict_cut	1765	3681	propext, Classical.choice, Quot.sound
+ENX.Mesh.translate_iff	1504	3120	propext, Classical.choice, Quot.sound
+ENX.Ord.F_limit	397	1084	propext, Classical.choice, Quot.sound
+ENX.Ord.F_successor	396	1083	propext, Classical.choice, Quot.sound
+ENX.Ord.F_two	398	1085	propext, Classical.choice, Quot.sound
+ENX.Ord.F_zero	395	1082	propext, Classical.choice, Quot.sound
+ENX.Ord.H_ge	389	1076	propext, Classical.choice, Quot.sound
+ENX.Ord.H_mono	399	1086	propext, Classical.choice, Quot.sound
+ENX.Ord.H_step	387	1074	propext, Classical.choice, Quot.sound
+ENX.Ord.H_strict	1448	3036	propext, Classical.choice, Quot.sound
+ENX.Ord.H_zero	388	1075	propext, Classical.choice, Quot.sound
+ENX.Ord.Near.lt	1438	3023	none
+ENX.Ord.Trace.sound	390	1077	propext, Classical.choice, Quot.sound
+ENX.Ord.accessible	381	1068	propext, Classical.choice, Quot.sound
+ENX.Ord.charge	412	1099	propext, Classical.choice, Quot.sound
+ENX.Ord.compare_fast	1452	3041	propext, Classical.choice, Quot.sound
+ENX.Ord.copies	394	1081	propext, Classical.choice, Quot.sound
+ENX.Ord.double_input	1408	2971	propext, Classical.choice, Quot.sound
+ENX.Ord.down_sub	383	1070	propext, Classical.choice, Quot.sound
+ENX.Ord.fast_eq	435	1137	propext, Classical.choice, Quot.sound
+ENX.Ord.fast_limit	434	1136	propext, Classical.choice, Quot.sound
+ENX.Ord.fast_mono	1450	3038	propext, Classical.choice, Quot.sound
+ENX.Ord.fast_multiple	1380	2931	propext, Classical.choice, Quot.sound
+ENX.Ord.fast_one_arg	1402	2964	propext, Classical.choice, Quot.sound
+ENX.Ord.fast_succ	433	1135	propext, Classical.choice, Quot.sound
+ENX.Ord.fast_zero	431	1133	propext, Classical.choice, Quot.sound
+ENX.Ord.finite_large	1454	3043	propext, Classical.choice, Quot.sound
+ENX.Ord.inc_pred	384	1071	propext
+ENX.Ord.iter_two_le	1422	2990	propext, Classical.choice, Quot.sound
+ENX.Ord.near_down	1446	3034	propext, Quot.sound
+ENX.Ord.near_small	1440	3025	propext, Quot.sound
+ENX.Ord.near_step	1442	3028	propext, Classical.choice, Quot.sound
+ENX.Ord.near_visit	1444	3031	propext, Classical.choice, Quot.sound
+ENX.Ord.no_skip	386	1073	propext, Classical.choice, Quot.sound
+ENX.Ord.pad_ok	407	1094	propext, Quot.sound
+ENX.Ord.reserve_cmp	410	1097	propext, Quot.sound
+ENX.Ord.reserve_norm	409	1096	propext, Quot.sound
+ENX.Ord.reserve_ok	408	1095	propext, Quot.sound
+ENX.Ord.reserve_value	411	1098	propext, Classical.choice, Quot.sound
+ENX.Ord.retain	1386	2941	propext, Quot.sound
+ENX.Ord.skip	385	1072	propext, Classical.choice, Quot.sound
+ENX.Ord.succ_spec	432	1134	propext, Quot.sound
+ENX.Ord.succ_tower_norm	1456	3045	propext, Quot.sound
+ENX.Ord.suffix	393	1080	propext, Classical.choice, Quot.sound
+ENX.Ord.tower_arg	1404	2966	propext, Classical.choice, Quot.sound
+ENX.Ord.tower_child_norm	1388	2943	propext, Quot.sound
+ENX.Ord.tower_double	1410	2974	propext, Classical.choice, Quot.sound
+ENX.Ord.tower_floor	1412	2976	propext, Classical.choice, Quot.sound
+ENX.Ord.tower_jump	1424	2994	propext, Classical.choice, Quot.sound
+ENX.Ord.tower_mono	400	1087	propext, Classical.choice, Quot.sound
+ENX.Ord.tower_nonzero	1418	2985	propext
+ENX.Ord.trans	379	1066	propext, Classical.choice, Quot.sound
+ENX.Ord.tri	380	1067	propext, Classical.choice, Quot.sound
+ENX.Ord.twice	1406	2968	propext, Classical.choice, Quot.sound
+ENX.Ord.two_steps	1420	2987	propext, Classical.choice, Quot.sound
+ENX.Ord.visit	391	1078	propext, Classical.choice, Quot.sound
+ENX.Ord.visit_value	392	1079	propext, Classical.choice, Quot.sound
+ENX.Ord.wf	382	1069	propext, Classical.choice, Quot.sound
+ENX.Pay.child	522	1302	none
+ENX.Pay.lower	514	1289	propext, Classical.choice, Quot.sound
+ENX.Pay.normal	518	1296	none
+ENX.Pay.phase	524	1304	none
+ENX.Pay.restart	526	1307	none
+ENX.Pay.sequence	516	1293	propext, Classical.choice, Quot.sound
+ENX.Pay.small	520	1299	propext, Quot.sound
+ENX.Rank.State.advance	401	1088	propext, Classical.choice, Quot.sound
+ENX.Rank.decreasing	403	1090	propext, Classical.choice, Quot.sound
+ENX.Rank.extend_ok	404	1091	propext, Classical.choice, Quot.sound
+ENX.Rank.half	406	1093	propext, Classical.choice, Quot.sound
+ENX.Rank.profile	405	1092	propext, Classical.choice, Quot.sound
+ENX.Rank.sound	402	1089	propext, Classical.choice, Quot.sound
+ENX.Recursive.Eval.correct	498	1265	propext, Classical.choice, Quot.sound
+ENX.Recursive.Width.unique	486	1244	propext, Classical.choice, Quot.sound
+ENX.Recursive.commute	494	1256	propext, Classical.choice, Quot.sound
+ENX.Recursive.corrected	496	1263	propext, Classical.choice, Quot.sound
+ENX.Recursive.fixed_eq	490	1251	propext, Classical.choice, Quot.sound
+ENX.Recursive.recursive_iff	502	1270	propext, Classical.choice, Quot.sound
+ENX.Recursive.small	488	1247	propext, Classical.choice, Quot.sound
+ENX.Recursive.stays	492	1253	propext, Classical.choice, Quot.sound
+ENX.Recursive.total	500	1267	propext, Classical.choice, Quot.sound
+ENX.Scan.Fibres.count	1829	3850	propext, Classical.choice, Quot.sound
+ENX.Scan.Fibres.even	1831	3852	propext, Classical.choice, Quot.sound
+ENX.Scan.Fibres.even_den	1833	3855	propext, Classical.choice, Quot.sound
+ENX.Scan.Fibres.exact_count	1837	3862	propext, Classical.choice, Quot.sound
+ENX.Scan.Fibres.index	1825	3841	propext, Classical.choice, Quot.sound
+ENX.Scan.Fibres.interior	1817	3831	propext, Classical.choice, Quot.sound
+ENX.Scan.Fibres.mesh_tick	1823	3838	propext, Classical.choice, Quot.sound
+ENX.Scan.Fibres.odd_den	1835	3858	propext, Classical.choice, Quot.sound
+ENX.Scan.Fibres.on_grid	1827	3845	propext, Classical.choice, Quot.sound
+ENX.Scan.Fibres.order	1819	3833	propext, Classical.choice, Quot.sound
+ENX.Scan.Fibres.scale	1821	3835	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Counted.algorithms	878	1999	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Counted.algorithms_quintic	1610	3357	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Counted.append_eq	856	1933	propext, Quot.sound
+ENX.Scan.Flat.Counted.execute_eq	876	1978	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Counted.fetch_eq	848	1911	propext, Quot.sound
+ENX.Scan.Flat.Counted.follow_eq	850	1915	propext, Quot.sound
+ENX.Scan.Flat.Counted.grid_eq	872	1968	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Counted.pack_eq	860	1939	propext, Quot.sound
+ENX.Scan.Flat.Counted.plan_eq	852	1924	propext, Quot.sound
+ENX.Scan.Flat.Counted.push_eq	854	1928	propext
+ENX.Scan.Flat.Counted.scan_eq	864	1953	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Counted.scan_spec	866	1959	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Counted.solve_eq	874	1971	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Counted.start_eq	858	1936	propext, Quot.sound
+ENX.Scan.Flat.Counted.stop_iff	868	1962	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Counted.strict_eq	870	1965	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Counted.tick_eq	862	1945	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Fast.algorithms	1668	3505	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Fast.bound_mono	1662	3471	propext
+ENX.Scan.Flat.Fast.choice_eq	1660	3469	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Fast.fallback_small	1656	3462	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Fast.grid_small	1654	3459	propext, Quot.sound
+ENX.Scan.Flat.Fast.majorant	1664	3477	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Fast.price	1666	3484	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Fast.skip_iff	1648	3450	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Fast.skip_mem	1650	3453	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Fast.spec	1658	3466	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Fast.strict_small	1652	3456	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Input.floor	676	1595	propext, Quot.sound
+ENX.Scan.Flat.Input.start	678	1598	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.algorithms	1714	3606	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.allowance_le	1726	3633	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.base_eq	1682	3525	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.bound_mono	1706	3568	propext
+ENX.Scan.Flat.Jump.cache_eq	1674	3514	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.calls_le	1722	3625	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.chase_fits	1716	3609	propext, Quot.sound
+ENX.Scan.Flat.Jump.choice_eq	1704	3566	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.cursor_eq	1690	3541	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.event_bound	1710	3578	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.frozen	1670	3508	propext, Quot.sound
+ENX.Scan.Flat.Jump.grid_eq	1700	3560	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.hop_eq	1672	3511	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.insert_eq	1680	3523	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.insert_growth	1724	3630	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.live_addr	1676	3517	propext, Quot.sound
+ENX.Scan.Flat.Jump.majorant	1708	3574	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.memo_fits	1718	3612	propext, Quot.sound
+ENX.Scan.Flat.Jump.plan_eq	1678	3520	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.price	1712	3585	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.solve_eq	1702	3563	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.stop_iff	1696	3554	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.strict_eq	1698	3557	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.tariff_mono	1692	3544	propext, Quot.sound
+ENX.Scan.Flat.Jump.tick_cost	1686	3534	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.tick_data	1684	3530	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.walk_cost	1694	3550	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.walk_eq	1688	3537	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Jump.walk_fits	1720	3622	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Packed.algorithms	1815	3828	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Packed.answers	1859	3904	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Packed.bound_mono	1809	3793	none
+ENX.Scan.Flat.Packed.fib_bounds	1841	3870	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Packed.fib_scale	1843	3872	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Packed.fib_step	1839	3865	none
+ENX.Scan.Flat.Packed.input_size	1851	3884	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Packed.live_width	1865	3951	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Packed.log_budget	1803	3783	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Packed.log_cube	1801	3781	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Packed.long_divisions	1849	3880	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Packed.majorant	1807	3791	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Packed.price	1813	3806	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Packed.ratio	1857	3901	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Packed.reduced	1847	3877	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Packed.reduction_floor	1853	3890	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Packed.remainder	1845	3875	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Packed.same	1811	3798	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Packed.sharp	1863	3929	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Packed.small_output	1861	3918	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Packed.storage	1799	3779	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Packed.visits	1805	3785	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Packed.witness	1855	3897	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.Compact.estimate	1975	4263	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.Compact.rows_le	1971	4250	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.Compact.sharp	1979	4282	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.Compact.upper	1977	4267	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.Compact.walk_cost	1973	4255	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.absorb	1909	4081	propext, Quot.sound
+ENX.Scan.Flat.Quick.algorithms	1905	4057	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.beats	1911	4083	propext, Quot.sound
+ENX.Scan.Flat.Quick.bound_mono	1889	3994	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.cert	1885	3990	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.choose_balance	1943	4167	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.compare_log	1965	4228	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.detailed	1901	4029	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.exponent	1921	4108	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.factor_mono	1887	3992	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.family	1963	4225	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.finish_balance	1937	4158	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.fits	1919	4093	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.floor_price	1917	4090	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.global_bound	1897	4015	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.grid_balance	1939	4161	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.grid_ok	1883	3987	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.grow	1947	4184	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.last_ok	1879	3981	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.live_width	1907	4079	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.local_events	1899	4020	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.long_price	1961	4213	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.majorant	1895	4012	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.near	1915	4087	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.no_quadratic	1969	4246	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.nonpower	1925	4116	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.odd_den	1923	4110	propext, Quot.sound
+ENX.Scan.Flat.Quick.overhead	1913	4085	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.pair_len	1957	4203	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.path	1959	4207	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.price	1903	4036	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.quadratic	1893	4004	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.read_ok	1877	3974	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.receipt	1945	4178	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.round_reserve	1935	4151	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.row_lower	1953	4199	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.second_floor	1955	4201	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.separation	1929	4135	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.short	1927	4120	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.signed_eq	1875	3969	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.strict_balance	1941	4164	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.strict_ok	1881	3984	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.suffix	1949	4191	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.superquadratic	1967	4237	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.ticks_mono	1951	4194	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Quick.visits	1891	3997	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Ref.extend	590	1422	propext, Quot.sound
+ENX.Scan.Flat.Star.algorithms	1797	3759	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Star.bound_mono	1789	3721	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Star.choice_eq	1787	3719	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Star.event_bound	1793	3731	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Star.fallback_small	1777	3699	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Star.grid_small	1775	3696	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Star.limit_mono	1767	3683	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Star.majorant	1791	3727	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Star.precheck_budget	1785	3716	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Star.price	1795	3738	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Star.rows_le	1781	3707	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Star.skip_iff	1769	3687	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Star.skip_mem	1771	3690	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Star.spec	1779	3703	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Star.strict_small	1773	3693	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Star.walk_cost	1783	3713	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.Ticket.correct	682	1603	propext
+ENX.Scan.Flat.Tracks.next	602	1449	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.addReads_le	636	1521	propext, Quot.sound
+ENX.Scan.Flat.add_ok	598	1439	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.addr_lt	664	1571	propext, Quot.sound
+ENX.Scan.Flat.all_queries	712	1672	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.allocated_meter	1618	3370	propext, Quot.sound
+ENX.Scan.Flat.allocation	630	1513	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.allocation_depth	1616	3367	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.answers	702	1645	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.arith_mono	718	1678	propext, Quot.sound
+ENX.Scan.Flat.arithmetic_le	686	1611	propext, Quot.sound
+ENX.Scan.Flat.askStrict_eq	684	1608	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.ask_spec	698	1634	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.bill_mono	720	1681	propext, Quot.sound
+ENX.Scan.Flat.binary_algorithms	734	1732	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.binary_quintic	1608	3337	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.bit_bound	728	1708	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.bit_quintic	1602	3313	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.chase_le	632	1516	propext, Quot.sound
+ENX.Scan.Flat.chase_ok	592	1425	propext
+ENX.Scan.Flat.cost_square	1596	3301	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.dec_ok	670	1582	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.degree_five	1604	3316	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.degree_six	730	1711	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.dense_input	1624	3387	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.dense_member	1630	3406	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.dense_path	1626	3392	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.dense_prefix	1620	3375	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.dense_price	1622	3380	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.drive_ok	674	1592	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.emit_ok	662	1569	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.fetch_ok	624	1501	propext, Quot.sound
+ENX.Scan.Flat.finish_ok	688	1616	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.flat_algorithms	618	1481	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.grid_eq	614	1473	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.grid_ticket	694	1627	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.halt	612	1471	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.hops_eq	606	1457	propext
+ENX.Scan.Flat.init_ok	600	1443	propext, Quot.sound
+ENX.Scan.Flat.integer_test	692	1623	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.last_query	1316	2815	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.lengths	704	1648	propext
+ENX.Scan.Flat.link_drop	1612	3360	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.log_le	1644	3442	propext
+ENX.Scan.Flat.membership_answer	700	1636	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.meter_eq	608	1460	propext
+ENX.Scan.Flat.next_eq	616	1475	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.order_ok	594	1429	propext
+ENX.Scan.Flat.output_bounds	620	1495	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.parse_ok	708	1659	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.poly_mono	732	1713	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.probes_le	634	1518	propext, Quot.sound
+ENX.Scan.Flat.put_ok	596	1434	propext, Quot.sound
+ENX.Scan.Flat.query_eq	710	1662	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.quintic_lower	1628	3404	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.quintic_mono	1606	3318	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.reads_le	640	1529	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.red_mono	714	1674	propext, Quot.sound
+ENX.Scan.Flat.resources	610	1468	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.row_bits	668	1580	propext, Quot.sound
+ENX.Scan.Flat.run_ok	604	1454	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.safe_fields	666	1574	propext, Quot.sound
+ENX.Scan.Flat.scan_depth	1614	3363	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.seek_ok	622	1498	propext
+ENX.Scan.Flat.setup_ok	660	1566	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.sharp_list	1632	3421	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.short_reads	1640	3436	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.short_rows	1638	3431	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.short_trace	1646	3446	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.short_visits	1642	3440	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.signed_ok	706	1654	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.size_le	726	1703	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.start_mono	716	1676	propext, Quot.sound
+ENX.Scan.Flat.stepReads_le	638	1524	propext, Quot.sound
+ENX.Scan.Flat.strict_drive	680	1601	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.strict_hole	1634	3425	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.strict_log	1636	3427	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.strict_ticket	690	1621	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.trace_bound	722	1684	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.trace_quartic	1600	3308	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.update_ok	672	1587	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.visits_le	642	1533	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.visits_quartic	1598	3305	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.width_ok	724	1701	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.write_ok	626	1504	propext
+ENX.Scan.Flat.writes_eq	628	1506	propext, Classical.choice, Quot.sound
+ENX.Scan.Flat.zeros	696	1630	propext, Classical.choice, Quot.sound
+ENX.Scan.Info.pred	321	994	propext, Classical.choice, Quot.sound
+ENX.Scan.Info.status	320	993	propext, Classical.choice, Quot.sound
+ENX.Scan.Match.next	572	1397	propext, Classical.choice, Quot.sound
+ENX.Scan.Scaled.test	570	1393	propext, Classical.choice, Quot.sound
+ENX.Scan.Window.advance	327	1000	propext, Classical.choice, Quot.sound
+ENX.Scan.Window.exhausted	329	1002	propext, Classical.choice, Quot.sound
+ENX.Scan.Window.strict	331	1004	propext, Classical.choice, Quot.sound
+ENX.Scan.Window.weak	330	1003	propext, Classical.choice, Quot.sound
+ENX.Scan.answer_precision	1308	2795	propext, Classical.choice, Quot.sound
+ENX.Scan.append_ok	326	999	propext, Classical.choice, Quot.sound
+ENX.Scan.binaryGrid_eq	578	1404	propext, Classical.choice, Quot.sound
+ENX.Scan.binaryMember_iff	580	1406	propext, Classical.choice, Quot.sound
+ENX.Scan.binaryStrict_eq	584	1411	propext, Classical.choice, Quot.sound
+ENX.Scan.binaryWeak_eq	586	1413	propext, Classical.choice, Quot.sound
+ENX.Scan.bracket	1730	3639	propext, Classical.choice, Quot.sound
+ENX.Scan.budget_le	345	1018	propext, Classical.choice, Quot.sound
+ENX.Scan.budget_prefix	1590	3290	propext, Classical.choice, Quot.sound
+ENX.Scan.carry_conservation	1586	3284	propext, Quot.sound
+ENX.Scan.carry_ok	322	995	propext, Classical.choice, Quot.sound
+ENX.Scan.chain_bounds	1736	3648	propext, Classical.choice, Quot.sound
+ENX.Scan.den_power	334	1007	propext, Classical.choice, Quot.sound
+ENX.Scan.denominator_test	1742	3658	propext, Classical.choice, Quot.sound
+ENX.Scan.depth_range	1738	3651	propext, Classical.choice, Quot.sound
+ENX.Scan.divide_ok	574	1400	propext, Classical.choice, Quot.sound
+ENX.Scan.exec_ok	325	998	propext, Classical.choice, Quot.sound
+ENX.Scan.gap_depth	1728	3636	propext, Classical.choice, Quot.sound
+ENX.Scan.least_depth	1732	3643	propext, Classical.choice, Quot.sound
+ENX.Scan.live_lt	336	1009	propext, Classical.choice, Quot.sound
+ENX.Scan.member_iff	335	1008	propext, Classical.choice, Quot.sound
+ENX.Scan.miss_lt	1734	3646	propext, Classical.choice, Quot.sound
+ENX.Scan.miss_precision	1310	2798	propext, Classical.choice, Quot.sound
+ENX.Scan.miss_spectrum	1740	3655	propext, Classical.choice, Quot.sound
+ENX.Scan.num_bits	576	1402	propext, Quot.sound
+ENX.Scan.one_less	1744	3661	propext, Classical.choice, Quot.sound
+ENX.Scan.peak_precision	1312	2804	propext, Classical.choice, Quot.sound
+ENX.Scan.precision_le	340	1013	propext, Classical.choice, Quot.sound
+ENX.Scan.push_ok	323	996	propext, Classical.choice, Quot.sound
+ENX.Scan.registers	588	1419	propext, Classical.choice, Quot.sound
+ENX.Scan.request_ok	324	997	propext, Classical.choice, Quot.sound
+ENX.Scan.residue_le	566	1387	propext, Quot.sound
+ENX.Scan.scan_ok	328	1001	propext, Classical.choice, Quot.sound
+ENX.Scan.second_precision	1314	2807	propext, Classical.choice, Quot.sound
+ENX.Scan.seed_ok	568	1390	propext, Classical.choice, Quot.sound
+ENX.Scan.stop_iff	341	1014	propext, Classical.choice, Quot.sound
+ENX.Scan.strict_budget	346	1019	propext, Classical.choice, Quot.sound
+ENX.Scan.strict_ok	337	1010	propext, Classical.choice, Quot.sound
+ENX.Scan.strict_square	1592	3295	propext, Classical.choice, Quot.sound
+ENX.Scan.strict_stop	582	1409	propext, Classical.choice, Quot.sound
+ENX.Scan.successors	339	1012	propext, Classical.choice, Quot.sound
+ENX.Scan.top_le_output	342	1015	propext, Classical.choice, Quot.sound
+ENX.Scan.visits_le	343	1016	propext, Quot.sound
+ENX.Scan.weakGrid_ok	333	1006	propext, Classical.choice, Quot.sound
+ENX.Scan.weak_budget	347	1020	propext, Classical.choice, Quot.sound
+ENX.Scan.weak_ok	338	1011	propext, Classical.choice, Quot.sound
+ENX.Scan.weak_square	1594	3297	propext, Classical.choice, Quot.sound
+ENX.Scan.whole_ok	319	992	propext, Classical.choice, Quot.sound
+ENX.Scan.wide_unit	332	1005	propext, Classical.choice, Quot.sound
+ENX.Scan.work_le	344	1017	propext, Classical.choice, Quot.sound
+ENX.Scan.work_linear	1588	3287	propext, Classical.choice, Quot.sound
+ENX.Search.Cap.down	544	1335	propext, Classical.choice, Quot.sound
+ENX.Search.Ext.fewer	478	1216	propext, Quot.sound
+ENX.Search.Inv.advance	448	1162	propext, Classical.choice, Quot.sound
+ENX.Search.Live.again	550	1349	propext, Classical.choice, Quot.sound
+ENX.Search.Live.compose	552	1355	propext, Classical.choice, Quot.sound
+ENX.Search.Live.first	546	1338	propext, Classical.choice, Quot.sound
+ENX.Search.Live.second	548	1342	propext, Classical.choice, Quot.sound
+ENX.Search.Memo.annotate	740	1745	propext, Classical.choice, Quot.sound
+ENX.Search.Memo.unique	476	1213	propext, Classical.choice, Quot.sound
+ENX.Search.Priced.erase	738	1739	propext, Classical.choice, Quot.sound
+ENX.Search.Priced.reachable	742	1748	propext, Classical.choice, Quot.sound
+ENX.Search.Priced.source	744	1752	propext, Classical.choice, Quot.sound
+ENX.Search.Priced.unique	736	1736	propext, Classical.choice, Quot.sound
+ENX.Search.Reach.range	506	1276	propext, Classical.choice, Quot.sound
+ENX.Search.Reach.ready	504	1273	propext, Classical.choice, Quot.sound
+ENX.Search.Run.bill	554	1358	propext, Classical.choice, Quot.sound
+ENX.Search.Run.copy	470	1200	propext, Classical.choice, Quot.sound
+ENX.Search.Run.correct	450	1165	propext, Classical.choice, Quot.sound
+ENX.Search.Run.mesh	528	1310	propext, Classical.choice, Quot.sound
+ENX.Search.Run.precision	530	1313	propext, Classical.choice, Quot.sound
+ENX.Search.Run.unique	438	1141	propext, Classical.choice, Quot.sound
+ENX.Search.binary_calls	466	1195	propext, Classical.choice, Quot.sound
+ENX.Search.cache_word	750	1763	propext, Classical.choice, Quot.sound
+ENX.Search.cached_return	512	1286	propext, Classical.choice, Quot.sound
+ENX.Search.call_index	748	1759	propext, Classical.choice, Quot.sound
+ENX.Search.call_scale	886	2012	propext, Classical.choice, Quot.sound
+ENX.Search.credit_sum	456	1173	propext, Quot.sound
+ENX.Search.dyadic_calls	462	1190	propext, Classical.choice, Quot.sound
+ENX.Search.first_cap	540	1326	propext, Classical.choice, Quot.sound
+ENX.Search.grid_data	746	1756	propext, Classical.choice, Quot.sound
+ENX.Search.half_witness	444	1153	propext, Classical.choice, Quot.sound
+ENX.Search.initial_cap	558	1364	propext, Classical.choice, Quot.sound
+ENX.Search.integer_calls	464	1192	propext, Classical.choice, Quot.sound
+ENX.Search.loop_budget	458	1177	propext, Classical.choice, Quot.sound
+ENX.Search.memo_arithmetic	752	1773	propext, Classical.choice, Quot.sound
+ENX.Search.memo_calls	484	1242	propext, Classical.choice, Quot.sound
+ENX.Search.memo_words	896	2038	propext, Classical.choice, Quot.sound
+ENX.Search.mesh_answer	452	1168	propext, Classical.choice, Quot.sound
+ENX.Search.mesh_reset	454	1171	propext, Classical.choice, Quot.sound
+ENX.Search.nondyadic_runs	472	1203	propext, Classical.choice, Quot.sound
+ENX.Search.paid_call	482	1230	propext, Classical.choice, Quot.sound
+ENX.Search.paid_loop	480	1226	propext, Classical.choice, Quot.sound
+ENX.Search.paper_bound	564	1385	propext, Classical.choice, Quot.sound
+ENX.Search.product_room	892	2020	propext
+ENX.Search.query_grid	534	1318	propext, Classical.choice, Quot.sound
+ENX.Search.raw_sum_room	894	2025	propext, Classical.choice, Quot.sound
+ENX.Search.register_size	510	1282	propext, Classical.choice, Quot.sound
+ENX.Search.reset_info	442	1151	propext, Classical.choice, Quot.sound
+ENX.Search.reset_pred	440	1144	propext, Classical.choice, Quot.sound
+ENX.Search.reset_step	880	2002	propext, Classical.choice, Quot.sound
+ENX.Search.roof_bounds	556	1361	propext, Classical.choice, Quot.sound
+ENX.Search.root_mesh	532	1315	propext, Classical.choice, Quot.sound
+ENX.Search.scaled_bit	536	1320	propext, Classical.choice, Quot.sound
+ENX.Search.scratch_mesh	882	2006	propext, Classical.choice, Quot.sound
+ENX.Search.scratch_size	884	2009	propext, Classical.choice, Quot.sound
+ENX.Search.scratch_small	890	2017	propext, Classical.choice, Quot.sound
+ENX.Search.searches	474	1209	propext, Classical.choice, Quot.sound
+ENX.Search.second_cap	542	1330	propext, Classical.choice, Quot.sound
+ENX.Search.second_witness	446	1156	propext, Classical.choice, Quot.sound
+ENX.Search.separation	538	1323	propext, Classical.choice, Quot.sound
+ENX.Search.size	508	1279	propext, Classical.choice, Quot.sound
+ENX.Search.strict_calls	562	1379	propext, Classical.choice, Quot.sound
+ENX.Search.strict_halts	468	1197	propext, Classical.choice, Quot.sound
+ENX.Search.uniform	560	1367	propext, Classical.choice, Quot.sound
+ENX.Search.weak_bound	460	1179	propext, Classical.choice, Quot.sound
+ENX.Search.word_room	888	2014	propext, Quot.sound
+ENX.Sharing.Back.extend	928	2086	propext, Classical.choice, Quot.sound
+ENX.Sharing.Back.finish	932	2091	propext, Classical.choice, Quot.sound
+ENX.Sharing.Back.initial	930	2088	propext, Classical.choice, Quot.sound
+ENX.Sharing.Back.isolatedStep	940	2107	propext, Classical.choice, Quot.sound
+ENX.Sharing.Back.lastStep	942	2110	propext, Classical.choice, Quot.sound
+ENX.Sharing.Back.limitStep	938	2100	propext, Classical.choice, Quot.sound
+ENX.Sharing.Best.accept	1172	2530	propext, Classical.choice, Quot.sound
+ENX.Sharing.Build.mono	916	2066	propext, Classical.choice, Quot.sound
+ENX.Sharing.Build.thenDo	918	2070	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.Back.endAt	1082	2346	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.Back.extend	1078	2340	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.Back.initial	1080	2342	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.Back.isolatedStep	1086	2359	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.Back.lastStep	1088	2363	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.Back.limitStep	1084	2350	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.Balanced.carry	1542	3194	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.Balanced.live	1538	3186	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.Balanced.par	1536	3183	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.Balanced.size	1534	3181	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.Compact.head	1130	2455	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.Made.mono	1064	2316	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.Made.next	1066	2319	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.Ready.holds	1092	2369	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.Ready.keep	1090	2366	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.Ready.live	1096	2376	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.Ready.par	1094	2372	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.Route.copy_ok	1072	2329	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.Route.keep	1048	2294	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.Route.mesh	1050	2297	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.ValidPath.old	1056	2305	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.adaptive_ok	1512	3136	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.adaptive_quadratic	1572	3258	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.add_ok	1058	2308	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.address	1054	2302	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.assemble_ok	1112	2413	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.balanced_whole	1540	3189	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.bill_mono	1560	3226	propext, Quot.sound
+ENX.Sharing.Emit.bill_simple	1562	3228	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.bill_step	1552	3211	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.build_ok	1128	2452	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.carry_charge	1548	3206	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.carry_ready	1100	2383	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.charge	1550	3208	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.code_ok	1132	2462	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.code_quadratic	1574	3261	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.complete	1104	2397	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.construct_ok	1116	2422	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.doPlan	1102	2388	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.generate_ok	1118	2429	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.ladder_ok	1070	2325	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.last_len	1546	3198	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.ledger	1554	3217	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.line_len	1544	3196	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.links_dead	1530	3176	none
+ENX.Sharing.Emit.links_live	1528	3174	none
+ENX.Sharing.Emit.links_top	1532	3178	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.local_bound	1558	3224	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.local_ok	1110	2409	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.move_bound	1566	3240	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.move_ok	1114	2417	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.one	1068	2322	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.path_ok	1062	2313	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.prepare_ok	1074	2334	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.produce_bound	1556	3221	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.produce_ok	1108	2404	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.reduceAt_ok	1510	3129	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.reduce_bound	1568	3247	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.reduced_cost	1570	3250	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.replay_exact	1120	2432	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.roundtrip	1122	2435	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.seen	1052	2300	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.shrink_ok	1126	2442	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.table_ok	1060	2310	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.trim_ok	1124	2438	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.wall_ok	1076	2337	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.whole_ready	1098	2380	propext, Classical.choice, Quot.sound
+ENX.Sharing.Emit.works	1106	2399	propext, Classical.choice, Quot.sound
+ENX.Sharing.Exec.bounds	970	2156	propext, Classical.choice, Quot.sound
+ENX.Sharing.Exec.budget	986	2184	propext, Classical.choice, Quot.sound
+ENX.Sharing.Exec.envelope	1006	2217	propext, Classical.choice, Quot.sound
+ENX.Sharing.Exec.fits	1166	2521	propext, Classical.choice, Quot.sound
+ENX.Sharing.Exec.frontier	1008	2220	propext, Classical.choice, Quot.sound
+ENX.Sharing.Exec.half_step	1144	2484	propext, Classical.choice, Quot.sound
+ENX.Sharing.Exec.halves	1010	2223	propext, Classical.choice, Quot.sound
+ENX.Sharing.Exec.indices	1164	2518	propext, Classical.choice, Quot.sound
+ENX.Sharing.Exec.producer	1018	2238	propext, Classical.choice, Quot.sound
+ENX.Sharing.Exec.room	1020	2241	propext, Classical.choice, Quot.sound
+ENX.Sharing.Exec.size	968	2153	propext, Classical.choice, Quot.sound
+ENX.Sharing.Exec.start_bound	1520	3150	propext, Classical.choice, Quot.sound
+ENX.Sharing.Exec.tradeoff	988	2187	propext, Classical.choice, Quot.sound
+ENX.Sharing.Exec.translate	974	2162	propext, Classical.choice, Quot.sound
+ENX.Sharing.Exec.width	1168	2524	propext, Classical.choice, Quot.sound
+ENX.Sharing.Exec.zero	966	2151	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.average	1196	2570	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.bounded_prefix	1254	2693	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.bounded_verifier	1252	2689	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.cancel_pos	1202	2579	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.cap_le	1242	2661	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.cost_bound	1246	2670	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.cross	1204	2582	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.cross_bits	1250	2680	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.execute_ok	1234	2645	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.field	1224	2622	propext, Quot.sound
+ENX.Sharing.Grid.finish_ok	1230	2638	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.gate_bits	1248	2675	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.gate_exact	1198	2574	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.input_bounds	1244	2667	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.language	1222	2619	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.legal	1194	2567	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.load_ok	1216	2601	propext, Quot.sound
+ENX.Sharing.Grid.load_serialize	1214	2597	propext, Quot.sound
+ENX.Sharing.Grid.lookup_spec	1232	2641	propext
+ENX.Sharing.Grid.meter_ok	1240	2658	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.parse_ok	1218	2610	propext, Quot.sound
+ENX.Sharing.Grid.product_ok	1228	2630	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.run_exact	1200	2577	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.safe	1190	2563	propext, Quot.sound
+ENX.Sharing.Grid.scaled_one	1192	2565	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.sum_width	1226	2625	propext, Quot.sound
+ENX.Sharing.Grid.take_ok	1212	2594	propext, Quot.sound
+ENX.Sharing.Grid.take_put	1210	2591	propext, Quot.sound
+ENX.Sharing.Grid.total_dvd	1188	2560	propext, Quot.sound
+ENX.Sharing.Grid.unpack_ok	1236	2649	propext, Quot.sound
+ENX.Sharing.Grid.verify_eq	1206	2585	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.verify_iff	1208	2588	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.wire_ok	1220	2615	propext, Classical.choice, Quot.sound
+ENX.Sharing.Grid.work_ok	1238	2654	propext, Classical.choice, Quot.sound
+ENX.Sharing.Holds.fusion	920	2073	propext, Classical.choice, Quot.sound
+ENX.Sharing.Holds.keep	906	2051	propext, Classical.choice, Quot.sound
+ENX.Sharing.Holds.wall	922	2075	propext, Classical.choice, Quot.sound
+ENX.Sharing.Optimal.adaptive_bound	1514	3139	propext, Classical.choice, Quot.sound
+ENX.Sharing.Optimal.bound	1152	2496	propext, Classical.choice, Quot.sound
+ENX.Sharing.Optimal.head	1150	2493	propext, Classical.choice, Quot.sound
+ENX.Sharing.Optimal.next	1146	2487	propext, Classical.choice, Quot.sound
+ENX.Sharing.Optimal.quadratic	1576	3264	propext, Classical.choice, Quot.sound
+ENX.Sharing.Optimal.ray	1148	2490	propext, Classical.choice, Quot.sound
+ENX.Sharing.Optimal.tail	1580	3271	propext, Classical.choice, Quot.sound
+ENX.Sharing.Peel.step	1136	2467	propext, Classical.choice, Quot.sound
+ENX.Sharing.Ready.holds	946	2116	propext, Classical.choice, Quot.sound
+ENX.Sharing.Ready.keep	944	2113	propext, Classical.choice, Quot.sound
+ENX.Sharing.Ready.live	950	2122	propext, Classical.choice, Quot.sound
+ENX.Sharing.Ready.par	948	2119	propext, Classical.choice, Quot.sound
+ENX.Sharing.Slow.step	1138	2472	propext, Classical.choice, Quot.sound
+ENX.Sharing.Uses.direct	982	2177	propext, Classical.choice, Quot.sound
+ENX.Sharing.Uses.isolated	904	2048	propext, Classical.choice, Quot.sound
+ENX.Sharing.Uses.keep	898	2041	propext, Classical.choice, Quot.sound
+ENX.Sharing.Uses.mesh	902	2045	propext, Classical.choice, Quot.sound
+ENX.Sharing.Uses.raiseOne	912	2060	propext, Classical.choice, Quot.sound
+ENX.Sharing.Uses.successors	914	2063	propext, Classical.choice, Quot.sound
+ENX.Sharing.Uses.tree	900	2043	propext, Classical.choice, Quot.sound
+ENX.Sharing.addresses	1022	2244	propext, Classical.choice, Quot.sound
+ENX.Sharing.allowance_eq	976	2164	propext, Classical.choice, Quot.sound
+ENX.Sharing.allowance_mono	1176	2534	propext, Classical.choice, Quot.sound
+ENX.Sharing.base_bounds	1578	3268	propext, Classical.choice, Quot.sound
+ENX.Sharing.candidate_ok	1024	2247	propext, Classical.choice, Quot.sound
+ENX.Sharing.cap_le	1004	2214	propext, Classical.choice, Quot.sound
+ENX.Sharing.cap_step	1002	2212	propext, Classical.choice, Quot.sound
+ENX.Sharing.carry_ready	954	2127	propext, Classical.choice, Quot.sound
+ENX.Sharing.certificate_bounds	1178	2544	propext, Classical.choice, Quot.sound
+ENX.Sharing.certificate_iff	1174	2532	propext, Classical.choice, Quot.sound
+ENX.Sharing.check_sound	1170	2527	propext, Classical.choice, Quot.sound
+ENX.Sharing.compile	972	2159	propext, Classical.choice, Quot.sound
+ENX.Sharing.complete	958	2138	propext, Classical.choice, Quot.sound
+ENX.Sharing.cutoff_le	1154	2500	propext, Classical.choice, Quot.sound
+ENX.Sharing.deepen_ok	1034	2270	propext, Classical.choice, Quot.sound
+ENX.Sharing.direct_ok	1524	3168	propext, Classical.choice, Quot.sound
+ENX.Sharing.doPlan	956	2131	propext, Classical.choice, Quot.sound
+ENX.Sharing.exactPlan_ok	1522	3161	propext, Classical.choice, Quot.sound
+ENX.Sharing.extra_eq	1506	3122	propext, Classical.choice, Quot.sound
+ENX.Sharing.extra_le	1508	3124	propext, Classical.choice, Quot.sound
+ENX.Sharing.finite_reduction	1180	2549	propext, Classical.choice, Quot.sound
+ENX.Sharing.initial_slow	1134	2464	propext, Classical.choice, Quot.sound
+ENX.Sharing.insertGate	910	2057	propext, Classical.choice, Quot.sound
+ENX.Sharing.isolated_back	926	2083	propext, Classical.choice, Quot.sound
+ENX.Sharing.mem_rest	1014	2232	propext
+ENX.Sharing.next_gate	1026	2254	propext, Classical.choice, Quot.sound
+ENX.Sharing.onset_spec	1516	3143	propext, Classical.choice, Quot.sound
+ENX.Sharing.optimal_tail	1518	3147	propext, Classical.choice, Quot.sound
+ENX.Sharing.overhead_bounds	1564	3234	propext, Classical.choice, Quot.sound
+ENX.Sharing.packed_ok	1162	2515	propext, Classical.choice, Quot.sound
+ENX.Sharing.peak_base	1042	2283	propext, Classical.choice, Quot.sound
+ENX.Sharing.peak_extend	1044	2286	propext, Classical.choice, Quot.sound
+ENX.Sharing.peak_program	1046	2291	propext, Classical.choice, Quot.sound
+ENX.Sharing.prepare	984	2181	propext, Classical.choice, Quot.sound
+ENX.Sharing.probe_exists	1160	2511	propext, Classical.choice, Quot.sound
+ENX.Sharing.probe_ok	1158	2508	propext, Classical.choice, Quot.sound
+ENX.Sharing.quadratic_certificate	1584	3281	propext, Classical.choice, Quot.sound
+ENX.Sharing.raised_fits	908	2054	propext, Classical.choice, Quot.sound
+ENX.Sharing.rest_lt	1016	2235	propext, Classical.choice, Quot.sound
+ENX.Sharing.save_gate	1142	2481	propext, Classical.choice, Quot.sound
+ENX.Sharing.seek_complete	1030	2262	propext, Classical.choice, Quot.sound
+ENX.Sharing.seek_peel	1140	2478	propext, Classical.choice, Quot.sound
+ENX.Sharing.seek_sound	1028	2258	propext, Classical.choice, Quot.sound
+ENX.Sharing.separation	1000	2207	propext, Classical.choice, Quot.sound
+ENX.Sharing.shared_code	978	2167	propext, Classical.choice, Quot.sound
+ENX.Sharing.shared_prefix	962	2145	propext, Classical.choice, Quot.sound
+ENX.Sharing.shared_representation	964	2149	propext, Classical.choice, Quot.sound
+ENX.Sharing.sharp_cap	1012	2230	propext, Classical.choice, Quot.sound
+ENX.Sharing.shifted	936	2097	propext, Classical.choice, Quot.sound
+ENX.Sharing.shortest_correct	1036	2275	propext, Classical.choice, Quot.sound
+ENX.Sharing.single	924	2077	propext, Classical.choice, Quot.sound
+ENX.Sharing.small_program	980	2174	propext, Classical.choice, Quot.sound
+ENX.Sharing.smaller_certificate	1526	3171	propext, Classical.choice, Quot.sound
+ENX.Sharing.stable_grid	1156	2504	propext, Classical.choice, Quot.sound
+ENX.Sharing.tail_le	934	2094	propext, Classical.choice, Quot.sound
+ENX.Sharing.tight_ok	1582	3278	propext, Classical.choice, Quot.sound
+ENX.Sharing.trySize_iff	1032	2265	propext, Classical.choice, Quot.sound
+ENX.Sharing.whole_ready	952	2124	propext, Classical.choice, Quot.sound
+ENX.Sharing.works	960	2140	propext, Classical.choice, Quot.sound
+ENX.Sharing.zig_code	992	2195	propext, Classical.choice, Quot.sound
+ENX.Sharing.zig_formula	1040	2280	propext, Classical.choice, Quot.sound
+ENX.Sharing.zig_mesh	994	2197	propext, Classical.choice, Quot.sound
+ENX.Sharing.zig_off	996	2199	propext, Classical.choice, Quot.sound
+ENX.Sharing.zig_optimal	998	2203	propext, Classical.choice, Quot.sound
+ENX.Sharing.zig_pair	1038	2278	propext, Classical.choice, Quot.sound
+ENX.Sharing.zig_step	990	2192	propext, Classical.choice, Quot.sound
+ENX.Stretch.Base.move	812	1856	propext, Classical.choice, Quot.sound
+ENX.Stretch.Context.id	794	1833	none
+ENX.Stretch.Context.prepend	808	1851	propext, Classical.choice, Quot.sound
+ENX.Stretch.Context.restrict	798	1839	propext, Classical.choice, Quot.sound
+ENX.Stretch.Context.top	796	1836	propext
+ENX.Stretch.Copy.bridge	814	1859	propext, Classical.choice, Quot.sound
+ENX.Stretch.Copy.child	774	1806	propext, Classical.choice, Quot.sound
+ENX.Stretch.Copy.enterShell	1356	2888	propext, Classical.choice, Quot.sound
+ENX.Stretch.Copy.firstChild	1390	2948	propext, Classical.choice, Quot.sound
+ENX.Stretch.Copy.inside	816	1863	propext, Classical.choice, Quot.sound
+ENX.Stretch.Copy.leaveShell	1362	2902	propext, Classical.choice, Quot.sound
+ENX.Stretch.Copy.liftLimit	1346	2870	propext, Classical.choice, Quot.sound
+ENX.Stretch.Copy.limitShell	1350	2876	propext, Classical.choice, Quot.sound
+ENX.Stretch.Copy.limitTop	1348	2873	propext, Classical.choice, Quot.sound
+ENX.Stretch.Copy.point	770	1799	propext, Classical.choice, Quot.sound
+ENX.Stretch.Copy.relay	1360	2897	propext, Classical.choice, Quot.sound
+ENX.Stretch.Copy.shellSite	1352	2880	propext, Classical.choice, Quot.sound
+ENX.Stretch.Copy.site	810	1853	propext, Classical.choice, Quot.sound
+ENX.Stretch.Copy.start	1366	2907	propext, Classical.choice, Quot.sound
+ENX.Stretch.Copy.walk	1354	2884	propext, Classical.choice, Quot.sound
+ENX.Stretch.Funded.lim	790	1828	propext, Classical.choice, Quot.sound
+ENX.Stretch.Funded.skip	786	1820	propext, Classical.choice, Quot.sound
+ENX.Stretch.Funded.step	788	1823	propext, Classical.choice, Quot.sound
+ENX.Stretch.Last.inc_false	782	1814	propext
+ENX.Stretch.Last.lower	784	1817	none
+ENX.Stretch.Last.ne	780	1812	propext
+ENX.Stretch.Last.valid	778	1810	none
+ENX.Stretch.Pass.thenPass	1344	2866	propext, Classical.choice, Quot.sound
+ENX.Stretch.Pays.above	1318	2819	propext, Classical.choice, Quot.sound
+ENX.Stretch.Pays.band	1326	2835	propext, Classical.choice, Quot.sound
+ENX.Stretch.Pays.bands	1328	2840	propext, Classical.choice, Quot.sound
+ENX.Stretch.Pays.height	1334	2847	propext, Classical.choice, Quot.sound
+ENX.Stretch.Pays.jump	1324	2830	propext, Classical.choice, Quot.sound
+ENX.Stretch.Pays.lower	1330	2842	propext, Classical.choice, Quot.sound
+ENX.Stretch.Pays.step	1320	2823	propext, Classical.choice, Quot.sound
+ENX.Stretch.Rich.amplify	1368	2909	propext, Classical.choice, Quot.sound
+ENX.Stretch.Rich.build	820	1870	propext, Classical.choice, Quot.sound
+ENX.Stretch.Rich.linear	1392	2950	propext, Classical.choice, Quot.sound
+ENX.Stretch.Rich.narrow	824	1875	propext, Classical.choice, Quot.sound
+ENX.Stretch.Rich.pays	1332	2845	propext, Classical.choice, Quot.sound
+ENX.Stretch.Rich.positive	1364	2904	propext, Classical.choice, Quot.sound
+ENX.Stretch.Rich.site	776	1808	propext, Classical.choice, Quot.sound
+ENX.Stretch.Rich.wall	822	1872	propext, Classical.choice, Quot.sound
+ENX.Stretch.Rule.comp	792	1831	propext
+ENX.Stretch.additive	1398	2958	propext, Classical.choice, Quot.sound
+ENX.Stretch.approach	1262	2704	propext, Classical.choice, Quot.sound
+ENX.Stretch.bit_mul	768	1796	propext, Classical.choice, Quot.sound
+ENX.Stretch.diag_mono	840	1892	propext, Classical.choice, Quot.sound
+ENX.Stretch.diagonal_height	1340	2855	propext, Classical.choice, Quot.sound
+ENX.Stretch.direct_lower	1336	2850	propext, Classical.choice, Quot.sound
+ENX.Stretch.double_edge	756	1779	propext, Classical.choice, Quot.sound
+ENX.Stretch.edge	754	1776	propext, Classical.choice, Quot.sound
+ENX.Stretch.exact_shell	1260	2701	propext, Classical.choice, Quot.sound
+ENX.Stretch.fast_ge	1358	2890	propext, Classical.choice, Quot.sound
+ENX.Stretch.fast_lower	834	1886	propext, Classical.choice, Quot.sound
+ENX.Stretch.first	828	1879	propext, Classical.choice, Quot.sound
+ENX.Stretch.fresh	766	1794	propext, Classical.choice, Quot.sound
+ENX.Stretch.fuel_ge	764	1791	propext, Classical.choice, Quot.sound
+ENX.Stretch.height_lower	836	1888	propext, Classical.choice, Quot.sound
+ENX.Stretch.initial	826	1877	propext, Classical.choice, Quot.sound
+ENX.Stretch.many	818	1868	propext, Classical.choice, Quot.sound
+ENX.Stretch.next_height	1372	2915	propext, Classical.choice, Quot.sound
+ENX.Stretch.one_shift	1374	2917	propext, Classical.choice, Quot.sound
+ENX.Stretch.put_rule	806	1848	propext, Classical.choice, Quot.sound
+ENX.Stretch.put_small	804	1845	propext
+ENX.Stretch.put_top	800	1841	none
+ENX.Stretch.put_zero	802	1843	propext
+ENX.Stretch.reciprocal	838	1890	propext, Classical.choice, Quot.sound
+ENX.Stretch.room_nat	832	1883	propext, Classical.choice, Quot.sound
+ENX.Stretch.sharp_wall	1338	2853	propext, Classical.choice, Quot.sound
+ENX.Stretch.shell	1256	2696	propext, Classical.choice, Quot.sound
+ENX.Stretch.shifted_limit	1322	2826	propext, Classical.choice, Quot.sound
+ENX.Stretch.shrinkWide	772	1802	propext, Classical.choice, Quot.sound
+ENX.Stretch.spend	762	1789	propext, Classical.choice, Quot.sound
+ENX.Stretch.tower_limit	1258	2698	propext
+ENX.Stretch.towers	830	1881	propext, Classical.choice, Quot.sound
+ENX.Stretch.transfer	1370	2912	propext, Classical.choice, Quot.sound
+ENX.Stretch.unitCopy	1394	2952	propext, Classical.choice, Quot.sound
+ENX.Stretch.unitPass	1396	2955	propext, Classical.choice, Quot.sound
+ENX.Stretch.up	760	1785	propext, Classical.choice, Quot.sound
+ENX.Stretch.wall_double	758	1782	propext, Classical.choice, Quot.sound
+ENX.Stretch.wall_step	1264	2707	propext, Classical.choice, Quot.sound
+ENX.adjacent_gap_bounds	1306	2792	propext, Classical.choice, Quot.sound
+ENX.adjust	306	972	propext, Classical.choice, Quot.sound
+ENX.canonical_exists	303	969	propext, Classical.choice, Quot.sound
+ENX.canonical_prescribed	311	981	propext, Classical.choice, Quot.sound
+ENX.carry_gap	1428	3001	propext, Classical.choice, Quot.sound
+ENX.chain_bound	414	1101	propext, Classical.choice, Quot.sound
+ENX.closed_grid_minimum	1294	2758	propext, Classical.choice, Quot.sound
+ENX.coarse_cap	1274	2718	propext, Classical.choice, Quot.sound
+ENX.diagonal_cut	1384	2939	propext, Classical.choice, Quot.sound
+ENX.diagonal_from_three	1436	3021	propext, Classical.choice, Quot.sound
+ENX.endpoints	267	905	propext, Classical.choice, Quot.sound
+ENX.every_fusible_is_meek	271	909	propext, Classical.choice, Quot.sound
+ENX.finite_counter	1468	3070	propext, Classical.choice, Quot.sound
+ENX.first_target	413	1100	propext, Classical.choice, Quot.sound
+ENX.gap	265	900	propext, Classical.choice, Quot.sound
+ENX.gap_input_cut	1434	3015	propext, Classical.choice, Quot.sound
+ENX.grid_additive	1400	2962	propext, Classical.choice, Quot.sound
+ENX.grid_gap_bounds	1304	2785	propext, Classical.choice, Quot.sound
+ENX.grid_level	1378	2929	propext, Classical.choice, Quot.sound
+ENX.grid_minimum	1278	2727	propext, Classical.choice, Quot.sound
+ENX.grid_pair	1416	2983	propext, Classical.choice, Quot.sound
+ENX.grid_reserve	1414	2978	propext, Classical.choice, Quot.sound
+ENX.grid_second	1292	2752	propext, Classical.choice, Quot.sound
+ENX.hardy_upper	415	1102	propext, Classical.choice, Quot.sound
+ENX.height_interval	308	974	propext, Classical.choice, Quot.sound
+ENX.height_margin	1426	2998	propext, Classical.choice, Quot.sound
+ENX.height_step	302	968	propext, Classical.choice, Quot.sound
+ENX.height_two	1474	3076	propext, Classical.choice, Quot.sound
+ENX.height_upper	301	967	propext, Classical.choice, Quot.sound
+ENX.index_above	1462	3058	propext, Classical.choice, Quot.sound
+ENX.index_below	1464	3062	propext, Classical.choice, Quot.sound
+ENX.index_cut	1466	3067	propext, Classical.choice, Quot.sound
+ENX.input_two	1430	3003	propext, Classical.choice, Quot.sound
+ENX.integer_chain	378	1065	propext, Classical.choice, Quot.sound
+ENX.intermediate_heights	309	975	propext, Classical.choice, Quot.sound
+ENX.interpolate	307	973	propext, Classical.choice, Quot.sound
+ENX.inverse_gap_lower	842	1894	propext, Classical.choice, Quot.sound
+ENX.inverse_gap_upper	416	1103	propext, Classical.choice, Quot.sound
+ENX.largest_gap	298	964	propext, Classical.choice, Quot.sound
+ENX.largest_gap_bounds	844	1901	propext, Classical.choice, Quot.sound
+ENX.largest_gap_upper	436	1138	propext, Classical.choice, Quot.sound
+ENX.lower_wall	1458	3048	propext, Classical.choice, Quot.sound
+ENX.maximum_height	304	970	propext, Classical.choice, Quot.sound
+ENX.narrow_band	1460	3055	propext, Classical.choice, Quot.sound
+ENX.next_spec	261	896	propext, Classical.choice, Quot.sound
+ENX.omega_two	1476	3078	propext, Classical.choice, Quot.sound
+ENX.one_shift_bounds	1376	2925	propext, Classical.choice, Quot.sound
+ENX.paper_gap_bounds	846	1908	propext, Classical.choice, Quot.sound
+ENX.read_chain	377	1064	propext, Classical.choice, Quot.sound
+ENX.representation_heights	312	982	propext, Classical.choice, Quot.sound
+ENX.runner_up	1290	2744	propext, Classical.choice, Quot.sound
+ENX.second_wall	1480	3087	propext, Classical.choice, Quot.sound
+ENX.spacing_eq	296	962	propext, Classical.choice, Quot.sound
+ENX.statement_iff	269	907	propext, Classical.choice, Quot.sound
+ENX.steps_iter	263	898	propext, Classical.choice, Quot.sound
+ENX.strict_distance	257	892	propext, Classical.choice, Quot.sound
+ENX.strict_reciprocal	1382	2933	propext, Classical.choice, Quot.sound
+ENX.successor_two	1432	3005	propext, Classical.choice, Quot.sound
+ENX.tail_half	297	963	propext, Classical.choice, Quot.sound
+ENX.third_wall	1478	3082	propext, Classical.choice, Quot.sound
+ENX.tip_chain	1296	2763	propext, Classical.choice, Quot.sound
+ENX.tip_cross	1288	2741	propext, Classical.choice, Quot.sound
+ENX.tip_depth	1272	2715	propext, Classical.choice, Quot.sound
+ENX.tip_height_one	1472	3074	propext, Classical.choice, Quot.sound
+ENX.tip_mem	1266	2709	propext, Classical.choice, Quot.sound
+ENX.tip_mesh	1268	2711	propext, Classical.choice, Quot.sound
+ENX.tip_mono	1284	2735	propext, Classical.choice, Quot.sound
+ENX.tip_rank	1298	2766	propext, Classical.choice, Quot.sound
+ENX.tip_rises	1270	2713	propext, Classical.choice, Quot.sound
+ENX.tip_strict	1276	2721	propext, Classical.choice, Quot.sound
+ENX.tip_switch	1286	2739	propext, Classical.choice, Quot.sound
+ENX.tip_target	1300	2770	propext, Classical.choice, Quot.sound
+ENX.tip_test_one	1470	3072	propext, Classical.choice, Quot.sound
+ENX.tip_two	1280	2729	propext, Classical.choice, Quot.sound
+ENX.tip_upper	1302	2772	propext, Classical.choice, Quot.sound
+ENX.top_strip	305	971	propext, Classical.choice, Quot.sound
+ENX.tree_bounds	299	965	propext, Classical.choice, Quot.sound
+ENX.tree_iff	259	894	propext, Classical.choice, Quot.sound
+ENX.tree_raise	300	966	propext, Classical.choice, Quot.sound
+ENX.two_shift_bounds	1342	2863	propext, Classical.choice, Quot.sound
+ENX.wall_exact	1282	2732	propext, Classical.choice, Quot.sound
+Pilot.Digit.Cell.affine	81	387	propext, Classical.choice, Quot.sound
+Pilot.Digit.Cell.cap_sub_limit	148	573	propext, Classical.choice, Quot.sound
+Pilot.Digit.Cell.closed_affine	171	699	propext, Classical.choice, Quot.sound
+Pilot.Digit.Cell.edge_accept	146	570	propext, Classical.choice, Quot.sound
+Pilot.Digit.Cell.edge_support	144	567	propext, Classical.choice, Quot.sound
+Pilot.Digit.Cell.end_exists	173	702	propext, Classical.choice, Quot.sound
+Pilot.Digit.Cell.exists_cell	83	389	propext, Classical.choice, Quot.sound
+Pilot.Digit.Cell.fixed_data	101	417	propext, Classical.choice, Quot.sound
+Pilot.Digit.Cell.left_limit	95	407	propext, Classical.choice, Quot.sound
+Pilot.Digit.Cell.limit_child	175	705	propext, Classical.choice, Quot.sound
+Pilot.Digit.Cell.limit_forward	222	828	propext, Classical.choice, Quot.sound
+Pilot.Digit.Cell.mesh_back	177	708	propext, Classical.choice, Quot.sound
+Pilot.Digit.Cell.nonwall_transfer	191	735	propext, Classical.choice, Quot.sound
+Pilot.Digit.Cell.pull	218	821	propext, Classical.choice, Quot.sound
+Pilot.Digit.Cell.support	179	711	propext, Classical.choice, Quot.sound
+Pilot.Digit.Cell.transfer	97	410	propext, Classical.choice, Quot.sound
+Pilot.Digit.Cell.unique	85	392	propext, Classical.choice, Quot.sound
+Pilot.Digit.Descent.impossible	236	849	propext, Classical.choice, Quot.sound
+Pilot.Digit.Descent.lift_rules	220	825	propext, Classical.choice, Quot.sound
+Pilot.Digit.Descent.mid_step	224	831	propext, Classical.choice, Quot.sound
+Pilot.Digit.Descent.nonwall	216	816	propext, Classical.choice, Quot.sound
+Pilot.Digit.Descent.step	228	838	propext, Classical.choice, Quot.sound
+Pilot.Digit.Descent.terminal	234	847	propext, Classical.choice, Quot.sound
+Pilot.Digit.Descent.terminal_shape	230	841	propext, Classical.choice, Quot.sound
+Pilot.Digit.Gap.exhaust	73	375	propext, Classical.choice, Quot.sound
+Pilot.Digit.Gap.grid	293	959	propext, Classical.choice, Quot.sound
+Pilot.Digit.Gap.nextLimit	71	372	propext, Classical.choice, Quot.sound
+Pilot.Digit.Gap.next_integer	294	960	propext, Classical.choice, Quot.sound
+Pilot.Digit.Gap.tail	295	961	propext, Classical.choice, Quot.sound
+Pilot.Digit.PathBound.forward	226	835	propext, Classical.choice, Quot.sound
+Pilot.Digit.Projection.midpoint	210	808	propext, Classical.choice, Quot.sound
+Pilot.Digit.Projection.rules	208	805	propext, Classical.choice, Quot.sound
+Pilot.Digit.Projection.start	212	811	propext, Classical.choice, Quot.sound
+Pilot.Digit.Projection.transfer	193	739	propext, Classical.choice, Quot.sound
+Pilot.Digit.Succ.gap	67	367	propext, Classical.choice, Quot.sound
+Pilot.Digit.Succ.halve	69	369	propext, Classical.choice, Quot.sound
+Pilot.Digit.after_cutoff	169	696	propext, Classical.choice, Quot.sound
+Pilot.Digit.alternatives	107	442	propext, Classical.choice, Quot.sound
+Pilot.Digit.arbitrary_test	47	311	propext, Classical.choice, Quot.sound
+Pilot.Digit.block_test	79	384	propext, Classical.choice, Quot.sound
+Pilot.Digit.carry_dom	157	664	propext, Classical.choice, Quot.sound
+Pilot.Digit.chain_formula	75	378	propext, Classical.choice, Quot.sound
+Pilot.Digit.chain_output	165	681	propext, Classical.choice, Quot.sound
+Pilot.Digit.concreteExchange	105	428	propext, Classical.choice, Quot.sound
+Pilot.Digit.cutoff	167	685	propext, Classical.choice, Quot.sound
+Pilot.Digit.destinations	49	316	propext, Classical.choice, Quot.sound
+Pilot.Digit.drop_coarse	153	655	propext, Classical.choice, Quot.sound
+Pilot.Digit.earlier_mesh	189	730	propext, Classical.choice, Quot.sound
+Pilot.Digit.exclude_first	129	487	propext, Classical.choice, Quot.sound
+Pilot.Digit.expansion	45	307	propext, Classical.choice, Quot.sound
+Pilot.Digit.first_unit	14	260	propext, Classical.choice, Quot.sound
+Pilot.Digit.gap_ones	292	958	propext, Classical.choice, Quot.sound
+Pilot.Digit.halve_deficit	127	483	propext, Classical.choice, Quot.sound
+Pilot.Digit.integer_test	13	259	propext, Classical.choice, Quot.sound
+Pilot.Digit.isolatedPredecessor	33	285	propext, Classical.choice, Quot.sound
+Pilot.Digit.isolatedStep	37	294	propext, Classical.choice, Quot.sound
+Pilot.Digit.isolated_mesh	132	543	propext, Classical.choice, Quot.sound
+Pilot.Digit.keep_one_coarse	155	660	propext, Classical.choice, Quot.sound
+Pilot.Digit.limitSubtraction	35	290	propext, Classical.choice, Quot.sound
+Pilot.Digit.limit_sub_bit	138	552	propext, Classical.choice, Quot.sound
+Pilot.Digit.limit_transfer	187	727	propext, Classical.choice, Quot.sound
+Pilot.Digit.mesh_iff	43	304	propext, Classical.choice, Quot.sound
+Pilot.Digit.mesh_rounding	140	562	propext, Classical.choice, Quot.sound
+Pilot.Digit.middle_width	163	677	propext, Classical.choice, Quot.sound
+Pilot.Digit.midpoint_no_wall	214	814	propext, Classical.choice, Quot.sound
+Pilot.Digit.missing_cell	103	420	propext, Classical.choice, Quot.sound
+Pilot.Digit.modelBlocks	93	405	propext, Classical.choice, Quot.sound
+Pilot.Digit.modelClosed	21	267	propext, Classical.choice, Quot.sound
+Pilot.Digit.modelFloor	20	266	propext, Classical.choice, Quot.sound
+Pilot.Digit.modelMinimal	22	268	propext, Classical.choice, Quot.sound
+Pilot.Digit.modelOrdered	19	265	propext, Classical.choice, Quot.sound
+Pilot.Digit.modelPrecision	99	412	propext, Classical.choice, Quot.sound
+Pilot.Digit.model_add_one	41	301	propext, Classical.choice, Quot.sound
+Pilot.Digit.model_dyadic	77	380	propext, Classical.choice, Quot.sound
+Pilot.Digit.model_eq_iff_closure	91	403	propext, Classical.choice, Quot.sound
+Pilot.Digit.model_structure	142	564	propext, Classical.choice, Quot.sound
+Pilot.Digit.model_subset_fusible	89	400	propext, Classical.choice, Quot.sound
+Pilot.Digit.nested	54	334	propext, Classical.choice, Quot.sound
+Pilot.Digit.nine_eighths	16	262	propext, Classical.choice, Quot.sound
+Pilot.Digit.predecessorCandidate	31	279	propext, Classical.choice, Quot.sound
+Pilot.Digit.prefix_limit	18	264	propext, Classical.choice, Quot.sound
+Pilot.Digit.projection	183	718	propext, Classical.choice, Quot.sound
+Pilot.Digit.recover_at_limit	185	722	propext, Classical.choice, Quot.sound
+Pilot.Digit.repay_bit	161	673	propext, Classical.choice, Quot.sound
+Pilot.Digit.round_near	134	546	propext, Classical.choice, Quot.sound
+Pilot.Digit.round_up_limit	136	549	propext, Classical.choice, Quot.sound
+Pilot.Digit.rounded_transfer	181	715	propext, Classical.choice, Quot.sound
+Pilot.Digit.safeStep	51	328	propext, Classical.choice, Quot.sound
+Pilot.Digit.second_unit	15	261	propext, Classical.choice, Quot.sound
+Pilot.Digit.seventeen_sixteenths	17	263	propext, Classical.choice, Quot.sound
+Pilot.Digit.sibling	65	365	propext, Classical.choice, Quot.sound
+Pilot.Digit.splitA	87	398	propext, Classical.choice, Quot.sound
+Pilot.Digit.terminal_positive	232	844	propext, Classical.choice, Quot.sound
+Pilot.Digit.translate_test	39	299	propext, Classical.choice, Quot.sound
+Pilot.Digit.trim_prefix	159	669	propext, Classical.choice, Quot.sound
+Pilot.Exchange.comparison	25	271	propext, Classical.choice, Quot.sound
+Pilot.Exchange.intervalExchange	27	273	propext, Classical.choice, Quot.sound
+Pilot.Exchange.noShift	24	270	propext, Classical.choice, Quot.sound
+Pilot.Exchange.path_length	26	272	propext, Classical.choice, Quot.sound
+Pilot.Steps.unique	111	446	propext, Classical.choice, Quot.sound
+Pilot.chain_steps	113	450	propext, Classical.choice, Quot.sound
+Pilot.closure_of_conjecture	119	457	propext, Classical.choice, Quot.sound
+Pilot.conjecture71	242	855	propext, Classical.choice, Quot.sound
+Pilot.conjecture_iff_closure	121	459	propext, Classical.choice, Quot.sound
+Pilot.conjecture_iff_model	123	461	propext, Classical.choice, Quot.sound
+Pilot.conjecture_of_closure	117	454	propext, Classical.choice, Quot.sound
+Pilot.equality_by_initial_segment	278	930	propext, Classical.choice, Quot.sound
+Pilot.equality_iff_closure	28	274	propext, Classical.choice, Quot.sound
+Pilot.every_fusible_is_meek	282	934	propext, Classical.choice, Quot.sound
+Pilot.fusibleOrdered	109	444	propext, Classical.choice, Quot.sound
+Pilot.fusible_gap_and_steps	244	858	propext, Classical.choice, Quot.sound
+Pilot.internal_meek	284	938	propext, Classical.choice, Quot.sound
+Pilot.meek_fusible	276	925	propext, Classical.choice, Quot.sound
+Pilot.modelClosure	238	851	propext, Classical.choice, Quot.sound
+Pilot.modelExchange	29	275	propext, Classical.choice, Quot.sound
+Pilot.modelObstruction	23	269	propext, Classical.choice, Quot.sound
+Pilot.model_eq_fusible	240	853	propext, Classical.choice, Quot.sound
+Pilot.model_eq_meek	280	932	propext, Classical.choice, Quot.sound
+Pilot.model_prescribed	115	452	propext, Classical.choice, Quot.sound
+Pilot.obstruction_of_failure	125	480	propext, Classical.choice, Quot.sound
+Pilot.projected_failure	195	741	propext, Classical.choice, Quot.sound
+Pilot.sectionSeven	246	863	propext, Classical.choice, Quot.sound

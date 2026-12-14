@@ -25,6 +25,19 @@ Numbering follows the [combined manuscript](../papers/On-several-questions-conce
 | Shortest programs and eventual growth | [`ENX.Sharing.shortest_correct`](../lean/Results/Shortest.lean) and [`ENX.Sharing.Optimal.ray`](../lean/Results/Peel.lean) |
 | Short certificates and their verifier | [`ENX.Sharing.certificate_iff`](../lean/Results/Certificates.lean) and [`ENX.Sharing.Grid.bounded_verifier`](../lean/Results/GridBudget.lean) |
 
+## December 13 additions
+
+The [full index](../lean/final-index.tsv) includes 249 additional named declarations.
+
+| Result | Source |
+| --- | --- |
+| Unique missing point on the first incomplete grid | [FirstHole](../lean/Results/FirstHole.lean#L7) |
+| Quadratic program size and certificates | [SmallCode](../lean/Results/SmallCode.lean#L67), [Tight](../lean/Results/Tight.lean#L93) |
+| Stopping depths and counts | [MissSpectrum](../lean/Results/MissSpectrum.lean#L91), [Fibres](../lean/Results/Fibres.lean#L72) |
+| Cached carries and narrow addresses | [Cached](../lean/Results/Cached.lean#L153), [Star](../lean/Results/Star.lean), [ReductionCost](../lean/Results/ReductionCost.lean#L196) |
+| Binary gcd and the final scan | [Stein](../lean/Results/Stein.lean), [NearCost](../lean/Results/NearCost.lean#L109) |
+| Lower bounds and sharp cost on bounded intervals | [LogFloor](../lean/Results/LogFloor.lean#L155), [Compact](../lean/Results/Compact.lean#L90) |
+
 ## What the correspondence means
 
 The formal statements use rational values. A finite tree built from zero has a dyadic value by induction, and inclusion into the reals preserves and reflects all comparisons on those values. The passage to real numbers is a mathematical observation outside the rational formalization.

@@ -11,7 +11,7 @@ sh verify.sh
 sh replay.sh
 ```
 
-[`verify.sh`](verify.sh) runs the Lake build, rational arithmetic checks and scanner examples. It inspects definitions and signatures in [`Audit.lean`](Audit.lean) and checks the transitive axiom dependencies of 762 declarations. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. Inspect the statement of each theorem for its explicit hypotheses.
+[`verify.sh`](verify.sh) runs the Lake build, rational arithmetic checks and scanner examples. It inspects definitions and signatures in [`Audit.lean`](Audit.lean) and checks the transitive axiom dependencies of [1,011 declarations](final-index.tsv). The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. Inspect the statement of each theorem for its explicit hypotheses.
 
 [`replay.sh`](replay.sh) uses `leanexport` to export the audited declarations and their dependencies to a temporary file. It checks that file with `leanchecker` and `con-ron --verified`, then checks individual exports of selected theorems. To inspect just one theorem and its dependencies, run, for example,
 

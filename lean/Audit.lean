@@ -1478,3 +1478,502 @@ import Results
 #print axioms ENX.third_wall
 #check ENX.second_wall
 #print axioms ENX.second_wall
+#check ENX.Mesh.first_step
+#print axioms ENX.Mesh.first_step
+#check ENX.Mesh.later
+#print axioms ENX.Mesh.later
+#check ENX.Mesh.full_iff
+#print axioms ENX.Mesh.full_iff
+#check ENX.Mesh.seek_spec
+#print axioms ENX.Mesh.seek_spec
+#check ENX.Mesh.capacity
+#print axioms ENX.Mesh.capacity
+#check ENX.Mesh.start_iff
+#print axioms ENX.Mesh.start_iff
+#check ENX.Mesh.start_le
+#print axioms ENX.Mesh.start_le
+#check ENX.Mesh.exact_tail
+#print axioms ENX.Mesh.exact_tail
+#check ENX.Mesh.inverse_band
+#print axioms ENX.Mesh.inverse_band
+#check ENX.Mesh.one_hole
+#print axioms ENX.Mesh.one_hole
+#check ENX.Mesh.both_ends
+#print axioms ENX.Mesh.both_ends
+#check ENX.Mesh.translate_iff
+#print axioms ENX.Mesh.translate_iff
+#check ENX.Sharing.extra_eq
+#print axioms ENX.Sharing.extra_eq
+#check ENX.Sharing.extra_le
+#print axioms ENX.Sharing.extra_le
+#check ENX.Sharing.Emit.reduceAt_ok
+#print axioms ENX.Sharing.Emit.reduceAt_ok
+#check ENX.Sharing.Emit.adaptive_ok
+#print axioms ENX.Sharing.Emit.adaptive_ok
+#check ENX.Sharing.Optimal.adaptive_bound
+#print axioms ENX.Sharing.Optimal.adaptive_bound
+#check ENX.Sharing.onset_spec
+#print axioms ENX.Sharing.onset_spec
+#check ENX.Sharing.optimal_tail
+#print axioms ENX.Sharing.optimal_tail
+#check ENX.Sharing.Exec.start_bound
+#print axioms ENX.Sharing.Exec.start_bound
+#check ENX.Sharing.exactPlan_ok
+#print axioms ENX.Sharing.exactPlan_ok
+#check ENX.Sharing.direct_ok
+#print axioms ENX.Sharing.direct_ok
+#check ENX.Sharing.smaller_certificate
+#print axioms ENX.Sharing.smaller_certificate
+#check ENX.Sharing.Emit.links_live
+#print axioms ENX.Sharing.Emit.links_live
+#check ENX.Sharing.Emit.links_dead
+#print axioms ENX.Sharing.Emit.links_dead
+#check ENX.Sharing.Emit.links_top
+#print axioms ENX.Sharing.Emit.links_top
+#check ENX.Sharing.Emit.Balanced.size
+#print axioms ENX.Sharing.Emit.Balanced.size
+#check ENX.Sharing.Emit.Balanced.par
+#print axioms ENX.Sharing.Emit.Balanced.par
+#check ENX.Sharing.Emit.Balanced.live
+#print axioms ENX.Sharing.Emit.Balanced.live
+#check ENX.Sharing.Emit.balanced_whole
+#print axioms ENX.Sharing.Emit.balanced_whole
+#check ENX.Sharing.Emit.Balanced.carry
+#print axioms ENX.Sharing.Emit.Balanced.carry
+#check ENX.Sharing.Emit.line_len
+#print axioms ENX.Sharing.Emit.line_len
+#check ENX.Sharing.Emit.last_len
+#print axioms ENX.Sharing.Emit.last_len
+#check ENX.Sharing.Emit.carry_charge
+#print axioms ENX.Sharing.Emit.carry_charge
+#check ENX.Sharing.Emit.charge
+#print axioms ENX.Sharing.Emit.charge
+#check ENX.Sharing.Emit.bill_step
+#print axioms ENX.Sharing.Emit.bill_step
+#check ENX.Sharing.Emit.ledger
+#print axioms ENX.Sharing.Emit.ledger
+#check ENX.Sharing.Emit.produce_bound
+#print axioms ENX.Sharing.Emit.produce_bound
+#check ENX.Sharing.Emit.local_bound
+#print axioms ENX.Sharing.Emit.local_bound
+#check ENX.Sharing.Emit.bill_mono
+#print axioms ENX.Sharing.Emit.bill_mono
+#check ENX.Sharing.Emit.bill_simple
+#print axioms ENX.Sharing.Emit.bill_simple
+#check ENX.Sharing.overhead_bounds
+#print axioms ENX.Sharing.overhead_bounds
+#check ENX.Sharing.Emit.move_bound
+#print axioms ENX.Sharing.Emit.move_bound
+#check ENX.Sharing.Emit.reduce_bound
+#print axioms ENX.Sharing.Emit.reduce_bound
+#check ENX.Sharing.Emit.reduced_cost
+#print axioms ENX.Sharing.Emit.reduced_cost
+#check ENX.Sharing.Emit.adaptive_quadratic
+#print axioms ENX.Sharing.Emit.adaptive_quadratic
+#check ENX.Sharing.Emit.code_quadratic
+#print axioms ENX.Sharing.Emit.code_quadratic
+#check ENX.Sharing.Optimal.quadratic
+#print axioms ENX.Sharing.Optimal.quadratic
+#check ENX.Sharing.base_bounds
+#print axioms ENX.Sharing.base_bounds
+#check ENX.Sharing.Optimal.tail
+#print axioms ENX.Sharing.Optimal.tail
+#check ENX.Sharing.tight_ok
+#print axioms ENX.Sharing.tight_ok
+#check ENX.Sharing.quadratic_certificate
+#print axioms ENX.Sharing.quadratic_certificate
+#check ENX.Scan.carry_conservation
+#print axioms ENX.Scan.carry_conservation
+#check ENX.Scan.work_linear
+#print axioms ENX.Scan.work_linear
+#check ENX.Scan.budget_prefix
+#print axioms ENX.Scan.budget_prefix
+#check ENX.Scan.strict_square
+#print axioms ENX.Scan.strict_square
+#check ENX.Scan.weak_square
+#print axioms ENX.Scan.weak_square
+#check ENX.Scan.Flat.cost_square
+#print axioms ENX.Scan.Flat.cost_square
+#check ENX.Scan.Flat.visits_quartic
+#print axioms ENX.Scan.Flat.visits_quartic
+#check ENX.Scan.Flat.trace_quartic
+#print axioms ENX.Scan.Flat.trace_quartic
+#check ENX.Scan.Flat.bit_quintic
+#print axioms ENX.Scan.Flat.bit_quintic
+#check ENX.Scan.Flat.degree_five
+#print axioms ENX.Scan.Flat.degree_five
+#check ENX.Scan.Flat.quintic_mono
+#print axioms ENX.Scan.Flat.quintic_mono
+#check ENX.Scan.Flat.binary_quintic
+#print axioms ENX.Scan.Flat.binary_quintic
+#check ENX.Scan.Flat.Counted.algorithms_quintic
+#print axioms ENX.Scan.Flat.Counted.algorithms_quintic
+#check ENX.Scan.Flat.link_drop
+#print axioms ENX.Scan.Flat.link_drop
+#check ENX.Scan.Flat.scan_depth
+#print axioms ENX.Scan.Flat.scan_depth
+#check ENX.Scan.Flat.allocation_depth
+#print axioms ENX.Scan.Flat.allocation_depth
+#check ENX.Scan.Flat.allocated_meter
+#print axioms ENX.Scan.Flat.allocated_meter
+#check ENX.Scan.Flat.dense_prefix
+#print axioms ENX.Scan.Flat.dense_prefix
+#check ENX.Scan.Flat.dense_price
+#print axioms ENX.Scan.Flat.dense_price
+#check ENX.Scan.Flat.dense_input
+#print axioms ENX.Scan.Flat.dense_input
+#check ENX.Scan.Flat.dense_path
+#print axioms ENX.Scan.Flat.dense_path
+#check ENX.Scan.Flat.quintic_lower
+#print axioms ENX.Scan.Flat.quintic_lower
+#check ENX.Scan.Flat.dense_member
+#print axioms ENX.Scan.Flat.dense_member
+#check ENX.Scan.Flat.sharp_list
+#print axioms ENX.Scan.Flat.sharp_list
+#check ENX.Scan.Flat.strict_hole
+#print axioms ENX.Scan.Flat.strict_hole
+#check ENX.Scan.Flat.strict_log
+#print axioms ENX.Scan.Flat.strict_log
+#check ENX.Scan.Flat.short_rows
+#print axioms ENX.Scan.Flat.short_rows
+#check ENX.Scan.Flat.short_reads
+#print axioms ENX.Scan.Flat.short_reads
+#check ENX.Scan.Flat.short_visits
+#print axioms ENX.Scan.Flat.short_visits
+#check ENX.Scan.Flat.log_le
+#print axioms ENX.Scan.Flat.log_le
+#check ENX.Scan.Flat.short_trace
+#print axioms ENX.Scan.Flat.short_trace
+#check ENX.Scan.Flat.Fast.skip_iff
+#print axioms ENX.Scan.Flat.Fast.skip_iff
+#check ENX.Scan.Flat.Fast.skip_mem
+#print axioms ENX.Scan.Flat.Fast.skip_mem
+#check ENX.Scan.Flat.Fast.strict_small
+#print axioms ENX.Scan.Flat.Fast.strict_small
+#check ENX.Scan.Flat.Fast.grid_small
+#print axioms ENX.Scan.Flat.Fast.grid_small
+#check ENX.Scan.Flat.Fast.fallback_small
+#print axioms ENX.Scan.Flat.Fast.fallback_small
+#check ENX.Scan.Flat.Fast.spec
+#print axioms ENX.Scan.Flat.Fast.spec
+#check ENX.Scan.Flat.Fast.choice_eq
+#print axioms ENX.Scan.Flat.Fast.choice_eq
+#check ENX.Scan.Flat.Fast.bound_mono
+#print axioms ENX.Scan.Flat.Fast.bound_mono
+#check ENX.Scan.Flat.Fast.majorant
+#print axioms ENX.Scan.Flat.Fast.majorant
+#check ENX.Scan.Flat.Fast.price
+#print axioms ENX.Scan.Flat.Fast.price
+#check ENX.Scan.Flat.Fast.algorithms
+#print axioms ENX.Scan.Flat.Fast.algorithms
+#check ENX.Scan.Flat.Jump.frozen
+#print axioms ENX.Scan.Flat.Jump.frozen
+#check ENX.Scan.Flat.Jump.hop_eq
+#print axioms ENX.Scan.Flat.Jump.hop_eq
+#check ENX.Scan.Flat.Jump.cache_eq
+#print axioms ENX.Scan.Flat.Jump.cache_eq
+#check ENX.Scan.Flat.Jump.live_addr
+#print axioms ENX.Scan.Flat.Jump.live_addr
+#check ENX.Scan.Flat.Jump.plan_eq
+#print axioms ENX.Scan.Flat.Jump.plan_eq
+#check ENX.Scan.Flat.Jump.insert_eq
+#print axioms ENX.Scan.Flat.Jump.insert_eq
+#check ENX.Scan.Flat.Jump.base_eq
+#print axioms ENX.Scan.Flat.Jump.base_eq
+#check ENX.Scan.Flat.Jump.tick_data
+#print axioms ENX.Scan.Flat.Jump.tick_data
+#check ENX.Scan.Flat.Jump.tick_cost
+#print axioms ENX.Scan.Flat.Jump.tick_cost
+#check ENX.Scan.Flat.Jump.walk_eq
+#print axioms ENX.Scan.Flat.Jump.walk_eq
+#check ENX.Scan.Flat.Jump.cursor_eq
+#print axioms ENX.Scan.Flat.Jump.cursor_eq
+#check ENX.Scan.Flat.Jump.tariff_mono
+#print axioms ENX.Scan.Flat.Jump.tariff_mono
+#check ENX.Scan.Flat.Jump.walk_cost
+#print axioms ENX.Scan.Flat.Jump.walk_cost
+#check ENX.Scan.Flat.Jump.stop_iff
+#print axioms ENX.Scan.Flat.Jump.stop_iff
+#check ENX.Scan.Flat.Jump.strict_eq
+#print axioms ENX.Scan.Flat.Jump.strict_eq
+#check ENX.Scan.Flat.Jump.grid_eq
+#print axioms ENX.Scan.Flat.Jump.grid_eq
+#check ENX.Scan.Flat.Jump.solve_eq
+#print axioms ENX.Scan.Flat.Jump.solve_eq
+#check ENX.Scan.Flat.Jump.choice_eq
+#print axioms ENX.Scan.Flat.Jump.choice_eq
+#check ENX.Scan.Flat.Jump.bound_mono
+#print axioms ENX.Scan.Flat.Jump.bound_mono
+#check ENX.Scan.Flat.Jump.majorant
+#print axioms ENX.Scan.Flat.Jump.majorant
+#check ENX.Scan.Flat.Jump.event_bound
+#print axioms ENX.Scan.Flat.Jump.event_bound
+#check ENX.Scan.Flat.Jump.price
+#print axioms ENX.Scan.Flat.Jump.price
+#check ENX.Scan.Flat.Jump.algorithms
+#print axioms ENX.Scan.Flat.Jump.algorithms
+#check ENX.Scan.Flat.Jump.chase_fits
+#print axioms ENX.Scan.Flat.Jump.chase_fits
+#check ENX.Scan.Flat.Jump.memo_fits
+#print axioms ENX.Scan.Flat.Jump.memo_fits
+#check ENX.Scan.Flat.Jump.walk_fits
+#print axioms ENX.Scan.Flat.Jump.walk_fits
+#check ENX.Scan.Flat.Jump.calls_le
+#print axioms ENX.Scan.Flat.Jump.calls_le
+#check ENX.Scan.Flat.Jump.insert_growth
+#print axioms ENX.Scan.Flat.Jump.insert_growth
+#check ENX.Scan.Flat.Jump.allowance_le
+#print axioms ENX.Scan.Flat.Jump.allowance_le
+#check ENX.Scan.gap_depth
+#print axioms ENX.Scan.gap_depth
+#check ENX.Scan.bracket
+#print axioms ENX.Scan.bracket
+#check ENX.Scan.least_depth
+#print axioms ENX.Scan.least_depth
+#check ENX.Scan.miss_lt
+#print axioms ENX.Scan.miss_lt
+#check ENX.Scan.chain_bounds
+#print axioms ENX.Scan.chain_bounds
+#check ENX.Scan.depth_range
+#print axioms ENX.Scan.depth_range
+#check ENX.Scan.miss_spectrum
+#print axioms ENX.Scan.miss_spectrum
+#check ENX.Scan.denominator_test
+#print axioms ENX.Scan.denominator_test
+#check ENX.Scan.one_less
+#print axioms ENX.Scan.one_less
+
+#check ENX.Mesh.shrink
+#print axioms ENX.Mesh.shrink
+#check ENX.Mesh.ladder_ge
+#print axioms ENX.Mesh.ladder_ge
+#check ENX.Mesh.depth_iff
+#print axioms ENX.Mesh.depth_iff
+#check ENX.Mesh.depth_mono
+#print axioms ENX.Mesh.depth_mono
+#check ENX.Mesh.depth_le
+#print axioms ENX.Mesh.depth_le
+#check ENX.Mesh.raised
+#print axioms ENX.Mesh.raised
+#check ENX.Mesh.reservoir
+#print axioms ENX.Mesh.reservoir
+#check ENX.Mesh.cutoff_ok
+#print axioms ENX.Mesh.cutoff_ok
+#check ENX.Mesh.cutoff_le
+#print axioms ENX.Mesh.cutoff_le
+#check ENX.Mesh.strict_cut
+#print axioms ENX.Mesh.strict_cut
+#check ENX.Scan.Flat.Star.limit_mono
+#print axioms ENX.Scan.Flat.Star.limit_mono
+#check ENX.Scan.Flat.Star.skip_iff
+#print axioms ENX.Scan.Flat.Star.skip_iff
+#check ENX.Scan.Flat.Star.skip_mem
+#print axioms ENX.Scan.Flat.Star.skip_mem
+#check ENX.Scan.Flat.Star.strict_small
+#print axioms ENX.Scan.Flat.Star.strict_small
+#check ENX.Scan.Flat.Star.grid_small
+#print axioms ENX.Scan.Flat.Star.grid_small
+#check ENX.Scan.Flat.Star.fallback_small
+#print axioms ENX.Scan.Flat.Star.fallback_small
+#check ENX.Scan.Flat.Star.spec
+#print axioms ENX.Scan.Flat.Star.spec
+#check ENX.Scan.Flat.Star.rows_le
+#print axioms ENX.Scan.Flat.Star.rows_le
+#check ENX.Scan.Flat.Star.walk_cost
+#print axioms ENX.Scan.Flat.Star.walk_cost
+#check ENX.Scan.Flat.Star.precheck_budget
+#print axioms ENX.Scan.Flat.Star.precheck_budget
+#check ENX.Scan.Flat.Star.choice_eq
+#print axioms ENX.Scan.Flat.Star.choice_eq
+#check ENX.Scan.Flat.Star.bound_mono
+#print axioms ENX.Scan.Flat.Star.bound_mono
+#check ENX.Scan.Flat.Star.majorant
+#print axioms ENX.Scan.Flat.Star.majorant
+#check ENX.Scan.Flat.Star.event_bound
+#print axioms ENX.Scan.Flat.Star.event_bound
+#check ENX.Scan.Flat.Star.price
+#print axioms ENX.Scan.Flat.Star.price
+#check ENX.Scan.Flat.Star.algorithms
+#print axioms ENX.Scan.Flat.Star.algorithms
+#check ENX.Scan.Flat.Packed.storage
+#print axioms ENX.Scan.Flat.Packed.storage
+#check ENX.Scan.Flat.Packed.log_cube
+#print axioms ENX.Scan.Flat.Packed.log_cube
+#check ENX.Scan.Flat.Packed.log_budget
+#print axioms ENX.Scan.Flat.Packed.log_budget
+#check ENX.Scan.Flat.Packed.visits
+#print axioms ENX.Scan.Flat.Packed.visits
+#check ENX.Scan.Flat.Packed.majorant
+#print axioms ENX.Scan.Flat.Packed.majorant
+#check ENX.Scan.Flat.Packed.bound_mono
+#print axioms ENX.Scan.Flat.Packed.bound_mono
+#check ENX.Scan.Flat.Packed.same
+#print axioms ENX.Scan.Flat.Packed.same
+#check ENX.Scan.Flat.Packed.price
+#print axioms ENX.Scan.Flat.Packed.price
+#check ENX.Scan.Flat.Packed.algorithms
+#print axioms ENX.Scan.Flat.Packed.algorithms
+#check ENX.Scan.Fibres.interior
+#print axioms ENX.Scan.Fibres.interior
+#check ENX.Scan.Fibres.order
+#print axioms ENX.Scan.Fibres.order
+#check ENX.Scan.Fibres.scale
+#print axioms ENX.Scan.Fibres.scale
+#check ENX.Scan.Fibres.mesh_tick
+#print axioms ENX.Scan.Fibres.mesh_tick
+#check ENX.Scan.Fibres.index
+#print axioms ENX.Scan.Fibres.index
+#check ENX.Scan.Fibres.on_grid
+#print axioms ENX.Scan.Fibres.on_grid
+#check ENX.Scan.Fibres.count
+#print axioms ENX.Scan.Fibres.count
+#check ENX.Scan.Fibres.even
+#print axioms ENX.Scan.Fibres.even
+#check ENX.Scan.Fibres.even_den
+#print axioms ENX.Scan.Fibres.even_den
+#check ENX.Scan.Fibres.odd_den
+#print axioms ENX.Scan.Fibres.odd_den
+#check ENX.Scan.Fibres.exact_count
+#print axioms ENX.Scan.Fibres.exact_count
+#check ENX.Scan.Flat.Packed.fib_step
+#print axioms ENX.Scan.Flat.Packed.fib_step
+#check ENX.Scan.Flat.Packed.fib_bounds
+#print axioms ENX.Scan.Flat.Packed.fib_bounds
+#check ENX.Scan.Flat.Packed.fib_scale
+#print axioms ENX.Scan.Flat.Packed.fib_scale
+#check ENX.Scan.Flat.Packed.remainder
+#print axioms ENX.Scan.Flat.Packed.remainder
+#check ENX.Scan.Flat.Packed.reduced
+#print axioms ENX.Scan.Flat.Packed.reduced
+#check ENX.Scan.Flat.Packed.long_divisions
+#print axioms ENX.Scan.Flat.Packed.long_divisions
+#check ENX.Scan.Flat.Packed.input_size
+#print axioms ENX.Scan.Flat.Packed.input_size
+#check ENX.Scan.Flat.Packed.reduction_floor
+#print axioms ENX.Scan.Flat.Packed.reduction_floor
+#check ENX.Scan.Flat.Packed.witness
+#print axioms ENX.Scan.Flat.Packed.witness
+#check ENX.Scan.Flat.Packed.ratio
+#print axioms ENX.Scan.Flat.Packed.ratio
+#check ENX.Scan.Flat.Packed.answers
+#print axioms ENX.Scan.Flat.Packed.answers
+#check ENX.Scan.Flat.Packed.small_output
+#print axioms ENX.Scan.Flat.Packed.small_output
+#check ENX.Scan.Flat.Packed.sharp
+#print axioms ENX.Scan.Flat.Packed.sharp
+#check ENX.Scan.Flat.Packed.live_width
+#print axioms ENX.Scan.Flat.Packed.live_width
+#check ENX.Binary.Stein.cancel
+#print axioms ENX.Binary.Stein.cancel
+#check ENX.Binary.Stein.step_ok
+#print axioms ENX.Binary.Stein.step_ok
+#check ENX.Binary.Stein.loop_ok
+#print axioms ENX.Binary.Stein.loop_ok
+#check ENX.Binary.Stein.reduce_ok
+#print axioms ENX.Binary.Stein.reduce_ok
+#check ENX.Scan.Flat.Quick.signed_eq
+#print axioms ENX.Scan.Flat.Quick.signed_eq
+#check ENX.Scan.Flat.Quick.read_ok
+#print axioms ENX.Scan.Flat.Quick.read_ok
+#check ENX.Scan.Flat.Quick.last_ok
+#print axioms ENX.Scan.Flat.Quick.last_ok
+#check ENX.Scan.Flat.Quick.strict_ok
+#print axioms ENX.Scan.Flat.Quick.strict_ok
+#check ENX.Scan.Flat.Quick.grid_ok
+#print axioms ENX.Scan.Flat.Quick.grid_ok
+#check ENX.Scan.Flat.Quick.cert
+#print axioms ENX.Scan.Flat.Quick.cert
+#check ENX.Scan.Flat.Quick.factor_mono
+#print axioms ENX.Scan.Flat.Quick.factor_mono
+#check ENX.Scan.Flat.Quick.bound_mono
+#print axioms ENX.Scan.Flat.Quick.bound_mono
+#check ENX.Scan.Flat.Quick.visits
+#print axioms ENX.Scan.Flat.Quick.visits
+#check ENX.Scan.Flat.Quick.quadratic
+#print axioms ENX.Scan.Flat.Quick.quadratic
+#check ENX.Scan.Flat.Quick.majorant
+#print axioms ENX.Scan.Flat.Quick.majorant
+#check ENX.Scan.Flat.Quick.global_bound
+#print axioms ENX.Scan.Flat.Quick.global_bound
+#check ENX.Scan.Flat.Quick.local_events
+#print axioms ENX.Scan.Flat.Quick.local_events
+#check ENX.Scan.Flat.Quick.detailed
+#print axioms ENX.Scan.Flat.Quick.detailed
+#check ENX.Scan.Flat.Quick.price
+#print axioms ENX.Scan.Flat.Quick.price
+#check ENX.Scan.Flat.Quick.algorithms
+#print axioms ENX.Scan.Flat.Quick.algorithms
+#check ENX.Scan.Flat.Quick.live_width
+#print axioms ENX.Scan.Flat.Quick.live_width
+#check ENX.Scan.Flat.Quick.absorb
+#print axioms ENX.Scan.Flat.Quick.absorb
+#check ENX.Scan.Flat.Quick.beats
+#print axioms ENX.Scan.Flat.Quick.beats
+#check ENX.Scan.Flat.Quick.overhead
+#print axioms ENX.Scan.Flat.Quick.overhead
+#check ENX.Scan.Flat.Quick.near
+#print axioms ENX.Scan.Flat.Quick.near
+#check ENX.Scan.Flat.Quick.floor_price
+#print axioms ENX.Scan.Flat.Quick.floor_price
+#check ENX.Scan.Flat.Quick.fits
+#print axioms ENX.Scan.Flat.Quick.fits
+#check ENX.Scan.Flat.Quick.exponent
+#print axioms ENX.Scan.Flat.Quick.exponent
+#check ENX.Scan.Flat.Quick.odd_den
+#print axioms ENX.Scan.Flat.Quick.odd_den
+#check ENX.Scan.Flat.Quick.nonpower
+#print axioms ENX.Scan.Flat.Quick.nonpower
+#check ENX.Scan.Flat.Quick.short
+#print axioms ENX.Scan.Flat.Quick.short
+#check ENX.Scan.Flat.Quick.separation
+#print axioms ENX.Scan.Flat.Quick.separation
+#check ENX.Binary.Stein.round_count
+#print axioms ENX.Binary.Stein.round_count
+#check ENX.Binary.Stein.exact_cost
+#print axioms ENX.Binary.Stein.exact_cost
+#check ENX.Scan.Flat.Quick.round_reserve
+#print axioms ENX.Scan.Flat.Quick.round_reserve
+#check ENX.Scan.Flat.Quick.finish_balance
+#print axioms ENX.Scan.Flat.Quick.finish_balance
+#check ENX.Scan.Flat.Quick.grid_balance
+#print axioms ENX.Scan.Flat.Quick.grid_balance
+#check ENX.Scan.Flat.Quick.strict_balance
+#print axioms ENX.Scan.Flat.Quick.strict_balance
+#check ENX.Scan.Flat.Quick.choose_balance
+#print axioms ENX.Scan.Flat.Quick.choose_balance
+#check ENX.Scan.Flat.Quick.receipt
+#print axioms ENX.Scan.Flat.Quick.receipt
+#check ENX.Scan.Flat.Quick.grow
+#print axioms ENX.Scan.Flat.Quick.grow
+#check ENX.Scan.Flat.Quick.suffix
+#print axioms ENX.Scan.Flat.Quick.suffix
+#check ENX.Scan.Flat.Quick.ticks_mono
+#print axioms ENX.Scan.Flat.Quick.ticks_mono
+#check ENX.Scan.Flat.Quick.row_lower
+#print axioms ENX.Scan.Flat.Quick.row_lower
+#check ENX.Scan.Flat.Quick.second_floor
+#print axioms ENX.Scan.Flat.Quick.second_floor
+#check ENX.Scan.Flat.Quick.pair_len
+#print axioms ENX.Scan.Flat.Quick.pair_len
+#check ENX.Scan.Flat.Quick.path
+#print axioms ENX.Scan.Flat.Quick.path
+#check ENX.Scan.Flat.Quick.long_price
+#print axioms ENX.Scan.Flat.Quick.long_price
+#check ENX.Scan.Flat.Quick.family
+#print axioms ENX.Scan.Flat.Quick.family
+#check ENX.Scan.Flat.Quick.compare_log
+#print axioms ENX.Scan.Flat.Quick.compare_log
+#check ENX.Scan.Flat.Quick.superquadratic
+#print axioms ENX.Scan.Flat.Quick.superquadratic
+#check ENX.Scan.Flat.Quick.no_quadratic
+#print axioms ENX.Scan.Flat.Quick.no_quadratic
+#check ENX.Scan.Flat.Quick.Compact.rows_le
+#print axioms ENX.Scan.Flat.Quick.Compact.rows_le
+#check ENX.Scan.Flat.Quick.Compact.walk_cost
+#print axioms ENX.Scan.Flat.Quick.Compact.walk_cost
+#check ENX.Scan.Flat.Quick.Compact.estimate
+#print axioms ENX.Scan.Flat.Quick.Compact.estimate
+#check ENX.Scan.Flat.Quick.Compact.upper
+#print axioms ENX.Scan.Flat.Quick.Compact.upper
+#check ENX.Scan.Flat.Quick.Compact.sharp
+#print axioms ENX.Scan.Flat.Quick.Compact.sharp
