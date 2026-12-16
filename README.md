@@ -29,6 +29,8 @@ sh verification/check.sh
 
 This builds the proofs, runs the Lean examples, audits the axiom dependencies of the declarations in [Audit.lean](lean/Audit.lean), then replays one combined export with `leanchecker` and `con-ron --verified`. It also checks the type and dependencies of `Pilot.conjecture71` in a separate export and runs both checkers on that export. The final replay checks the fixed-range theorem independently. The [audit index](lean/final-index.tsv) lists all 1,011 named declarations.
 
+The [gap rule](docs/theorems.md#december-16-additions-the-gap-rule), a description of the fusible numbers by one rule on binary digits, is proved in [GapRule.lean](lean/Results/GapRule.lean) and checked by the same command.
+
 See [verification details](verification/README.md) for the audit counts, targeted checks and optional numerical tests. For repeatable comparisons, record the commit with `git rev-parse HEAD`.
 
 ## Reading the formalization

@@ -24,6 +24,7 @@ For a structural check of the type, axioms and selected dependencies of `Pilot.c
 ## Reading paths
 
 - [Conjecture 7.1](#conjecture-71) and the [closure proof](#proof-guide)
+- [The gap rule](#the-gap-rule)
 - [Gaps and representation heights](#further-results-in-the-unified-paper) and the [order isomorphism](#reading-the-order-isomorphism)
 - [Integer scanner](#integer-scanner-with-explicit-storage) and [binary cost model](#binary-inputs-and-cost-model)
 - [Shared representations](#shared-representations), [optimal programs](#optimal-programs-and-sharp-upper-limit-on-the-output) and [certificate verification](#checking-a-binary-witness-without-search)
@@ -65,6 +66,14 @@ The central task is to show that a set defined by a digit rule is closed under e
 * [`Pilot/Minimum.lean`](Pilot/Minimum.lean), Exchange and Interval supply the abstract comparison argument. [`Pilot/Application.lean`](Pilot/Application.lean) applies it to the model with the cutoff stated as a premise, then proves the two-case alternative.
 * [`Pilot/FullCutoff.lean`](Pilot/FullCutoff.lean) proves the cutoff. [`Pilot/Projection.lean`](Pilot/Projection.lean) and [`Pilot/Transfer.lean`](Pilot/Transfer.lean) constrain the grid points that can arise from a least missing fusion. Earlier closure is derived in [`Pilot/Minimum.lean`](Pilot/Minimum.lean) and applies only at outputs strictly below the missing value.
 * [`Pilot/Descent.lean`](Pilot/Descent.lean) initializes the midpoint and spacing conditions. [`Pilot/Lifting.lean`](Pilot/Lifting.lean) and [`Pilot/Propagation.lean`](Pilot/Propagation.lean) preserve them while lowering a natural number. [`Pilot/Terminal.lean`](Pilot/Terminal.lean) eliminates the stopping case and proves `Descent.impossible`. In [`Pilot.lean`](Pilot.lean), modelClosure now follows directly by contradiction. This route uses neither the implication from Conjecture71 to closure nor an assumption that the model already equals the fusibles.
+
+## The gap rule
+
+[`Results/GapRule.lean`](Results/GapRule.lean) states the gap rule using only rational arithmetic. `ENX.GapRule.Grid k` is the grid of nonnegative multiples of 1/2^k, `Nearest P p x a` says that p and a are the members of P nearest to x on either side, and `Leading D d S` writes D = d + S with d the largest power of two not exceeding D, among the powers at most 1. `ENX.GapRule.gap_rule` is the rule for the finite-tree set `ENX.F`: if t−1 is not fusible, p < t−1 < a are its nearest fusible neighbours and a+1−t = d+S, then t is fusible exactly when p+1−2S is. It needs no hypothesis that t is dyadic. `gap_rule_exists` supplies the data for every t > 1 and `gap_rule_levels` compares the denominators.
+
+`IsGapRule M` collects the clauses of the inductive definition for a family `M k` of subsets of the grids, and `ENX.GapRule.M` is the family defined by recursion from them. `M_isGapRule` and `IsGapRule.unique` show that the clauses have exactly one solution. `M_iff` identifies `M k` with the fusible numbers on the k-th grid, `M_eq_fusible` gives the union and `M_eq_model` the equality with `Pilot.Digit.Model`. The proof shows that the digit model satisfies the clauses, using `Pilot.Digit.Succ.gap` and `Pilot.Digit.block_test`.
+
+Run `sh verify-gap-rule.sh` to build, print the statements in [`GapRuleAudit.lean`](GapRuleAudit.lean), check the axioms of its 13 declarations and replay the main theorems. These declarations are separate from the 1,011 in [`Audit.lean`](Audit.lean).
 
 ## Further results in the unified paper
 

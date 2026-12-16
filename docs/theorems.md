@@ -38,6 +38,22 @@ The [full index](../lean/final-index.tsv) includes 249 additional named declarat
 | Binary gcd and the final scan | [Stein](../lean/Results/Stein.lean), [NearCost](../lean/Results/NearCost.lean#L109) |
 | Lower bounds and sharp cost on bounded intervals | [LogFloor](../lean/Results/LogFloor.lean#L155), [Compact](../lean/Results/Compact.lean#L90) |
 
+## December 16 additions: the gap rule
+
+The gap rule describes the fusible numbers by one rule on binary digits, with no fusion in it. It is Theorem 1.1 and Definition 3.1 of the version of *On Fusible Numbers* organized around that rule. All declarations are in [GapRule.lean](../lean/Results/GapRule.lean), in the namespace `ENX.GapRule`. They are audited separately by [GapRuleAudit.lean](../lean/GapRuleAudit.lean) and `sh lean/verify-gap-rule.sh`, and are not among the 1,011 declarations of the full index.
+
+| Result | Lean declarations |
+| --- | --- |
+| Theorem 1.1 · Gap rule for the finite-tree set `ENX.F` | `gap_rule`, with `gap_rule_exists`, `Nearest.unique` and `Leading.unique` for the data |
+| Theorem 1.1 · Denominators | `gap_rule_levels` |
+| Definition 3.1 · Clauses (M0), (M1), (M2) and the sets $M_k$ | `IsGapRule`, `M`, `M_isGapRule` |
+| Lemma 3.2 · The definition has exactly one solution | `M_isGapRule`, `IsGapRule.unique` |
+| $M_k=F\cap\Gamma_k$ and Theorem 10.1, $M=F$ | `M_iff`, `IsGapRule.fusible`, `M_eq_fusible` |
+| Proposition 4.1 as a link · The gap rule and the digit test define the same set | `M_eq_model` |
+| The examples $9/8$ and $17/16$ | `example_data`, `nine_eighths`, `seventeen_sixteenths` |
+
+The Lean proof starts from the digit model `Pilot.Digit.Model`, shows that it satisfies the clauses of Definition 3.1 and shows that the clauses have only one solution. The paper argues in the other direction, deriving the structure of $M$ from the gap rule. Those direct proofs (the wall lemma, the dichotomy and the structure theorem of Section 3) are not formalized as written. Their conclusions hold for `Model` by the earlier files.
+
 ## What the correspondence means
 
 The formal statements use rational values. A finite tree built from zero has a dyadic value by induction, and inclusion into the reals preserves and reflects all comparisons on those values. The passage to real numbers is a mathematical observation outside the rational formalization.
