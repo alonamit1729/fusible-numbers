@@ -75,6 +75,10 @@ The central task is to show that a set defined by a digit rule is closed under e
 
 Run `sh verify-gap-rule.sh` to build, print the statements in [`GapRuleAudit.lean`](GapRuleAudit.lean), check the axioms of its 13 declarations and replay the main theorems. These declarations are separate from the 1,011 in [`Audit.lean`](Audit.lean).
 
+[`Results/GapRuleDirect.lean`](Results/GapRuleDirect.lean) derives the structure of the set from the rule itself, as Section 3 of the paper does. Its theorems assume `IsGapRule A` for an arbitrary family `A` and speak about the union `U A`. `wall` is the wall lemma, `dichotomy` and `gap_from_isolated` are the four parts of the dichotomy, and `ordered_union`, `outside_gap`, `cut_gap`, `integer_limit`, `structure_local`, `wall_structure` and `isolated_rule` are the parts of the structure theorem. `unique_direct` proves again that the clauses have one solution, by induction on the grid and without the digit model. Closedness is stated for rational points and for cuts of the rationals, and well-ordering as the existence of least elements. The file was written by ChatGPT (OpenAI) and is included unchanged.
+
+Run `sh verify-gap-rule-direct.sh` to build, print the statements in [`GapRuleDirectAudit.lean`](GapRuleDirectAudit.lean) and replay the main theorems. The audit takes all 71 named declarations of the file as roots, follows every constant used in their statements and proofs, and fails unless the declarations reached elsewhere in the repository are among the 87 it lists and the axioms are the three standard ones. The list has neither `Pilot.Digit.Model` nor the fusible numbers.
+
 ## Further results in the unified paper
 
 The theorem numbers refer to [*On several questions of Erickson, Nivasch and Xu concerning fusible numbers*](../papers/On-several-questions-concerning-fusible-numbers.pdf) ([source](../papers/On-several-questions-concerning-fusible-numbers.tex)). The formal development also includes the [supplementary notes](../papers/supplements).

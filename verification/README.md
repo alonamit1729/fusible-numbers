@@ -7,6 +7,7 @@ Start in the repository root with the full Lean 4.36.0 release available through
 | `sh verification/check.sh` | Standard check. Build, axiom audit, combined replay, then a structural inspection and separate replay of the main theorem and the fixed-range theorem |
 | `sh lean/verify.sh` | Build and axiom audit only |
 | `sh lean/verify-gap-rule.sh` | Build, axiom audit and replay of the gap-rule theorems in `Results/GapRule.lean`. Included in the standard check |
+| `sh lean/verify-gap-rule-direct.sh` | Build, dependency and axiom audit, and replay of the direct proofs of Section 3 in `Results/GapRuleDirect.lean`. Included in the standard check |
 | `sh lean/replay-one.sh ENX.diagonal_cut` | Both checkers on one named theorem and its dependencies |
 | `sh lean/inspect-index.sh` | Check proof dependencies for the single-successor bounds |
 | `sh lean/inspect-diagonal.sh` | Additional dependency checks on the gap estimates |

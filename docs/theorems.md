@@ -52,7 +52,28 @@ The gap rule describes the fusible numbers by one rule on binary digits, with no
 | Proposition 4.1 as a link · The gap rule and the digit test define the same set | `M_eq_model` |
 | The examples $9/8$ and $17/16$ | `example_data`, `nine_eighths`, `seventeen_sixteenths` |
 
-The Lean proof starts from the digit model `Pilot.Digit.Model`, shows that it satisfies the clauses of Definition 3.1 and shows that the clauses have only one solution. The paper argues in the other direction, deriving the structure of $M$ from the gap rule. Those direct proofs (the wall lemma, the dichotomy and the structure theorem of Section 3) are not formalized as written. Their conclusions hold for `Model` by the earlier files.
+The Lean proof starts from the digit model `Pilot.Digit.Model`, shows that it satisfies the clauses of Definition 3.1 and shows that the clauses have only one solution. The paper argues in the other direction, deriving the structure of $M$ from the gap rule. Those direct proofs (the wall lemma, the dichotomy and the structure theorem of Section 3) are formalized separately, as described in the next section.
+
+## December 17 additions: Section 3 proved from the gap rule
+
+[GapRuleDirect.lean](../lean/Results/GapRuleDirect.lean), in the namespace `ENX.GapRule.Direct`, proves the results of Section 3 of *On Fusible Numbers* in the direction of the paper. Every theorem assumes only `IsGapRule A`, the clauses of Definition 3.1 for a family `A k` of subsets of the grids, and concerns the union `U A`. The proofs use neither the digit model nor the set of fusible numbers, and no theorem that identifies `A` with either of them. From the rest of the repository they use the definitions of the gap rule, arithmetic of grids and of the powers `bit k`, and the predicate `Limit`. [GapRuleDirectAudit.lean](../lean/GapRuleDirectAudit.lean) checks this against an explicit list of 87 declarations, and `sh lean/verify-gap-rule-direct.sh` runs it and replays the main theorems. The file has 71 named declarations, 63 of them theorems, which are not among the 1,011 of the full index.
+
+Here `Nu u k` says that $\nu(u)=k$, so that $\lambda(u)$ is `bit k`. `Gap A p a` says that $p<a$ belong to the union and no point of the union lies strictly between them. `AllBelow A u k` is the first alternative of Proposition 3.4(b), and `IsolatedAt A u k` is the second alternative together with part (c): both $(u-\lambda(u),u)$ and $(u,u+\lambda(u)/2)$ are gaps.
+
+| Result | Lean declarations |
+| --- | --- |
+| Lemma 3.2 · The data of (M2), nesting, $x\in M\Rightarrow x+1\in M$, and uniqueness proved without the model | `near_exists`, `partner_grid`, `partner_bounds`, `union_grid`, `union_add_one`, `unique_direct` |
+| Section 3.2 · The first unit | `first_unit_direct` |
+| Lemma 3.3 · Walls | `wall` |
+| Proposition 3.4(a)–(c) · Dichotomy | `dichotomy`, with `all_not_isolated` for the exclusion of both alternatives |
+| Proposition 3.4(d) | `gap_from_isolated` |
+| Theorem 3.5 (S1) · Well-ordering | `ordered_union` |
+| Theorem 3.5 (S1) · Closedness | `outside_gap` for rational points, `cut_gap` for cuts of the rationals |
+| Theorem 3.5 (S1) · Every positive integer is a limit | `integer_limit` |
+| Theorem 3.5 (S2), (S3) | `structure_local`, with `limit_iff_all` and `isolated_iff` |
+| Theorem 3.5 (S4) | `wall_structure`, `isolated_rule` |
+
+Two statements differ in form from the paper. Closedness is proved for rational points and for cuts: a pair of sets of rationals `L`, `R` that describes a real number outside the union has a gap of the union around it. No type of real numbers is used. Well-ordering is stated as the existence of a least element in every nonempty subset, and is proved through minima where the paper argues with a descending sequence. Corollaries 3.6 to 3.8 are not proved in this file.
 
 ## What the correspondence means
 

@@ -62,3 +62,4 @@ import Results.LogFloor
 import Results.Receipt
 import Results.Compact
 import Results.GapRule
+import Results.GapRuleDirect
