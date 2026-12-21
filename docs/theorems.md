@@ -73,7 +73,23 @@ Here `Nu u k` says that $\nu(u)=k$, so that $\lambda(u)$ is `bit k`. `Gap A p a`
 | Theorem 3.5 (S2), (S3) | `structure_local`, with `limit_iff_all` and `isolated_iff` |
 | Theorem 3.5 (S4) | `wall_structure`, `isolated_rule` |
 
-Two statements differ in form from the paper. Closedness is proved for rational points and for cuts: a pair of sets of rationals `L`, `R` that describes a real number outside the union has a gap of the union around it. No type of real numbers is used. Well-ordering is stated as the existence of a least element in every nonempty subset, and is proved through minima where the paper argues with a descending sequence. Corollaries 3.6 to 3.8 are not proved in this file.
+Two statements differ in form from the paper. Closedness is proved for rational points and for cuts: a pair of sets of rationals `L`, `R` that describes a real number outside the union has a gap of the union around it. No type of real numbers is used. Well-ordering is stated as the existence of a least element in every nonempty subset, and is proved through minima where the paper argues with a descending sequence. Corollaries 3.6 and 3.7 are proved in the file of the next section.
+
+## December 21 additions: Corollaries 3.6 and 3.7 from the gap rule
+
+[GapRuleCorollaries.lean](../lean/Results/GapRuleCorollaries.lean), in the namespace `ENX.GapRule.Direct.Corollaries`, continues the preceding file under the same hypothesis `IsGapRule A`. Its only import is `Results.GapRuleDirect`. [GapRuleCorollariesAudit.lean](../lean/GapRuleCorollariesAudit.lean) takes the declarations of both files as roots and checks them against the same list of 87 declarations, [GapRuleCorollariesExamples.lean](../lean/GapRuleCorollariesExamples.lean) computes a few values in the first unit for an arbitrary family, and `sh lean/verify-gap-rule-corollaries.sh` runs both and replays all 44 named declarations of the file, 38 of them theorems.
+
+Here `successor H t` is the least point of the union above $t$, `width H t` is $m(t)$, the difference between the two, and `succIter H t j` is $s^{(j)}(t)$. A limit is a limit from below, as in the paper.
+
+| Result | Lean declarations |
+| --- | --- |
+| Corollary 3.6 · Gaps: $m=L(s(t))$, $2m\le\lambda(t)$, the formula for $s^{(j)}(t)$, the points between $t$ and $t+2m$, the least limit above $t$ | `gaps_corollary`, with `gap_shape`, `successor_iteration_formula`, `chain_interval_iff` and `least_limit` for the parts |
+| A limit of the union belongs to it | `limit_mem` |
+| Corollary 3.7 · Rounding | `round_down_mem`, `round_up_mem`, `mesh_rounding`, from `round_near` |
+| After Corollary 3.7 · A dyadic $t$ that is not an integer belongs to $M$ exactly when $t+L(t)$ is a limit | `mem_iff_round_limit` |
+| After Corollary 3.7 · $M$ consists of the integers and the points $u-q$ | `member_classification` |
+
+Corollary 3.8, the single rule for all new points, is not formalized.
 
 ## What the correspondence means
 

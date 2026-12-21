@@ -79,6 +79,10 @@ Run `sh verify-gap-rule.sh` to build, print the statements in [`GapRuleAudit.lea
 
 Run `sh verify-gap-rule-direct.sh` to build, print the statements in [`GapRuleDirectAudit.lean`](GapRuleDirectAudit.lean) and replay the main theorems. The audit takes all 71 named declarations of the file as roots, follows every constant used in their statements and proofs, and fails unless the declarations reached elsewhere in the repository are among the 87 it lists and the axioms are the three standard ones. The list has neither `Pilot.Digit.Model` nor the fusible numbers.
 
+[`Results/GapRuleCorollaries.lean`](Results/GapRuleCorollaries.lean) continues that file with the corollaries of Section 3 on gaps and rounding, again for an arbitrary family satisfying `IsGapRule`. `successor H t` is the least point of the union above t, chosen by well-ordering, and `succIter H t j` iterates it. `gaps_corollary` collects Corollary 3.6: the gap above a point t of the union is a power m, the successor has that power as its last bit, 2m is at most the last bit of t, the j-th successor is t + 2m − 2m/2^j, these are all the points between t and t + 2m, and t + 2m is the least limit above t. `round_down_mem`, `round_up_mem` and `mesh_rounding` are Corollary 3.7, and `mem_iff_round_limit` and `member_classification` are the two remarks that follow it. Corollary 3.8 is not included. The file was written by ChatGPT (OpenAI) and is included unchanged.
+
+Run `sh verify-gap-rule-corollaries.sh` to build, run the audit in [`GapRuleCorollariesAudit.lean`](GapRuleCorollariesAudit.lean) and the examples in [`GapRuleCorollariesExamples.lean`](GapRuleCorollariesExamples.lean), and replay all 44 named declarations. The audit uses the same list of 87 declarations as the preceding one.
+
 ## Further results in the unified paper
 
 The theorem numbers refer to [*On several questions of Erickson, Nivasch and Xu concerning fusible numbers*](../papers/On-several-questions-concerning-fusible-numbers.pdf) ([source](../papers/On-several-questions-concerning-fusible-numbers.tex)). The formal development also includes the [supplementary notes](../papers/supplements).

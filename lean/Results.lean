@@ -63,3 +63,4 @@ import Results.Receipt
 import Results.Compact
 import Results.GapRule
 import Results.GapRuleDirect
+import Results.GapRuleCorollaries
